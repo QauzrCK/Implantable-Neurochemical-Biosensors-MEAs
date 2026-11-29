@@ -1097,7 +1097,8 @@ const glossaryTerms = [
   { term: 'DBS / STN-DBS', full: 'Deep Brain Stimulation (Subthalamic Nucleus)', th: 'การกระตุ้นสมองส่วนลึกด้วยพัลส์ไฟฟ้าเพื่อรักษาโรคพาร์กินสันและโรคทางระบบประสาท', en: 'Electrical neuromodulation of deep brain targets (e.g., STN) for Parkinson’s disease and neuropsychiatric disorders.' },
   { term: 'RPE', full: 'Reward Prediction Error', th: 'สัญญาณความแตกต่างระหว่างรางวัลที่คาดหวังกับรางวัลที่ได้รับจริง ซึ่งเข้ารหัสโดยโดปามีนใน Striatum', en: 'Difference between expected and actual/counterfactual reward encoded by subsecond striatal dopamine.' },
   { term: 'PCR / PLSR', full: 'Principal Component Regression / Partial Least Squares Regression', th: 'อัลกอริทึมสถิติหลายตัวแปรสำหรับแยกสัญญาณโดปามีนออกจาก pH และการเลื่อนของขั้วไฟฟ้า', en: 'Multivariate chemometric methods used to deconvolve dopamine from pH shifts and electrode drift.' },
-  { term: 'PINNs', full: 'Physics-Informed Neural Networks', th: 'โครงข่ายประสาทเทียมที่ผสานสมการฟิสิกส์การแพร่และปฏิกิริยารีดอกซ์เพื่อความแม่นยำสูง', en: 'Deep neural networks embedding diffusion and redox physics constraints for robust concentration decoding.' }
+  { term: 'PINNs', full: 'Physics-Informed Neural Networks', th: 'โครงข่ายประสาทเทียมที่ผสานสมการฟิสิกส์การแพร่และปฏิกิริยารีดอกซ์เพื่อความแม่นยำสูง', en: 'Deep neural networks embedding diffusion and redox physics constraints for robust concentration decoding.' },
+  { term: 'WebSerial / NeuroStat-USB', full: 'USB-CDC Browser Potentiostat Interface', th: 'มาตรฐานเชื่อมต่อไมโครคอนโทรลเลอร์ผ่าน USB เข้ากับ Chrome/Edge โดยตรงเพื่อรับข้อมูลโวลแทมโมแกรม 10 Hz แบบเรียลไทม์', en: 'Browser hardware API streaming live 10 Hz FSCV voltammograms directly from ESP32-S3 over USB-C.' }
 ];
 
 function initExtrasUX() {
@@ -1194,6 +1195,627 @@ function initExtrasUX() {
 }
 
 // =========================================================================
+// Module 8: Benchtop USB FSCV Hardware & Live WebSerial Studio
+// =========================================================================
+let wsRawChart = null;
+let wsSubChart = null;
+
+function initWebSerialModule() {
+  const statusBadge = document.getElementById('ws-status-badge');
+  const btnConnect = document.getElementById('btn-ws-connect');
+  const btnLoopback = document.getElementById('btn-ws-loopback');
+  const btnCapBg = document.getElementById('btn-ws-capbg');
+  const btnCsv = document.getElementById('btn-ws-csv');
+  const selGain = document.getElementById('ws-select-gain');
+  const selRate = document.getElementById('ws-select-rate');
+  const btnAbs = document.getElementById('btn-ws-abs');
+  const selCell = document.getElementById('ws-select-cell');
+  const bolusReadout = document.getElementById('ws-bolus-readout');
+  const kpiSeq = document.getElementById('ws-kpi-seq');
+  const kpiMode = document.getElementById('ws-kpi-mode');
+  const cardFs = document.getElementById('ws-card-fs');
+  const kpiFs = document.getElementById('ws-kpi-fs');
+  const kpiFsSub = document.getElementById('ws-kpi-fs-sub');
+  const kpiIox = document.getElementById('ws-kpi-iox');
+  const kpiEstDa = document.getElementById('ws-kpi-est-da');
+  const kpiNoise = document.getElementById('ws-kpi-noise');
+  const colorCanvas = document.getElementById('wsColorPlotCanvas');
+  const cmdInput = document.getElementById('ws-cmd-input');
+  const btnSend = document.getElementById('btn-ws-send');
+  const serialLog = document.getElementById('ws-serial-log');
+
+  if (!colorCanvas || !btnLoopback) return;
+
+  const N_PTS = 170;
+  const HISTORY_COLS = 150; // 15 seconds @ 10 Hz
+  const TIA_RF = [100e3, 1.00e6, 4.02e6, 10.0e6];
+
+  // Precompute sweep potential axis (-0.40V -> +1.30V -> -0.40V across 170 bins)
+  const potAxis = [];
+  const potLabels = [];
+  for (let k = 0; k < N_PTS; k++) {
+    const half = N_PTS / 2;
+    const e = k <= half
+      ? (-0.40 + (k / half) * 1.70)
+      : (1.30 - ((k - half) / half) * 1.70);
+    potAxis.push(Number(e.toFixed(4)));
+    potLabels.push(e.toFixed(2) + 'V');
+  }
+
+  // Runtime state
+  let serialPort = null;
+  let serialReader = null;
+  let serialWriter = null;
+  let loopbackTimer = null;
+  let isLoopback = false;
+  let isUsbConnected = false;
+
+  let gainIdx = 2;
+  let scanRate = 400;
+  let absEnabled = false;
+  let cellPreset = 'cfme_pbs';
+
+  let simDaBolusNm = 0;
+  let simAaBolusUm = 0;
+  let simSeq = 0;
+
+  let bgRef = new Float64Array(N_PTS);
+  let hasBgRef = false;
+  let bgAccumCount = 0;
+  let bgTargetAvg = 0;
+  let bgAccumSum = new Float64Array(N_PTS);
+
+  let lastRaw = new Float64Array(N_PTS);
+  let lastSub = new Float64Array(N_PTS);
+  let colorHistory = []; // Array of Float32Array(N_PTS), max length HISTORY_COLS
+
+  let lastFrameTs = performance.now();
+  let measuredHz = 0;
+
+  function appendLog(msg) {
+    if (!serialLog) return;
+    const ts = new Date().toLocaleTimeString('en-US', { hour12: false });
+    const lines = serialLog.textContent.split('\n');
+    if (lines.length > 45) lines.splice(0, lines.length - 45);
+    lines.push(`[${ts}] ${msg}`);
+    serialLog.textContent = lines.join('\n');
+    serialLog.scrollTop = serialLog.scrollHeight;
+  }
+
+  // Initialize Chart.js Oscilloscope & Subtracted CV Loop
+  const c = getChartThemeColors();
+  wsRawChart = new Chart(document.getElementById('wsRawScopeChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: potLabels,
+      datasets: [
+        {
+          label: 'I_total (nA)',
+          data: new Array(N_PTS).fill(0),
+          borderColor: '#0284c7',
+          backgroundColor: 'rgba(2, 132, 199, 0.10)',
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: true,
+          tension: 0.2
+        },
+        {
+          label: 'Captured I_BG (nA)',
+          data: new Array(N_PTS).fill(0),
+          borderColor: '#d97706',
+          borderDash: [4, 4],
+          borderWidth: 1.6,
+          pointRadius: 0,
+          fill: false,
+          tension: 0.2
+        }
+      ]
+    },
+    options: {
+      animation: false,
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { font: { size: 10 }, boxWidth: 10, color: c.legend } },
+        tooltip: { enabled: false }
+      },
+      scales: {
+        x: { ticks: { maxTicksLimit: 5, font: { size: 9 }, color: c.tick }, grid: { color: c.grid } },
+        y: { ticks: { font: { size: 9 }, color: c.tick }, grid: { color: c.grid }, title: { display: true, text: 'nA', font: { size: 9 }, color: c.title } }
+      }
+    }
+  });
+
+  wsSubChart = new Chart(document.getElementById('wsSubCvChart').getContext('2d'), {
+    type: 'scatter',
+    data: {
+      datasets: [{
+        label: 'ΔI_sub (nA)',
+        data: potAxis.map(x => ({ x, y: 0 })),
+        borderColor: '#0d9488',
+        backgroundColor: 'rgba(13, 148, 136, 0.14)',
+        borderWidth: 2.2,
+        showLine: true,
+        pointRadius: 0,
+        fill: true,
+        tension: 0.25
+      }]
+    },
+    options: {
+      animation: false,
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { font: { size: 10 }, boxWidth: 10, color: c.legend } },
+        tooltip: { enabled: false }
+      },
+      scales: {
+        x: { type: 'linear', min: -0.45, max: 1.35, ticks: { font: { size: 9 }, color: c.tick }, grid: { color: c.grid }, title: { display: true, text: 'E vs. Ag/AgCl (V)', font: { size: 9 }, color: c.title } },
+        y: { suggestedMin: -5, suggestedMax: 10, ticks: { font: { size: 9 }, color: c.tick }, grid: { color: c.grid }, title: { display: true, text: 'ΔI (nA)', font: { size: 9 }, color: c.title } }
+      }
+    }
+  });
+
+  // False-Color Diverging Scientific Colormap (FSCV Standard: Cyan/Blue neg <-> Dark Slate 0 <-> Teal/Emerald/Amber/White pos)
+  function fscvFalseColorRGB(valNa, scaleMaxNa) {
+    const norm = Math.max(-1, Math.min(1, valNa / Math.max(0.5, scaleMaxNa)));
+    if (norm >= 0) {
+      if (norm < 0.35) {
+        const u = norm / 0.35;
+        return [Math.round(15 + u * 0), Math.round(23 + u * 125), Math.round(42 + u * 94)];
+      } else if (norm < 0.75) {
+        const u = (norm - 0.35) / 0.40;
+        return [Math.round(13 + u * 232), Math.round(148 + u * 30), Math.round(136 - u * 125)];
+      } else {
+        const u = (norm - 0.75) / 0.25;
+        return [Math.round(245 + u * 10), Math.round(178 + u * 72), Math.round(11 + u * 210)];
+      }
+    } else {
+      const a = -norm;
+      return [Math.round(15 + a * 35), Math.round(23 + a * 85), Math.round(42 + a * 195)];
+    }
+  }
+
+  function renderColorPlot(scalePeakNa) {
+    const ctx = colorCanvas.getContext('2d');
+    const W = colorCanvas.width;
+    const H = colorCanvas.height;
+    const img = ctx.createImageData(W, H);
+    const data = img.data;
+    const cols = colorHistory.length;
+    const scaleMax = Math.max(2.5, scalePeakNa * 1.15);
+
+    for (let x = 0; x < W; x++) {
+      const histIdx = Math.floor((x / W) * HISTORY_COLS) - (HISTORY_COLS - cols);
+      const col = histIdx >= 0 && histIdx < cols ? colorHistory[histIdx] : null;
+      for (let y = 0; y < H; y++) {
+        // y = 0 top (-0.4V start), y = H/2 middle (+1.3V apex), y = H-1 bottom (-0.4V end)
+        const bin = Math.min(N_PTS - 1, Math.floor((y / H) * N_PTS));
+        const val = col ? col[bin] : 0;
+        const [r, g, b] = fscvFalseColorRGB(val, scaleMax);
+        const idx = (y * W + x) * 4;
+        data[idx] = r;
+        data[idx + 1] = g;
+        data[idx + 2] = b;
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  // Process incoming 170-pt FSCV frame (identical pipeline for Real USB & Browser Loopback!)
+  function ingestSweepFrame(frame) {
+    const now = performance.now();
+    const dtSec = (now - lastFrameTs) / 1000;
+    lastFrameTs = now;
+    if (dtSec > 0.01 && dtSec < 1.5) {
+      measuredHz = measuredHz === 0 ? (1 / dtSec) : (0.8 * measuredHz + 0.2 * (1 / dtSec));
+    }
+
+    const arr = frame.i;
+    if (!Array.isArray(arr) || arr.length === 0) return;
+
+    // Resample if needed to N_PTS
+    for (let k = 0; k < N_PTS; k++) {
+      const srcIdx = Math.min(arr.length - 1, Math.round((k / (N_PTS - 1)) * (arr.length - 1)));
+      lastRaw[k] = Number(arr[srcIdx]) || 0;
+    }
+
+    // Auto-capture first frame if user hasn't captured background yet, or accumulate 10-sweep average
+    if (bgTargetAvg > 0) {
+      for (let k = 0; k < N_PTS; k++) bgAccumSum[k] += lastRaw[k];
+      bgAccumCount++;
+      if (bgAccumCount >= bgTargetAvg) {
+        for (let k = 0; k < N_PTS; k++) bgRef[k] = bgAccumSum[k] / bgTargetAvg;
+        hasBgRef = true;
+        bgTargetAvg = 0;
+        bgAccumCount = 0;
+        bgAccumSum.fill(0);
+        appendLog(`Captured clean 10-sweep I_BG reference.`);
+      }
+    } else if (!hasBgRef) {
+      for (let k = 0; k < N_PTS; k++) bgRef[k] = lastRaw[k];
+      hasBgRef = true;
+    }
+
+    // Compute subtracted voltammogram + metrics
+    let peakOxNa = -Infinity;
+    let maxSubAbs = 1.0;
+    let baselineSqSum = 0;
+    let baselineCnt = 0;
+    const colSlice = new Float32Array(N_PTS);
+
+    for (let k = 0; k < N_PTS; k++) {
+      const sub = lastRaw[k] - bgRef[k];
+      lastSub[k] = sub;
+      colSlice[k] = sub;
+      if (Math.abs(sub) > maxSubAbs) maxSubAbs = Math.abs(sub);
+      // Dopamine anodic oxidation window (+0.48 V .. +0.72 V on forward scan)
+      if (k < N_PTS / 2 && potAxis[k] >= 0.48 && potAxis[k] <= 0.72) {
+        if (sub > peakOxNa) peakOxNa = sub;
+      }
+      // Quiet pre-redox baseline window (-0.35 V .. -0.05 V on forward scan)
+      if (k > 3 && k < 18) {
+        baselineSqSum += sub * sub;
+        baselineCnt++;
+      }
+    }
+    if (!Number.isFinite(peakOxNa)) peakOxNa = 0;
+
+    colorHistory.push(colSlice);
+    if (colorHistory.length > HISTORY_COLS) colorHistory.shift();
+
+    // Update Charts
+    wsRawChart.data.datasets[0].data = Array.from(lastRaw);
+    wsRawChart.data.datasets[1].data = Array.from(bgRef);
+    wsRawChart.update('none');
+
+    wsSubChart.data.datasets[0].data = potAxis.map((x, idx) => ({ x, y: lastSub[idx] }));
+    wsSubChart.options.scales.y.suggestedMax = Math.max(5, maxSubAbs * 1.18);
+    wsSubChart.options.scales.y.suggestedMin = -Math.max(4, maxSubAbs * 0.85);
+    wsSubChart.update('none');
+
+    renderColorPlot(maxSubAbs);
+
+    // Update Telemetry KPIs
+    const fsPct = Number(frame.fs ?? 0);
+    const clipped = fsPct >= 98.5;
+    kpiSeq.textContent = `#${frame.seq ?? 0} · ${measuredHz.toFixed(1)} Hz`;
+    const activeTicks = Math.round((3.4 / (frame.rate || scanRate)) * 100000);
+    kpiMode.textContent = `${activeTicks} pts @ 100 kSPS (${frame.mode || 'LOOP'})`;
+
+    kpiFs.textContent = `${fsPct.toFixed(1)}% FS`;
+    if (clipped) {
+      kpiFs.className = 'font-mono-tech text-lg font-bold text-[#d97706] mt-0.5';
+      kpiFsSub.textContent = t('⚠️ อิ่มตัว! ลด Gain หรือเปิด ABS', '⚠️ CLIPPED! Lower Gain or Enable ABS');
+      kpiFsSub.className = 'text-[11px] font-semibold text-[#d97706] mt-0.5';
+      cardFs.className = 'bg-[#fef3c7]/50 border border-amber-300 rounded-xl p-3.5 transition';
+    } else {
+      kpiFs.className = 'font-mono-tech text-lg font-bold text-[#0284c7] mt-0.5';
+      kpiFsSub.textContent = t('เชิงเส้นปกติ (ไม่คลิป)', 'Linear (No Clipping)');
+      kpiFsSub.className = 'text-[11px] text-[#0f766e] mt-0.5';
+      cardFs.className = 'bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 transition';
+    }
+
+    const sensNaPerUm = cellPreset === 'spce_fe' ? 1300.0 : (13.0 * Math.sqrt((frame.rate || scanRate) / 400.0));
+    const estConcNm = Math.max(0, (peakOxNa / sensNaPerUm) * 1000.0);
+    kpiIox.textContent = `${peakOxNa >= 0 ? '+' : ''}${peakOxNa.toFixed(2)} nA`;
+    kpiEstDa.textContent = cellPreset === 'spce_fe'
+      ? `Est. [Fe(CN)6] ≈ ${(estConcNm / 1000).toFixed(1)} µM`
+      : `Est. [DA] ≈ ${Math.round(estConcNm)} nM`;
+
+    const rmsPa = baselineCnt > 0 ? Math.sqrt(baselineSqSum / baselineCnt) * 1000.0 : 0;
+    kpiNoise.textContent = `${rmsPa.toFixed(1)} pA_rms`;
+  }
+
+  // Browser-Native 10 Hz Physics Loopback Generator (mirrors ESP32-S3 firmware!)
+  function generateVirtualFrame() {
+    simSeq++;
+    // Decay transient boluses smoothly (~2.4 s time constant @ 10 Hz)
+    if (simDaBolusNm > 0.2) simDaBolusNm *= 0.958; else simDaBolusNm = 0;
+    if (simAaBolusUm > 0.2) simAaBolusUm *= 0.972; else simAaBolusUm = 0;
+
+    if (bolusReadout) {
+      bolusReadout.textContent = simAaBolusUm > 1
+        ? `[DA]: ${Math.round(simDaBolusNm)} nM · [AA]: ${Math.round(simAaBolusUm)} µM`
+        : `[DA]: ${Math.round(simDaBolusNm)} nM`;
+    }
+
+    const rf = TIA_RF[gainIdx];
+    const maxLinearNa = (2.048 / rf) * 1e9;
+    const cdlNf = cellPreset === 'spce_fe' ? 18.0 : 1.0;
+    const rShuntMohm = cellPreset === 'rc_dummy' ? 10.0 : 120.0;
+    const ibgNom = cdlNf * scanRate;
+
+    const iArr = new Array(N_PTS);
+    let maxAbsMeasNa = 0;
+
+    for (let k = 0; k < N_PTS; k++) {
+      const anodic = k <= N_PTS / 2;
+      const e = potAxis[k];
+      const rcTurn = anodic
+        ? (1 - Math.exp(-(e + 0.40) / 0.065))
+        : -(1 - Math.exp(-(1.30 - e) / 0.065));
+      let iBg = ibgNom * rcTurn * (1 + 0.10 * (e + 0.40)) + (e / rShuntMohm) * 1000.0;
+
+      let iRedox = 0;
+      if (cellPreset === 'cfme_pbs') {
+        const peakDa = 13.0 * (simDaBolusNm / 1000.0) * Math.sqrt(scanRate / 400.0);
+        if (anodic) {
+          iRedox += peakDa * Math.exp(-Math.pow((e - 0.60) / 0.155, 2));
+          // Irreversible broad Ascorbic Acid interferent wave (+0.35V..+0.80V)
+          if (simAaBolusUm > 0) {
+            iRedox += (0.045 * simAaBolusUm) * (1 / (1 + Math.exp(-(e - 0.34) / 0.09)));
+          }
+        } else {
+          iRedox += -0.62 * peakDa * Math.exp(-Math.pow((e - (-0.20)) / 0.175, 2));
+        }
+      } else if (cellPreset === 'spce_fe') {
+        // Reversible 50 uM Ferricyanide benchmark on SPCE (+0.24V ox / +0.14V red, microamp scale)
+        const fePeakNa = (6500.0 + simDaBolusNm * 4.0) * Math.sqrt(scanRate / 400.0);
+        iRedox += anodic
+          ? fePeakNa * Math.exp(-Math.pow((e - 0.25) / 0.17, 2))
+          : -0.92 * fePeakNa * Math.exp(-Math.pow((e - 0.13) / 0.17, 2));
+      }
+
+      // Realistic ~12 pArms thermal + quantization noise
+      const u1 = Math.max(1e-7, Math.random());
+      const u2 = Math.random();
+      const gauss = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      const noiseNa = gauss * (gainIdx === 0 ? 0.25 : 0.012);
+
+      const iAbsCancel = absEnabled ? (anodic ? 0.94 * ibgNom : -0.94 * ibgNom) : 0;
+      let iNet = iBg + iRedox - iAbsCancel + noiseNa;
+
+      // Realistic ADS8860 rail clamping if TIA saturates!
+      if (iNet > maxLinearNa) iNet = maxLinearNa;
+      if (iNet < -maxLinearNa) iNet = -maxLinearNa;
+      if (Math.abs(iNet) > maxAbsMeasNa) maxAbsMeasNa = Math.abs(iNet);
+
+      iArr[k] = Number(iNet.toFixed(3));
+    }
+
+    const fsPct = Math.min(100.0, (maxAbsMeasNa / maxLinearNa) * 100.0);
+    ingestSweepFrame({ seq: simSeq, mode: 'VIRTUAL-10Hz', rate: scanRate, gain: gainIdx, abs: absEnabled ? 1 : 0, i: iArr, fs: fsPct });
+  }
+
+  function updateStatusUI() {
+    if (isUsbConnected) {
+      statusBadge.textContent = t('🟢 เชื่อมต่อ USB ฮาร์ดแวร์แล้ว (921600)', '🟢 USB Hardware Streaming (921600)');
+      statusBadge.className = 'px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] font-mono-tech text-xs font-medium';
+      btnConnect.textContent = t('⏹ ตัดการเชื่อมต่อ USB', '⏹ Disconnect USB');
+    } else if (isLoopback) {
+      statusBadge.textContent = t('🟣 กำลังจำลองฮาร์ดแวร์สด (10 Hz)', '🟣 Virtual Loopback Active (10 Hz)');
+      statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#eef2ff] border border-indigo-200 text-[#4f46e5] font-mono-tech text-xs font-medium';
+      btnLoopback.textContent = t('⏸ หยุดการจำลอง (Pause)', '⏸ Pause Simulation');
+      btnConnect.textContent = t('🔌 เชื่อมต่อพอร์ต USB (WebSerial)', '🔌 Connect USB (WebSerial)');
+    } else {
+      statusBadge.textContent = t('⚪ พร้อมเชื่อมต่อ (Standby)', '⚪ Standby (Disconnected)');
+      statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-xs font-medium';
+      btnLoopback.textContent = t('▶ จำลองสัญญาณฮาร์ดแวร์ (10 Hz)', '▶ Simulate Hardware (10 Hz)');
+      btnConnect.textContent = t('🔌 เชื่อมต่อพอร์ต USB (WebSerial)', '🔌 Connect USB (WebSerial)');
+    }
+
+    btnAbs.textContent = absEnabled ? 'ABS: ON (-94% I_BG)' : 'ABS: OFF (0 nA)';
+    btnAbs.className = absEnabled
+      ? 'w-full px-3 py-2 rounded-xl bg-teal-50 border border-[#0d9488] text-xs font-mono-tech font-semibold text-[#0f766e] transition'
+      : 'w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-[#0d9488] transition';
+  }
+
+  async function sendUsbCommand(cmd) {
+    if (!isUsbConnected || !serialWriter) return;
+    try {
+      const enc = new TextEncoder();
+      await serialWriter.write(enc.encode(cmd.trim() + '\n'));
+      appendLog(`TX → ${cmd}`);
+    } catch (err) {
+      appendLog(`TX Error: ${err.message}`);
+    }
+  }
+
+  function stopLoopback() {
+    if (loopbackTimer) {
+      clearInterval(loopbackTimer);
+      loopbackTimer = null;
+    }
+    isLoopback = false;
+    updateStatusUI();
+  }
+
+  function startLoopback() {
+    hasBgRef = false;
+    isLoopback = true;
+    lastFrameTs = performance.now();
+    generateVirtualFrame();
+    loopbackTimer = setInterval(generateVirtualFrame, 100);
+    appendLog(`Started 10.0 Hz Virtual Hardware Loopback (${cellPreset}, GAIN ${gainIdx}).`);
+    updateStatusUI();
+  }
+
+  // Real Chrome / Edge WebSerial Connection Handler
+  btnConnect.addEventListener('click', async () => {
+    if (isUsbConnected) {
+      try {
+        await sendUsbCommand('STOP');
+        if (serialReader) { await serialReader.cancel(); serialReader.releaseLock(); serialReader = null; }
+        if (serialWriter) { serialWriter.releaseLock(); serialWriter = null; }
+        if (serialPort) { await serialPort.close(); serialPort = null; }
+      } catch (_) {}
+      isUsbConnected = false;
+      appendLog('Disconnected USB serial port.');
+      updateStatusUI();
+      return;
+    }
+
+    if (!('serial' in navigator)) {
+      appendLog('WebSerial API requires Chrome or Edge on desktop (HTTPS or localhost). Switching to Virtual Loopback!');
+      if (!isLoopback) startLoopback();
+      return;
+    }
+
+    try {
+      stopLoopback();
+      serialPort = await navigator.serial.requestPort();
+      await serialPort.open({ baudRate: 921600 });
+      serialWriter = serialPort.writable.getWriter();
+      isUsbConnected = true;
+      hasBgRef = false;
+      updateStatusUI();
+      appendLog('Connected to USB Potentiostat @ 921600 baud.');
+
+      await sendUsbCommand(`GAIN ${gainIdx}`);
+      await sendUsbCommand(`RATE ${scanRate}`);
+      await sendUsbCommand('START');
+
+      // Async line reader loop
+      const decoder = new TextDecoder();
+      let rxBuf = '';
+      serialReader = serialPort.readable.getReader();
+      (async () => {
+        try {
+          while (isUsbConnected && serialReader) {
+            const { value, done } = await serialReader.read();
+            if (done) break;
+            rxBuf += decoder.decode(value, { stream: true });
+            let nlIdx;
+            while ((nlIdx = rxBuf.indexOf('\n')) >= 0) {
+              const line = rxBuf.slice(0, nlIdx).trim();
+              rxBuf = rxBuf.slice(nlIdx + 1);
+              if (!line) continue;
+              if (line.startsWith('{')) {
+                try {
+                  const obj = JSON.parse(line);
+                  if (Array.isArray(obj.i)) ingestSweepFrame(obj);
+                  else appendLog(`RX ← ${line}`);
+                } catch (_) {}
+              } else {
+                appendLog(`RX ← ${line}`);
+              }
+            }
+          }
+        } catch (readErr) {
+          appendLog(`Serial stream ended: ${readErr.message}`);
+        }
+      })();
+    } catch (err) {
+      appendLog(`USB Connection cancelled/failed: ${err.message}`);
+      isUsbConnected = false;
+      updateStatusUI();
+    }
+  });
+
+  btnLoopback.addEventListener('click', () => {
+    if (isUsbConnected) return;
+    if (isLoopback) stopLoopback();
+    else startLoopback();
+  });
+
+  btnCapBg.addEventListener('click', () => {
+    bgAccumSum.fill(0);
+    bgAccumCount = 0;
+    bgTargetAvg = 10;
+    appendLog('Averaging next 10 sweeps for zero-drift background subtraction...');
+  });
+
+  selGain.addEventListener('change', () => {
+    gainIdx = Number(selGain.value);
+    hasBgRef = false;
+    sendUsbCommand(`GAIN ${gainIdx}`);
+    appendLog(`Switched TMUX1104 to GAIN ${gainIdx} (R_F = ${(TIA_RF[gainIdx] / 1e6).toFixed(2)} MΩ). Recapturing I_BG.`);
+  });
+
+  selRate.addEventListener('change', () => {
+    scanRate = Number(selRate.value);
+    hasBgRef = false;
+    sendUsbCommand(`RATE ${scanRate}`);
+    appendLog(`Set exact ratiometric scan rate to ${scanRate} V/s.`);
+  });
+
+  btnAbs.addEventListener('click', () => {
+    absEnabled = !absEnabled;
+    hasBgRef = false;
+    updateStatusUI();
+    sendUsbCommand(absEnabled ? 'ABS ON' : 'ABS OFF');
+    appendLog(`DAC8563 Ch-B Analog Background Subtraction: ${absEnabled ? 'ENABLED' : 'DISABLED'}.`);
+  });
+
+  selCell.addEventListener('change', () => {
+    cellPreset = selCell.value;
+    simDaBolusNm = 0;
+    simAaBolusUm = 0;
+    if (cellPreset === 'spce_fe' && gainIdx !== 0) {
+      gainIdx = 0;
+      selGain.value = '0';
+      appendLog('Auto-selected GAIN 0 (100 kΩ) for macro SPCE microampere currents.');
+    } else if (cellPreset !== 'spce_fe' && gainIdx === 0) {
+      gainIdx = 2;
+      selGain.value = '2';
+      appendLog('Auto-selected GAIN 2 (4.02 MΩ) for 7 µm CFME nanoampere currents.');
+    }
+    hasBgRef = false;
+    colorHistory = [];
+    renderColorPlot(5);
+  });
+
+  document.querySelectorAll('.ws-bolus-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!isUsbConnected && !isLoopback) startLoopback();
+      const daAdd = Number(btn.getAttribute('data-bolus-da') || 0);
+      const aaAdd = Number(btn.getAttribute('data-bolus-aa') || 0);
+      if (daAdd > 0) {
+        simDaBolusNm += daAdd;
+        sendUsbCommand(`BOLUS ${daAdd}`);
+        appendLog(`Injected +${daAdd} nM Dopamine bolus.`);
+      }
+      if (aaAdd > 0) {
+        simAaBolusUm += aaAdd;
+        appendLog(`Injected +${aaAdd} µM Ascorbic Acid (Vitamin C) interferent.`);
+      }
+    });
+  });
+
+  if (btnSend && cmdInput) {
+    const fireCmd = () => {
+      const v = cmdInput.value.trim();
+      if (!v) return;
+      if (isUsbConnected) sendUsbCommand(v);
+      else appendLog(`(Not connected to USB) Command queued locally: ${v}`);
+      cmdInput.value = '';
+    };
+    btnSend.addEventListener('click', fireCmd);
+    cmdInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') fireCmd(); });
+  }
+
+  btnCsv.addEventListener('click', () => {
+    const rows = ['index,potential_V,i_total_nA,i_bg_nA,delta_i_sub_nA'];
+    for (let k = 0; k < N_PTS; k++) {
+      rows.push(`${k},${potAxis[k].toFixed(4)},${lastRaw[k].toFixed(3)},${bgRef[k].toFixed(3)},${lastSub[k].toFixed(3)}`);
+    }
+    const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `neurostat-fscv-sweep-${scanRate}Vs-gain${gainIdx}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // Render an initial clean preview sweep + demo bolus snapshot so charts look alive immediately on page load!
+  generateVirtualFrame();
+  simDaBolusNm = 500;
+  for (let pre = 0; pre < 18; pre++) generateVirtualFrame();
+  simDaBolusNm = 0;
+
+  i18nRefreshHooks.push(updateStatusUI);
+  themeRefreshHooks.push((themeCols) => {
+    applyChartTheme(wsRawChart, themeCols);
+    applyChartTheme(wsSubChart, themeCols);
+  });
+}
+
+// =========================================================================
 // Initialize Everything on DOMContentLoaded
 // =========================================================================
 window.addEventListener('DOMContentLoaded', () => {
@@ -1205,6 +1827,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initCmosModule();
   initClinicalAndDbsModule();
   initIrlApplicationsModule();
+  initWebSerialModule();
   initNavigationAndScrollUX();
   initExtrasUX();
   setLanguage(currentLang);

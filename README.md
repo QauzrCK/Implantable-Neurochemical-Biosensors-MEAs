@@ -25,7 +25,7 @@ An interactive, bilingual (**Thai / English**) biomedical & electrical engineeri
 
 ---
 
-## What's Inside (Modules 0–7)
+## What's Inside (Modules 0–8 + Open-Source Benchtop PCB)
 
 | Module | Topic | Interactive Features |
 | :--- | :--- | :--- |
@@ -37,6 +37,7 @@ An interactive, bilingual (**Thai / English**) biomedical & electrical engineeri
 | **5. Clinical & DBS** | Chemometrics, disease models & closed-loop DBS | 4 clinical domain tabs, 5-stage DBS pipeline, & **Stimulus Parameter Explorer** |
 | **6. Real-World (IRL)** | Clinical & industrial translation | 6-scenario IRL deployment explorer & legacy vs. modern readiness table |
 | **7. Research Report** | Complete technical synthesis | Collapsible accordion report with **Expand/Collapse All**, **Copy**, and **Print / PDF** export |
+| **8. USB FSCV Hardware** | **NeuroStat-USB v1.0** (`~$77` 4-layer PCB) | **Live Chrome/Edge WebSerial Studio**, `10 Hz` Virtual Loopback, `DAC-B` Analog Background Sub, & rolling **FSCV False-Color Plot** |
 
 ---
 
@@ -62,6 +63,17 @@ Implantable-Neurochemical-Biosensors-MEAs/
 ├── assets/
 │   ├── biochip-overview.jpg    # Hair-scale biochip & microelectrode illustration
 │   └── how-it-works-steps.jpg  # 4-step closed-loop neurochemical workflow illustration
+├── hardware/                   # NeuroStat-USB v1.0 Open-Source Benchtop FSCV Potentiostat (~$77)
+│   ├── README_HARDWARE.md      # Signal-chain math, staged RC Dummy → PBS Beaker test plan & FMEA
+│   ├── BOM_JLCPCB_LCSC.csv     # Ready-to-order JLCPCB / LCSC SMT Bill of Materials with C-numbers
+│   ├── kicad_netlist_pinout.md # Pin-by-pin IC netlist, 4-layer ENIG stackup & 2.048V guard-ring rules
+│   ├── spice/                  # Ngspice/LTspice netlist (fscv_afe_tia.cir) & numerical ODE/noise verifier
+│   └── firmware/               # Deterministic 100 kHz ESP32-S3 PlatformIO C++ firmware + virtual loopback
+├── prototype/                  # Track 3 Full-System SPICE + Firmware + False-Color HIL Digital Twin
+│   ├── bench.html              # Live 10 Hz 2D False-Color FSCV Waterfall, TIA Scope & Closed-Loop DBS
+│   ├── fscv_potentiostat.cir   # LTspice/Ngspice netlist (+5V/4.096V/2.048V, LMP7721, DAC-B ABS)
+│   ├── firmware_sim.js         # Node.js 16-bit ADC, 4-analyte OLS/PCR & 30-s Closed-Loop DBS verifier
+│   └── README.md               # Digital Twin verification benchmarks & run instructions
 ├── .gitignore
 ├── LICENSE
 └── README.md

@@ -1,0 +1,128 @@
+* ============================================================================
+* NeuroStat-USB v1.0 — 3-Electrode FSCV Potentiostat & Femtoampere TIA SPICE
+* Compatible with: Ngspice 40+ and LTspice XVII / 24
+*
+* Signal Chain Simulated:
+*   1. VREF = +4.096V, V_VGND = +2.048V Precision Virtual Ground
+*   2. DAC8563 Ch-A 400 V/s Sweep (2.448V -> 0.748V -> 2.448V in 8.50 ms)
+*      -> E_cell = V_WE - V_RE = -0.40V -> +1.30V -> -0.40V
+*   3. 2-Pole 24 kHz RC Reconstruction Filter (3.3k + 2.2nF, 3.3k + 1.0nF)
+*   4. U3A/U3B OPA2320 Control Amplifier + Reference Electrometer Buffer
+*   5. 3-Electrode Randles + Behavioral Dopamine Cell (C_dl = 1.0 nF,
+*      R_u = 200 Ohm, 500 nM Dopamine = +6.5 nA @ +0.60V / -4.03 nA @ -0.20V)
+*   6. U2 LMP7721 TIA (Gain 2: R_F = 4.02 MOhm || 3.9 pF; or Gain 3: 10 MOhm
+*      with DAC8563 Ch-B Analog Background Subtraction via R_ABS = 2.00 MOhm)
+*   7. U4B + 15 kHz Anti-Aliasing Filter -> ADS8860 ADC Input Node (v(adc_in))
+* ============================================================================
+
+.title NeuroStat-USB v1.0 FSCV Analog Front-End (400 V/s, 1 nF CFME + 500 nM DA)
+
+* --- Parameters (Toggle ABS_EN=1 and RF_VAL=10Meg, CF_VAL=1.5p for Gain 3 + ABS) ---
+.param AVDD_VAL = 5.000
+.param VREF_VAL = 4.096
+.param VGND_VAL = 2.048
+.param RF_VAL   = 4.02Meg
+.param CF_VAL   = 3.9p
+.param CDL_VAL  = 1.0n
+.param DA_NM    = 500
+.param ABS_EN   = 0
+
+* --- Power Rails & Precision Reference ---
+V_AVDD  avdd  0  DC {AVDD_VAL}
+V_VREF  vref  0  DC {VREF_VAL}
+V_VGND  vgnd  0  DC {VGND_VAL}
+
+* --- DAC8563 Ch-A: 400 V/s Triangular Sweep (10 ms window, sweep from 0.5 ms to 9.0 ms) ---
+* E_cell = -0.40V -> V_DAC_A = 2.048 - (-0.40) = 2.448V
+* E_cell = +1.30V -> V_DAC_A = 2.048 - (+1.30) = 0.748V
+V_DAC_A dac_a 0 PWL(
++ 0.00m  2.448
++ 0.50m  2.448
++ 4.75m  0.748
++ 9.00m  2.448
++ 12.0m  2.448 )
+
+* --- 2-Pole 24 kHz Passive Reconstruction Filter ---
+R_REC1  dac_a     rec_mid   3.3k
+C_REC1  rec_mid   0         2.2n
+R_REC2  rec_mid   v_cmd     3.3k
+C_REC2  v_cmd     0         1.0n
+
+* --- Behavioral Precision CMOS Op-Amp Subcircuit (17 MHz GBP, 7 nV/rtHz, Rail-Clamped) ---
+* Pins: inp inn vcc vee out
+.subckt OPAMP_PREC inp inn vcc vee out params: GBP=17Meg RIN=1T ROUT=35
+R_IN   inp  inn  {RIN}
+G_GM   0    n1   inp inn 1m
+R_P1   n1   0    100Meg
+C_P1   n1   0    {1m / (2 * 3.14159265 * GBP)}
+B_CLMP n2   0    V = min(v(vcc)-0.03, max(v(vee)+0.03, v(n1)))
+R_OUT  n2   out  {ROUT}
+.ends OPAMP_PREC
+
+* --- U3A: Potentiostat Control Amplifier + U3B: Reference Electrometer Buffer ---
+X_U3A  v_cmd     u3a_inn   avdd 0  u3a_out  OPAMP_PREC GBP=20Meg RIN=10T ROUT=30
+R_ISO  u3a_out   ce_node   47
+C_COMP u3a_out   u3a_inn   47p
+R_FBRE re_buf    u3a_inn   1.0k
+
+X_U3B  re_node   re_buf    avdd 0  re_buf   OPAMP_PREC GBP=20Meg RIN=10T ROUT=30
+
+* --- 3-Electrode Electrochemical Cell (CE -> RE -> WE) ---
+* Solution resistance CE-to-RE (1.5 kOhm in PBS) + uncompensated RE-to-WE Ru (200 Ohm)
+R_SOL_CE  ce_node  re_node  1.5k
+R_U       re_node  cell_int 200
+
+* Double-Layer Capacitance (C_dl = 1.0 nF) + Leak Resistance (100 MOhm)
+C_DL      we_node  cell_int {CDL_VAL}
+R_CT_LEAK we_node  cell_int 100Meg
+
+* Behavioral Faradaic Dopamine Redox Current (Anodic +0.60V, Cathodic -0.20V)
+* E_cell = V(we_node) - V(re_node). Positive current flows WE -> cell_int during oxidation.
+B_FARADAIC we_node cell_int I = (
++   (13.0n * ({DA_NM}/1000.0)) * exp(-pow(((v(we_node)-v(re_node)) - 0.60)/0.16, 2)) * (ddt(v(we_node)-v(re_node)) > 0 ? 1 : 0)
++ - (8.06n * ({DA_NM}/1000.0)) * exp(-pow(((v(we_node)-v(re_node)) - (-0.20))/0.18, 2)) * (ddt(v(we_node)-v(re_node)) < 0 ? 1 : 0)
++ )
+
+* --- Optional DAC8563 Ch-B Analog Background Subtraction (ABS) ---
+* Injects +395 nA into WE during anodic ramp and -395 nA during cathodic ramp when ABS_EN=1,
+* shaped by R_ABS_LPF + C_ABS_LPF (matching V_cmd derivative turn-on/turn-off knee so
+* 10 MOhm TIA never clips at the +1.30V turnaround apex!)
+V_DAC_B dac_b_raw 0 PWL(
++ 0.00m  {VGND_VAL}
++ 0.50m  {VGND_VAL}
++ 0.51m  {VGND_VAL + ABS_EN * 0.790}
++ 4.75m  {VGND_VAL + ABS_EN * 0.790}
++ 4.76m  {VGND_VAL - ABS_EN * 0.790}
++ 9.00m  {VGND_VAL - ABS_EN * 0.790}
++ 9.01m  {VGND_VAL}
++ 12.0m  {VGND_VAL} )
+R_ABS_LPF dac_b_raw dac_b 3.3k
+C_ABS_LPF dac_b     vgnd  3.3n
+R_ABS     dac_b     we_node  2.00Meg
+
+* --- U2: LMP7721 Femtoampere Transimpedance Amplifier ---
+* Parasitic WE summing node + short guarded coax capacitance (~3.5 pF to VGND)
+C_PAR_WE  we_node  vgnd  3.5p
+X_U2      vgnd     we_node  avdd 0  tia_out  OPAMP_PREC GBP=17Meg RIN=100T ROUT=25
+R_F       we_node  tia_out  {RF_VAL}
+C_F       we_node  tia_out  {CF_VAL}
+
+* --- U4B + 15 kHz Anti-Aliasing Filter -> ADS8860 SAR Input ---
+X_U4B   tia_out  u4b_out  avdd 0  u4b_out  OPAMP_PREC GBP=20Meg RIN=10T ROUT=25
+R_AA    u4b_out  adc_in   1.0k
+C_AA    adc_in   vgnd     10n
+
+* --- Simulation Directives ---
+.tran 2u 11m 0 2u
+* For AC / Noise check in Ngspice, uncomment:
+* .noise v(adc_in) V_DAC_A dec 50 1 100k
+
+.control
+run
+let e_cell = v(we_node) - v(re_node)
+let i_rec_na = (v(adc_in) - 2.048) / 4.02e6 * 1e9
+wrdata fscv_tran_out.txt e_cell v(tia_out) v(adc_in) i_rec_na
+print max(v(adc_in)) min(v(adc_in)) max(i_rec_na) min(i_rec_na)
+.endc
+
+.end

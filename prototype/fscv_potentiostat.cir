@@ -1,0 +1,118 @@
+* =========================================================================
+* Track 3 Digital Twin: Full Single-Supply (+5V / +4.096V VREF / +2.048V VGND)
+* 3-Electrode FSCV Potentiostat with LMP7721 17-MHz Macromodel & DAC-B ABS
+* Compatible with LTspice XVII/24 and Ngspice
+* =========================================================================
+
+* --- User-Selectable Simulation Parameters ---
+.param v_scan=400          ; Scan rate (V/s): 100, 200, or 400
+.param c_dl=1.0n           ; 7 um CFME double-layer capacitance (F)
+.param c_cable=18p         ; Triax/RG-178 cable parasitic capacitance (<15 cm)
+.param r_sol=15k           ; Brain tissue / 1x PBS spreading resistance (Ohm)
+.param r_shunt=10Meg       ; Faradaic leakage / dummy-cell parallel R (Ohm)
+.param da_nM=250           ; Dopamine concentration (nM)
+.param sht_nM=80           ; Serotonin (5-HT) concentration (nM)
+.param aa_uM=100           ; Ascorbic acid interferent concentration (uM)
+
+* Gain Selection:
+*   GAIN 2 (ABS=0): r_f=4.02Meg, c_f=3.9p, abs_en=0
+*   GAIN 3 (ABS=1): r_f=10.0Meg, c_f=1.5p, abs_en=1 (cancels 380 nA I_BG!)
+.param r_f=10.0Meg
+.param c_f=1.5p
+.param abs_en=1            ; 1 = Enable DAC-B Analog Background Subtraction, 0 = Off
+.param r_abs=2.00Meg       ; Precision 0.1% ABS injection resistor
+
+* --- 1. Power & Ratiometric Reference Rails ---
+V_AVDD  avdd   0  DC 5.000
+V_VREF  vref   0  DC 4.096
+V_VGND  vgnd   0  DC 2.048
+
+* --- 2. DAC8563 Ch-A: Ratiometric FSCV Ramp ---
+* E_cell = V(WE) - V(RE) sweeps -0.400 V -> +1.300 V -> -0.400 V in 8.50 ms
+* Since V(WE) = V_VGND = 2.048 V, V_CMD = 2.048 V - E_cell:
+*   Hold (-0.400 V) -> 2.448 V (Code 39168)
+*   Peak (+1.300 V) -> 0.748 V (Code 11968)
+V_daca n_daca 0 PULSE(2.448 0.748 1.00m 4.25m 4.25m 1u 100m)
+
+* 2-Pole 25 kHz Reconstruction Filter (eliminates 62.5 uV DAC step glitches)
+R_rec1 n_daca n_f1 1.0k
+C_rec1 n_f1   vgnd 6.8n
+R_rec2 n_f1   n_cmd 1.0k
+C_rec2 n_cmd  vgnd 6.8n
+
+* --- 3. DAC8563 Ch-B: Analog Background Subtraction (ABS) ---
+* Injects I_ABS = (V_VGND - V_DACB) / R_ABS into WE summing node
+* Cancels +/- 380 nA rectangular C_dl*v charging current so 10 MOhm TIA stays in range
+B_dacb n_dacb 0 V = {
++  2.048 - abs_en * (
++    IF(TIME >= 1.00m & TIME < 5.25m,  0.760,
++    IF(TIME >= 5.25m & TIME <= 9.50m, -0.760, 0.0))
++  )
++ }
+R_abs_inj n_dacb n_we {r_abs}
+
+* --- 4. Control Amplifier (OPA2320, 20 MHz GBW) + 47 Ohm / 47 pF Lead Comp ---
+X_ctrl n_cmd n_re_fb avdd 0 n_ce_raw OPA_FAST
+R_ce_iso n_ce_raw n_ce 47
+C_ce_comp n_ce_raw n_re_fb 47p
+R_re_sense n_re n_re_fb 100
+
+* --- 5. 3-Electrode Brain / PBS Electrochemical Cell ---
+R_u     n_ce n_re {r_sol}
+C_edl   n_we n_re {c_dl}
+R_leak  n_we n_re {r_shunt}
+C_cab   n_we vgnd {c_cable}
+
+* Multi-Analyte Behavioral Faradaic Current (E_cell = V(n_we) - V(n_re))
+*   - Dopamine (DA): Ox +0.60 V, Red -0.20 V (13.0 nA/uM @ 400 V/s)
+*   - Serotonin (5-HT): Ox +0.54 V, narrow peak, Red +0.05 V (18.0 nA/uM @ 400 V/s)
+*   - Ascorbate (AA): Broad irreversible anodic wave > +0.28 V
+B_faradaic n_we n_re I = {
++  IF(ddt(V(n_we, n_re)) > 0,
++     (13.0n * (da_nM/1000)  * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.60)/0.15, 2))
++   + (18.0n * (sht_nM/1000) * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.54)/0.10, 2))
++   + (0.012n * aa_uM        * sqrt(v_scan/400)) / (1 + exp(-(V(n_we, n_re) - 0.35)/0.09)),
++    -(8.06n * (da_nM/1000)  * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) + 0.20)/0.17, 2))
++   - (7.20n * (sht_nM/1000) * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.05)/0.12, 2))
++  )
++ }
+
+* --- 6. LMP7721 Femtoampere TIA (17 MHz GBP, 3 fA I_B, 7 nV/rtHz) ---
+* V_TIA = V_VGND + (I_cell - I_ABS) * R_F
+X_tia vgnd n_we avdd 0 n_tia LMP7721_MODEL
+R_fb  n_we n_tia {r_f}
+C_fb  n_we n_tia {c_f}
+
+* Anti-Aliasing RC Filter before ADS8860 16-bit SAR ADC (fc = 159 kHz)
+R_aaf n_tia n_adc 100
+C_aaf n_adc 0     10n
+
+* =========================================================================
+* Subcircuit Macromodels (Single-Pole GBP + Rail Clamping + Input Parasitics)
+* =========================================================================
+.subckt LMP7721_MODEL inp inn vdd vss out
+C_in_cm1 inp vss 5.5p
+C_in_cm2 inn vss 5.5p
+I_bias1  inn vss 3f
+G_gm 0 n_int VALUE = { 1e-2 * (V(inp) - V(inn)) }
+R_p  n_int 0 10Meg               ; A_ol = 100 dB (1e5)
+C_p  n_int 0 93.6p               ; f_p = 170 Hz -> GBP = 17.0 MHz
+B_out out 0 V = { LIMIT(V(n_int), V(vss)+0.02, V(vdd)-0.02) }
+.ends LMP7721_MODEL
+
+.subckt OPA_FAST inp inn vdd vss out
+G_gm 0 n_int VALUE = { 1e-2 * (V(inp) - V(inn)) }
+R_p  n_int 0 10Meg
+C_p  n_int 0 79.6p               ; GBP = 20.0 MHz
+B_out out 0 V = { LIMIT(V(n_int), V(vss)+0.02, V(vdd)-0.02) }
+.ends OPA_FAST
+
+* --- 7. Simulation Directives ---
+* 1) Time-Domain FSCV Sweep (0 to 11 ms): Probe V(n_adc), V(n_we,n_re), I(R_fb)
+.tran 5u 11m 0 5u
+
+* 2) Input-Referred Noise Analysis (uncomment to run AC noise sweep 1 Hz - 100 kHz):
+* .noise V(n_adc) V_daca dec 50 1 100k
+
+.backanno
+.end

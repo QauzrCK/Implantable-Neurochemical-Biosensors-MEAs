@@ -186,6 +186,14 @@ html.dark .bg-\[\#f1f5f9\] { background-color: #1e293b !important; }
 html.dark .bg-teal-50,
 html.dark .bg-teal-50\/70 { background-color: rgba(13, 148, 136, 0.14) !important; }
 html.dark .bg-sky-50 { background-color: rgba(2, 132, 199, 0.14) !important; }
+html.dark .bg-teal-50\/40 { background-color: rgba(13, 148, 136, 0.10) !important; }
+html.dark select,
+html.dark input[type="text"],
+html.dark input[type="search"] {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
 html.dark .bg-indigo-50,
 html.dark .bg-\[\#eef2ff\] { background-color: rgba(79, 70, 229, 0.16) !important; }
 html.dark .bg-\[\#fef3c7\],

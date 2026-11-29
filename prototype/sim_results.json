@@ -1,0 +1,2148 @@
+{
+  "hardwareComparison": [
+    {
+      "mode": "GAIN 2 (4.02 MΩ, ABS OFF)",
+      "minV": 0.391,
+      "maxV": 3.739,
+      "clipped": 0,
+      "noisePa": 15.7
+    },
+    {
+      "mode": "GAIN 3 (10.0 MΩ, ABS OFF)",
+      "minV": -2.078,
+      "maxV": 6.259,
+      "clipped": 3378,
+      "noisePa": 0
+    },
+    {
+      "mode": "GAIN 3 (10.0 MΩ, ABS ON)",
+      "minV": 1.131,
+      "maxV": 3.862,
+      "clipped": 0,
+      "noisePa": 14.6
+    }
+  ],
+  "chemometrics": {
+    "truth": {
+      "daNm": 250,
+      "shtNm": 120,
+      "aaUm": 200,
+      "dPh": 0.08
+    },
+    "naiveDaNm": 588.33,
+    "pcrEstimate": {
+      "daNm": 249.97,
+      "shtNm": 120.02,
+      "aaUm": 199.91,
+      "dPh": 0.0799
+    }
+  },
+  "closedLoopDbs": {
+    "setpointNm": 140,
+    "settlingTimeS": 2.5,
+    "meanSteadyNm": 139.9,
+    "energySavedPct": 67.7,
+    "timeline": [
+      {
+        "t": 0,
+        "daTrueNm": 35,
+        "daMeasNm": 35.9,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.1,
+        "daTrueNm": 35,
+        "daMeasNm": 39,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.2,
+        "daTrueNm": 35,
+        "daMeasNm": 38.4,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.3,
+        "daTrueNm": 35,
+        "daMeasNm": 35.8,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.4,
+        "daTrueNm": 35,
+        "daMeasNm": 32,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.5,
+        "daTrueNm": 35,
+        "daMeasNm": 30.5,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.6,
+        "daTrueNm": 35,
+        "daMeasNm": 34.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.7,
+        "daTrueNm": 35,
+        "daMeasNm": 36.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.8,
+        "daTrueNm": 35,
+        "daMeasNm": 36.2,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 0.9,
+        "daTrueNm": 35,
+        "daMeasNm": 36.5,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1,
+        "daTrueNm": 35,
+        "daMeasNm": 34.2,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.1,
+        "daTrueNm": 35,
+        "daMeasNm": 39.9,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.2,
+        "daTrueNm": 35,
+        "daMeasNm": 35.3,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.3,
+        "daTrueNm": 35,
+        "daMeasNm": 31.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.4,
+        "daTrueNm": 35,
+        "daMeasNm": 32.8,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.5,
+        "daTrueNm": 35,
+        "daMeasNm": 33.8,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.6,
+        "daTrueNm": 35,
+        "daMeasNm": 31.7,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.7,
+        "daTrueNm": 35,
+        "daMeasNm": 34.8,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.8,
+        "daTrueNm": 35,
+        "daMeasNm": 34.7,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 1.9,
+        "daTrueNm": 35,
+        "daMeasNm": 39.9,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2,
+        "daTrueNm": 35,
+        "daMeasNm": 35.2,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.1,
+        "daTrueNm": 35,
+        "daMeasNm": 42.2,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.2,
+        "daTrueNm": 35,
+        "daMeasNm": 36.4,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.3,
+        "daTrueNm": 35,
+        "daMeasNm": 34.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.4,
+        "daTrueNm": 35,
+        "daMeasNm": 30.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.5,
+        "daTrueNm": 35,
+        "daMeasNm": 41.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.6,
+        "daTrueNm": 35,
+        "daMeasNm": 33.8,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.7,
+        "daTrueNm": 35,
+        "daMeasNm": 39.6,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.8,
+        "daTrueNm": 35,
+        "daMeasNm": 35.9,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 2.9,
+        "daTrueNm": 35,
+        "daMeasNm": 34.3,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3,
+        "daTrueNm": 35,
+        "daMeasNm": 29.1,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.1,
+        "daTrueNm": 35,
+        "daMeasNm": 35.2,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.2,
+        "daTrueNm": 35,
+        "daMeasNm": 39.6,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.3,
+        "daTrueNm": 35,
+        "daMeasNm": 32.2,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.4,
+        "daTrueNm": 35,
+        "daMeasNm": 38.9,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.5,
+        "daTrueNm": 35,
+        "daMeasNm": 36.4,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.6,
+        "daTrueNm": 35,
+        "daMeasNm": 37.3,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.7,
+        "daTrueNm": 35,
+        "daMeasNm": 35,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.8,
+        "daTrueNm": 35,
+        "daMeasNm": 34.4,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 3.9,
+        "daTrueNm": 35,
+        "daMeasNm": 32.7,
+        "freqHz": 0,
+        "pwMs": 0
+      },
+      {
+        "t": 4,
+        "daTrueNm": 56,
+        "daMeasNm": 39.4,
+        "freqHz": 93.3,
+        "pwMs": 0.72
+      },
+      {
+        "t": 4.1,
+        "daTrueNm": 73.6,
+        "daMeasNm": 57.5,
+        "freqHz": 92.9,
+        "pwMs": 0.72
+      },
+      {
+        "t": 4.2,
+        "daTrueNm": 87.9,
+        "daMeasNm": 73,
+        "freqHz": 90.1,
+        "pwMs": 0.7
+      },
+      {
+        "t": 4.3,
+        "daTrueNm": 99,
+        "daMeasNm": 85.2,
+        "freqHz": 86.6,
+        "pwMs": 0.67
+      },
+      {
+        "t": 4.4,
+        "daTrueNm": 107.2,
+        "daMeasNm": 97.4,
+        "freqHz": 82.3,
+        "pwMs": 0.64
+      },
+      {
+        "t": 4.5,
+        "daTrueNm": 113.3,
+        "daMeasNm": 103.2,
+        "freqHz": 79,
+        "pwMs": 0.61
+      },
+      {
+        "t": 4.6,
+        "daTrueNm": 117.1,
+        "daMeasNm": 115,
+        "freqHz": 74.6,
+        "pwMs": 0.58
+      },
+      {
+        "t": 4.7,
+        "daTrueNm": 120.1,
+        "daMeasNm": 111.9,
+        "freqHz": 73.1,
+        "pwMs": 0.57
+      },
+      {
+        "t": 4.8,
+        "daTrueNm": 121.8,
+        "daMeasNm": 120.7,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 4.9,
+        "daTrueNm": 122.8,
+        "daMeasNm": 121.6,
+        "freqHz": 69,
+        "pwMs": 0.54
+      },
+      {
+        "t": 5,
+        "daTrueNm": 123.5,
+        "daMeasNm": 122.3,
+        "freqHz": 68.2,
+        "pwMs": 0.53
+      },
+      {
+        "t": 5.1,
+        "daTrueNm": 123.7,
+        "daMeasNm": 125.8,
+        "freqHz": 67.2,
+        "pwMs": 0.52
+      },
+      {
+        "t": 5.2,
+        "daTrueNm": 123.9,
+        "daMeasNm": 124.7,
+        "freqHz": 67,
+        "pwMs": 0.52
+      },
+      {
+        "t": 5.3,
+        "daTrueNm": 124.6,
+        "daMeasNm": 118.7,
+        "freqHz": 68.7,
+        "pwMs": 0.53
+      },
+      {
+        "t": 5.4,
+        "daTrueNm": 125.1,
+        "daMeasNm": 126.9,
+        "freqHz": 68.1,
+        "pwMs": 0.53
+      },
+      {
+        "t": 5.5,
+        "daTrueNm": 125.8,
+        "daMeasNm": 123.4,
+        "freqHz": 68.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 5.6,
+        "daTrueNm": 126.2,
+        "daMeasNm": 129.5,
+        "freqHz": 68,
+        "pwMs": 0.53
+      },
+      {
+        "t": 5.7,
+        "daTrueNm": 127.1,
+        "daMeasNm": 121.1,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 5.8,
+        "daTrueNm": 127.8,
+        "daMeasNm": 129.3,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 5.9,
+        "daTrueNm": 128.8,
+        "daMeasNm": 124.2,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6,
+        "daTrueNm": 129.8,
+        "daMeasNm": 127.8,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.1,
+        "daTrueNm": 130.6,
+        "daMeasNm": 129.9,
+        "freqHz": 70.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.2,
+        "daTrueNm": 131.2,
+        "daMeasNm": 130.6,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 6.3,
+        "daTrueNm": 132.1,
+        "daMeasNm": 128.1,
+        "freqHz": 70.7,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.4,
+        "daTrueNm": 132.8,
+        "daMeasNm": 131.2,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.5,
+        "daTrueNm": 133.7,
+        "daMeasNm": 129.2,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.6,
+        "daTrueNm": 134.3,
+        "daMeasNm": 134.3,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.7,
+        "daTrueNm": 134.3,
+        "daMeasNm": 138.8,
+        "freqHz": 68.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 6.8,
+        "daTrueNm": 134.7,
+        "daMeasNm": 129.9,
+        "freqHz": 70.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 6.9,
+        "daTrueNm": 134.9,
+        "daMeasNm": 136.5,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 7,
+        "daTrueNm": 135.5,
+        "daMeasNm": 131.2,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 7.1,
+        "daTrueNm": 135.8,
+        "daMeasNm": 136.1,
+        "freqHz": 70.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 7.2,
+        "daTrueNm": 136.3,
+        "daMeasNm": 133.4,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 7.3,
+        "daTrueNm": 136.5,
+        "daMeasNm": 137.1,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 7.4,
+        "daTrueNm": 136.9,
+        "daMeasNm": 134.2,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 7.5,
+        "daTrueNm": 137.2,
+        "daMeasNm": 136.4,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 7.6,
+        "daTrueNm": 137.6,
+        "daMeasNm": 135.1,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 7.7,
+        "daTrueNm": 137.5,
+        "daMeasNm": 141.7,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 7.8,
+        "daTrueNm": 137.7,
+        "daMeasNm": 134.3,
+        "freqHz": 70.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 7.9,
+        "daTrueNm": 137.7,
+        "daMeasNm": 138.5,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 8,
+        "daTrueNm": 137.7,
+        "daMeasNm": 139.2,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 8.1,
+        "daTrueNm": 137.8,
+        "daMeasNm": 135.8,
+        "freqHz": 70.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 8.2,
+        "daTrueNm": 137.8,
+        "daMeasNm": 140.1,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 8.3,
+        "daTrueNm": 137.8,
+        "daMeasNm": 137.8,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 8.4,
+        "daTrueNm": 137.7,
+        "daMeasNm": 139.8,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 8.5,
+        "daTrueNm": 137.8,
+        "daMeasNm": 136.3,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 8.6,
+        "daTrueNm": 138,
+        "daMeasNm": 137.2,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 8.7,
+        "daTrueNm": 138.6,
+        "daMeasNm": 134.1,
+        "freqHz": 71.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 8.8,
+        "daTrueNm": 139.1,
+        "daMeasNm": 136.9,
+        "freqHz": 71.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 8.9,
+        "daTrueNm": 139.3,
+        "daMeasNm": 140.6,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9,
+        "daTrueNm": 139.6,
+        "daMeasNm": 136.8,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9.1,
+        "daTrueNm": 140,
+        "daMeasNm": 136.7,
+        "freqHz": 71.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9.2,
+        "daTrueNm": 140.2,
+        "daMeasNm": 139.4,
+        "freqHz": 70.7,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9.3,
+        "daTrueNm": 140.4,
+        "daMeasNm": 138.4,
+        "freqHz": 70.7,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9.4,
+        "daTrueNm": 140.6,
+        "daMeasNm": 139.3,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9.5,
+        "daTrueNm": 140.8,
+        "daMeasNm": 137.7,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 9.6,
+        "daTrueNm": 140.7,
+        "daMeasNm": 141.7,
+        "freqHz": 70.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 9.7,
+        "daTrueNm": 140.4,
+        "daMeasNm": 142.4,
+        "freqHz": 69.4,
+        "pwMs": 0.54
+      },
+      {
+        "t": 9.8,
+        "daTrueNm": 140,
+        "daMeasNm": 141.4,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 9.9,
+        "daTrueNm": 139.8,
+        "daMeasNm": 139.4,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 10,
+        "daTrueNm": 139.1,
+        "daMeasNm": 146.3,
+        "freqHz": 68,
+        "pwMs": 0.53
+      },
+      {
+        "t": 10.1,
+        "daTrueNm": 138.4,
+        "daMeasNm": 141.7,
+        "freqHz": 68.1,
+        "pwMs": 0.53
+      },
+      {
+        "t": 10.2,
+        "daTrueNm": 138.1,
+        "daMeasNm": 138.2,
+        "freqHz": 69,
+        "pwMs": 0.54
+      },
+      {
+        "t": 10.3,
+        "daTrueNm": 138.3,
+        "daMeasNm": 135.7,
+        "freqHz": 70.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 10.4,
+        "daTrueNm": 138.6,
+        "daMeasNm": 137.9,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 10.5,
+        "daTrueNm": 139,
+        "daMeasNm": 136.8,
+        "freqHz": 71,
+        "pwMs": 0.55
+      },
+      {
+        "t": 10.6,
+        "daTrueNm": 139.4,
+        "daMeasNm": 138.4,
+        "freqHz": 71,
+        "pwMs": 0.55
+      },
+      {
+        "t": 10.7,
+        "daTrueNm": 139.2,
+        "daMeasNm": 144.4,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 10.8,
+        "daTrueNm": 139.7,
+        "daMeasNm": 133,
+        "freqHz": 71.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 10.9,
+        "daTrueNm": 140,
+        "daMeasNm": 139.3,
+        "freqHz": 71,
+        "pwMs": 0.55
+      },
+      {
+        "t": 11,
+        "daTrueNm": 140,
+        "daMeasNm": 142.2,
+        "freqHz": 70.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 11.1,
+        "daTrueNm": 139.9,
+        "daMeasNm": 140.7,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 11.2,
+        "daTrueNm": 140.2,
+        "daMeasNm": 136.5,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 11.3,
+        "daTrueNm": 140.2,
+        "daMeasNm": 140.7,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 11.4,
+        "daTrueNm": 140.2,
+        "daMeasNm": 141.1,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 11.5,
+        "daTrueNm": 140.3,
+        "daMeasNm": 138,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 11.6,
+        "daTrueNm": 140,
+        "daMeasNm": 143.5,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 11.7,
+        "daTrueNm": 139.7,
+        "daMeasNm": 141.7,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 11.8,
+        "daTrueNm": 139.7,
+        "daMeasNm": 138.3,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 11.9,
+        "daTrueNm": 139.7,
+        "daMeasNm": 138.7,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 12,
+        "daTrueNm": 140,
+        "daMeasNm": 137.7,
+        "freqHz": 70.7,
+        "pwMs": 0.55
+      },
+      {
+        "t": 12.1,
+        "daTrueNm": 140,
+        "daMeasNm": 141.9,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 12.2,
+        "daTrueNm": 140,
+        "daMeasNm": 138.8,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 12.3,
+        "daTrueNm": 140.4,
+        "daMeasNm": 136.7,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 12.4,
+        "daTrueNm": 140.7,
+        "daMeasNm": 139.2,
+        "freqHz": 71,
+        "pwMs": 0.55
+      },
+      {
+        "t": 12.5,
+        "daTrueNm": 140.6,
+        "daMeasNm": 141.8,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 12.6,
+        "daTrueNm": 140.6,
+        "daMeasNm": 140.6,
+        "freqHz": 70.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 12.7,
+        "daTrueNm": 140.4,
+        "daMeasNm": 141,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 12.8,
+        "daTrueNm": 140,
+        "daMeasNm": 143.9,
+        "freqHz": 69,
+        "pwMs": 0.54
+      },
+      {
+        "t": 12.9,
+        "daTrueNm": 139.6,
+        "daMeasNm": 141.5,
+        "freqHz": 69,
+        "pwMs": 0.54
+      },
+      {
+        "t": 13,
+        "daTrueNm": 138.9,
+        "daMeasNm": 144.4,
+        "freqHz": 68.2,
+        "pwMs": 0.53
+      },
+      {
+        "t": 13.1,
+        "daTrueNm": 138.7,
+        "daMeasNm": 137.7,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 13.2,
+        "daTrueNm": 138.8,
+        "daMeasNm": 137.8,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 13.3,
+        "daTrueNm": 138.8,
+        "daMeasNm": 140.9,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 13.4,
+        "daTrueNm": 138.5,
+        "daMeasNm": 142.8,
+        "freqHz": 69.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 13.5,
+        "daTrueNm": 138.5,
+        "daMeasNm": 137.9,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 13.6,
+        "daTrueNm": 138.9,
+        "daMeasNm": 135.9,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 13.7,
+        "daTrueNm": 139.8,
+        "daMeasNm": 132.5,
+        "freqHz": 72.4,
+        "pwMs": 0.56
+      },
+      {
+        "t": 13.8,
+        "daTrueNm": 140.2,
+        "daMeasNm": 142,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 13.9,
+        "daTrueNm": 140.4,
+        "daMeasNm": 140.1,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 14,
+        "daTrueNm": 140.3,
+        "daMeasNm": 142.4,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.1,
+        "daTrueNm": 140.4,
+        "daMeasNm": 137.9,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 14.2,
+        "daTrueNm": 140.4,
+        "daMeasNm": 140.9,
+        "freqHz": 70.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 14.3,
+        "daTrueNm": 140.3,
+        "daMeasNm": 141.6,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.4,
+        "daTrueNm": 140.1,
+        "daMeasNm": 140.6,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.5,
+        "daTrueNm": 139.8,
+        "daMeasNm": 142.1,
+        "freqHz": 69.4,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.6,
+        "daTrueNm": 139.6,
+        "daMeasNm": 140.7,
+        "freqHz": 69.4,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.7,
+        "daTrueNm": 139.3,
+        "daMeasNm": 141.8,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.8,
+        "daTrueNm": 139.2,
+        "daMeasNm": 138.7,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 14.9,
+        "daTrueNm": 139.2,
+        "daMeasNm": 139.9,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 15,
+        "daTrueNm": 139.6,
+        "daMeasNm": 134.7,
+        "freqHz": 71.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 15.1,
+        "daTrueNm": 139.8,
+        "daMeasNm": 141.3,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 15.2,
+        "daTrueNm": 139.9,
+        "daMeasNm": 139.7,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 15.3,
+        "daTrueNm": 139.7,
+        "daMeasNm": 143,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 15.4,
+        "daTrueNm": 139.6,
+        "daMeasNm": 140.5,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 15.5,
+        "daTrueNm": 139.8,
+        "daMeasNm": 136.8,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 15.6,
+        "daTrueNm": 140.1,
+        "daMeasNm": 137.7,
+        "freqHz": 71,
+        "pwMs": 0.55
+      },
+      {
+        "t": 15.7,
+        "daTrueNm": 140.4,
+        "daMeasNm": 138.3,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 15.8,
+        "daTrueNm": 140.9,
+        "daMeasNm": 137.2,
+        "freqHz": 71.5,
+        "pwMs": 0.56
+      },
+      {
+        "t": 15.9,
+        "daTrueNm": 141.3,
+        "daMeasNm": 139.3,
+        "freqHz": 71.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 16,
+        "daTrueNm": 141.4,
+        "daMeasNm": 140.9,
+        "freqHz": 70.7,
+        "pwMs": 0.55
+      },
+      {
+        "t": 16.1,
+        "daTrueNm": 141.1,
+        "daMeasNm": 144.1,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 16.2,
+        "daTrueNm": 141.2,
+        "daMeasNm": 137.3,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 16.3,
+        "daTrueNm": 141,
+        "daMeasNm": 142.5,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 16.4,
+        "daTrueNm": 141.1,
+        "daMeasNm": 137.8,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 16.5,
+        "daTrueNm": 141.1,
+        "daMeasNm": 140.5,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 16.6,
+        "daTrueNm": 141.1,
+        "daMeasNm": 139.9,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 16.7,
+        "daTrueNm": 140.9,
+        "daMeasNm": 141.5,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 16.8,
+        "daTrueNm": 140.6,
+        "daMeasNm": 142.3,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 16.9,
+        "daTrueNm": 140.4,
+        "daMeasNm": 140.4,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17,
+        "daTrueNm": 140.3,
+        "daMeasNm": 139.3,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.1,
+        "daTrueNm": 140.4,
+        "daMeasNm": 138.9,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 17.2,
+        "daTrueNm": 140.2,
+        "daMeasNm": 142.8,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.3,
+        "daTrueNm": 139.8,
+        "daMeasNm": 143.2,
+        "freqHz": 69,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.4,
+        "daTrueNm": 139.6,
+        "daMeasNm": 138.7,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.5,
+        "daTrueNm": 139.6,
+        "daMeasNm": 139.6,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.6,
+        "daTrueNm": 139.5,
+        "daMeasNm": 140.7,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.7,
+        "daTrueNm": 139.3,
+        "daMeasNm": 141.6,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 17.8,
+        "daTrueNm": 139.4,
+        "daMeasNm": 136.7,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 17.9,
+        "daTrueNm": 139.4,
+        "daMeasNm": 141.5,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 18,
+        "daTrueNm": 129.9,
+        "daMeasNm": 140.1,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 18.1,
+        "daTrueNm": 122.2,
+        "daMeasNm": 128,
+        "freqHz": 73,
+        "pwMs": 0.57
+      },
+      {
+        "t": 18.2,
+        "daTrueNm": 116.5,
+        "daMeasNm": 121.9,
+        "freqHz": 76.6,
+        "pwMs": 0.59
+      },
+      {
+        "t": 18.3,
+        "daTrueNm": 113.2,
+        "daMeasNm": 113.3,
+        "freqHz": 81.3,
+        "pwMs": 0.63
+      },
+      {
+        "t": 18.4,
+        "daTrueNm": 111.7,
+        "daMeasNm": 112.4,
+        "freqHz": 84.9,
+        "pwMs": 0.66
+      },
+      {
+        "t": 18.5,
+        "daTrueNm": 111.9,
+        "daMeasNm": 108.8,
+        "freqHz": 88.6,
+        "pwMs": 0.69
+      },
+      {
+        "t": 18.6,
+        "daTrueNm": 113,
+        "daMeasNm": 110.4,
+        "freqHz": 91,
+        "pwMs": 0.7
+      },
+      {
+        "t": 18.7,
+        "daTrueNm": 114.7,
+        "daMeasNm": 113.6,
+        "freqHz": 92.2,
+        "pwMs": 0.71
+      },
+      {
+        "t": 18.8,
+        "daTrueNm": 115.9,
+        "daMeasNm": 120.8,
+        "freqHz": 91.6,
+        "pwMs": 0.71
+      },
+      {
+        "t": 18.9,
+        "daTrueNm": 118,
+        "daMeasNm": 111.4,
+        "freqHz": 93.9,
+        "pwMs": 0.73
+      },
+      {
+        "t": 19,
+        "daTrueNm": 120.3,
+        "daMeasNm": 115.8,
+        "freqHz": 94.8,
+        "pwMs": 0.73
+      },
+      {
+        "t": 19.1,
+        "daTrueNm": 122.3,
+        "daMeasNm": 120.8,
+        "freqHz": 94.5,
+        "pwMs": 0.73
+      },
+      {
+        "t": 19.2,
+        "daTrueNm": 124.1,
+        "daMeasNm": 122.3,
+        "freqHz": 94.3,
+        "pwMs": 0.73
+      },
+      {
+        "t": 19.3,
+        "daTrueNm": 125.2,
+        "daMeasNm": 126.7,
+        "freqHz": 93.4,
+        "pwMs": 0.72
+      },
+      {
+        "t": 19.4,
+        "daTrueNm": 126.2,
+        "daMeasNm": 126.8,
+        "freqHz": 93,
+        "pwMs": 0.72
+      },
+      {
+        "t": 19.5,
+        "daTrueNm": 127.5,
+        "daMeasNm": 122.6,
+        "freqHz": 94.1,
+        "pwMs": 0.73
+      },
+      {
+        "t": 19.6,
+        "daTrueNm": 128.2,
+        "daMeasNm": 131.3,
+        "freqHz": 92.8,
+        "pwMs": 0.72
+      },
+      {
+        "t": 19.7,
+        "daTrueNm": 128.8,
+        "daMeasNm": 129.4,
+        "freqHz": 92.7,
+        "pwMs": 0.72
+      },
+      {
+        "t": 19.8,
+        "daTrueNm": 129,
+        "daMeasNm": 132.7,
+        "freqHz": 92,
+        "pwMs": 0.71
+      },
+      {
+        "t": 19.9,
+        "daTrueNm": 129.7,
+        "daMeasNm": 126.5,
+        "freqHz": 93.3,
+        "pwMs": 0.72
+      },
+      {
+        "t": 20,
+        "daTrueNm": 130.1,
+        "daMeasNm": 133.3,
+        "freqHz": 92.6,
+        "pwMs": 0.72
+      },
+      {
+        "t": 20.1,
+        "daTrueNm": 130.4,
+        "daMeasNm": 132.8,
+        "freqHz": 92.4,
+        "pwMs": 0.72
+      },
+      {
+        "t": 20.2,
+        "daTrueNm": 131.2,
+        "daMeasNm": 128.1,
+        "freqHz": 93.6,
+        "pwMs": 0.72
+      },
+      {
+        "t": 20.3,
+        "daTrueNm": 132.1,
+        "daMeasNm": 129.7,
+        "freqHz": 94.1,
+        "pwMs": 0.73
+      },
+      {
+        "t": 20.4,
+        "daTrueNm": 132.8,
+        "daMeasNm": 133.5,
+        "freqHz": 93.7,
+        "pwMs": 0.73
+      },
+      {
+        "t": 20.5,
+        "daTrueNm": 133.9,
+        "daMeasNm": 129,
+        "freqHz": 94.7,
+        "pwMs": 0.73
+      },
+      {
+        "t": 20.6,
+        "daTrueNm": 135.2,
+        "daMeasNm": 129.7,
+        "freqHz": 95.3,
+        "pwMs": 0.74
+      },
+      {
+        "t": 20.7,
+        "daTrueNm": 136.1,
+        "daMeasNm": 133.7,
+        "freqHz": 94.9,
+        "pwMs": 0.73
+      },
+      {
+        "t": 20.8,
+        "daTrueNm": 136.3,
+        "daMeasNm": 139.8,
+        "freqHz": 93.2,
+        "pwMs": 0.72
+      },
+      {
+        "t": 20.9,
+        "daTrueNm": 136.3,
+        "daMeasNm": 136.9,
+        "freqHz": 92.9,
+        "pwMs": 0.72
+      },
+      {
+        "t": 21,
+        "daTrueNm": 146,
+        "daMeasNm": 135.1,
+        "freqHz": 93.2,
+        "pwMs": 0.72
+      },
+      {
+        "t": 21.1,
+        "daTrueNm": 154,
+        "daMeasNm": 144.6,
+        "freqHz": 91.1,
+        "pwMs": 0.71
+      },
+      {
+        "t": 21.2,
+        "daTrueNm": 160.1,
+        "daMeasNm": 151.6,
+        "freqHz": 87.9,
+        "pwMs": 0.68
+      },
+      {
+        "t": 21.3,
+        "daTrueNm": 163.6,
+        "daMeasNm": 164.5,
+        "freqHz": 82.6,
+        "pwMs": 0.64
+      },
+      {
+        "t": 21.4,
+        "daTrueNm": 165.2,
+        "daMeasNm": 165.3,
+        "freqHz": 78.6,
+        "pwMs": 0.61
+      },
+      {
+        "t": 21.5,
+        "daTrueNm": 165.6,
+        "daMeasNm": 164.7,
+        "freqHz": 75.8,
+        "pwMs": 0.59
+      },
+      {
+        "t": 21.6,
+        "daTrueNm": 164.9,
+        "daMeasNm": 167.1,
+        "freqHz": 73.1,
+        "pwMs": 0.57
+      },
+      {
+        "t": 21.7,
+        "daTrueNm": 163.7,
+        "daMeasNm": 164.2,
+        "freqHz": 71.6,
+        "pwMs": 0.56
+      },
+      {
+        "t": 21.8,
+        "daTrueNm": 162,
+        "daMeasNm": 166.2,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 21.9,
+        "daTrueNm": 159.9,
+        "daMeasNm": 165.3,
+        "freqHz": 68.4,
+        "pwMs": 0.53
+      },
+      {
+        "t": 22,
+        "daTrueNm": 157.9,
+        "daMeasNm": 159.4,
+        "freqHz": 68.6,
+        "pwMs": 0.53
+      },
+      {
+        "t": 22.1,
+        "daTrueNm": 156,
+        "daMeasNm": 159.9,
+        "freqHz": 68.2,
+        "pwMs": 0.53
+      },
+      {
+        "t": 22.2,
+        "daTrueNm": 154.6,
+        "daMeasNm": 152.4,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.3,
+        "daTrueNm": 153.3,
+        "daMeasNm": 155.7,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.4,
+        "daTrueNm": 152,
+        "daMeasNm": 154,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.5,
+        "daTrueNm": 151,
+        "daMeasNm": 151.6,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.6,
+        "daTrueNm": 150.1,
+        "daMeasNm": 151.3,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.7,
+        "daTrueNm": 149.3,
+        "daMeasNm": 149.7,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.8,
+        "daTrueNm": 148.4,
+        "daMeasNm": 151.7,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 22.9,
+        "daTrueNm": 147.9,
+        "daMeasNm": 145.5,
+        "freqHz": 70.5,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23,
+        "daTrueNm": 147.3,
+        "daMeasNm": 149.6,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 23.1,
+        "daTrueNm": 146.8,
+        "daMeasNm": 147,
+        "freqHz": 70.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23.2,
+        "daTrueNm": 146.6,
+        "daMeasNm": 143.9,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23.3,
+        "daTrueNm": 146.2,
+        "daMeasNm": 147.5,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23.4,
+        "daTrueNm": 146.1,
+        "daMeasNm": 143.1,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23.5,
+        "daTrueNm": 145.9,
+        "daMeasNm": 145.2,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23.6,
+        "daTrueNm": 145.7,
+        "daMeasNm": 145.6,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 23.7,
+        "daTrueNm": 145.1,
+        "daMeasNm": 148.2,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 23.8,
+        "daTrueNm": 144.7,
+        "daMeasNm": 143.8,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 23.9,
+        "daTrueNm": 144.2,
+        "daMeasNm": 146,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24,
+        "daTrueNm": 143.6,
+        "daMeasNm": 146.1,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.1,
+        "daTrueNm": 142.9,
+        "daMeasNm": 146.2,
+        "freqHz": 68.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.2,
+        "daTrueNm": 142,
+        "daMeasNm": 147.8,
+        "freqHz": 68.2,
+        "pwMs": 0.53
+      },
+      {
+        "t": 24.3,
+        "daTrueNm": 141.5,
+        "daMeasNm": 141.9,
+        "freqHz": 69.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.4,
+        "daTrueNm": 141.3,
+        "daMeasNm": 140.7,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.5,
+        "daTrueNm": 141.1,
+        "daMeasNm": 142.7,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.6,
+        "daTrueNm": 140.8,
+        "daMeasNm": 144.3,
+        "freqHz": 69.4,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.7,
+        "daTrueNm": 140.6,
+        "daMeasNm": 141.9,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 24.8,
+        "daTrueNm": 140.7,
+        "daMeasNm": 139.3,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 24.9,
+        "daTrueNm": 140.7,
+        "daMeasNm": 141.4,
+        "freqHz": 70.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25,
+        "daTrueNm": 140.7,
+        "daMeasNm": 141.5,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.1,
+        "daTrueNm": 140.7,
+        "daMeasNm": 142,
+        "freqHz": 70.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.2,
+        "daTrueNm": 141,
+        "daMeasNm": 137.1,
+        "freqHz": 71.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.3,
+        "daTrueNm": 141.3,
+        "daMeasNm": 140.5,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.4,
+        "daTrueNm": 141.2,
+        "daMeasNm": 144.3,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 25.5,
+        "daTrueNm": 141.4,
+        "daMeasNm": 137.8,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.6,
+        "daTrueNm": 141.2,
+        "daMeasNm": 143.9,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 25.7,
+        "daTrueNm": 141.2,
+        "daMeasNm": 140.1,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.8,
+        "daTrueNm": 141.3,
+        "daMeasNm": 139.1,
+        "freqHz": 70.7,
+        "pwMs": 0.55
+      },
+      {
+        "t": 25.9,
+        "daTrueNm": 141.4,
+        "daMeasNm": 140.8,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 26,
+        "daTrueNm": 141.5,
+        "daMeasNm": 139.8,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 26.1,
+        "daTrueNm": 141.8,
+        "daMeasNm": 138.2,
+        "freqHz": 71.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 26.2,
+        "daTrueNm": 141.7,
+        "daMeasNm": 143.5,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 26.3,
+        "daTrueNm": 141.4,
+        "daMeasNm": 143.9,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 26.4,
+        "daTrueNm": 140.6,
+        "daMeasNm": 146.5,
+        "freqHz": 68.3,
+        "pwMs": 0.53
+      },
+      {
+        "t": 26.5,
+        "daTrueNm": 140.3,
+        "daMeasNm": 138.9,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 26.6,
+        "daTrueNm": 140,
+        "daMeasNm": 141.5,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 26.7,
+        "daTrueNm": 139.9,
+        "daMeasNm": 138.7,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 26.8,
+        "daTrueNm": 139.6,
+        "daMeasNm": 143.9,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 26.9,
+        "daTrueNm": 139.4,
+        "daMeasNm": 140.4,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27,
+        "daTrueNm": 139.4,
+        "daMeasNm": 139,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.1,
+        "daTrueNm": 139.2,
+        "daMeasNm": 141.8,
+        "freqHz": 69.6,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.2,
+        "daTrueNm": 139.1,
+        "daMeasNm": 141,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.3,
+        "daTrueNm": 138.9,
+        "daMeasNm": 141.5,
+        "freqHz": 69.4,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.4,
+        "daTrueNm": 138.9,
+        "daMeasNm": 138.4,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.5,
+        "daTrueNm": 139.1,
+        "daMeasNm": 139,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 27.6,
+        "daTrueNm": 139.1,
+        "daMeasNm": 140.7,
+        "freqHz": 70,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.7,
+        "daTrueNm": 139.5,
+        "daMeasNm": 136.7,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 27.8,
+        "daTrueNm": 139.2,
+        "daMeasNm": 145.9,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 27.9,
+        "daTrueNm": 139.1,
+        "daMeasNm": 138.7,
+        "freqHz": 69.8,
+        "pwMs": 0.54
+      },
+      {
+        "t": 28,
+        "daTrueNm": 139,
+        "daMeasNm": 140.6,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 28.1,
+        "daTrueNm": 139,
+        "daMeasNm": 139.6,
+        "freqHz": 69.9,
+        "pwMs": 0.54
+      },
+      {
+        "t": 28.2,
+        "daTrueNm": 139,
+        "daMeasNm": 141,
+        "freqHz": 69.7,
+        "pwMs": 0.54
+      },
+      {
+        "t": 28.3,
+        "daTrueNm": 138.8,
+        "daMeasNm": 141.8,
+        "freqHz": 69.3,
+        "pwMs": 0.54
+      },
+      {
+        "t": 28.4,
+        "daTrueNm": 139.1,
+        "daMeasNm": 134.6,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 28.5,
+        "daTrueNm": 139.6,
+        "daMeasNm": 137.9,
+        "freqHz": 71.1,
+        "pwMs": 0.55
+      },
+      {
+        "t": 28.6,
+        "daTrueNm": 140.1,
+        "daMeasNm": 137.5,
+        "freqHz": 71.4,
+        "pwMs": 0.55
+      },
+      {
+        "t": 28.7,
+        "daTrueNm": 140.3,
+        "daMeasNm": 140.8,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 28.8,
+        "daTrueNm": 140.7,
+        "daMeasNm": 137.2,
+        "freqHz": 71.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 28.9,
+        "daTrueNm": 140.9,
+        "daMeasNm": 140.6,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 29,
+        "daTrueNm": 140.9,
+        "daMeasNm": 141.3,
+        "freqHz": 70.3,
+        "pwMs": 0.55
+      },
+      {
+        "t": 29.1,
+        "daTrueNm": 141.1,
+        "daMeasNm": 138.3,
+        "freqHz": 70.8,
+        "pwMs": 0.55
+      },
+      {
+        "t": 29.2,
+        "daTrueNm": 140.7,
+        "daMeasNm": 145.9,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 29.3,
+        "daTrueNm": 140.8,
+        "daMeasNm": 135.8,
+        "freqHz": 70.6,
+        "pwMs": 0.55
+      },
+      {
+        "t": 29.4,
+        "daTrueNm": 141.1,
+        "daMeasNm": 137.3,
+        "freqHz": 71.2,
+        "pwMs": 0.55
+      },
+      {
+        "t": 29.5,
+        "daTrueNm": 141.3,
+        "daMeasNm": 139.9,
+        "freqHz": 70.9,
+        "pwMs": 0.55
+      },
+      {
+        "t": 29.6,
+        "daTrueNm": 141.2,
+        "daMeasNm": 142.6,
+        "freqHz": 70.1,
+        "pwMs": 0.54
+      },
+      {
+        "t": 29.7,
+        "daTrueNm": 140.8,
+        "daMeasNm": 144,
+        "freqHz": 69.2,
+        "pwMs": 0.54
+      },
+      {
+        "t": 29.8,
+        "daTrueNm": 140.5,
+        "daMeasNm": 140.5,
+        "freqHz": 69.5,
+        "pwMs": 0.54
+      },
+      {
+        "t": 29.9,
+        "daTrueNm": 140.2,
+        "daMeasNm": 141.1,
+        "freqHz": 69.4,
+        "pwMs": 0.54
+      }
+    ]
+  }
+}

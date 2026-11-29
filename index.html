@@ -78,6 +78,9 @@
 
         <!-- ปุ่ม Glossary, สลับภาษา ไทย / English และ Light / Dark Mode -->
         <div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+          <a href="prototype/bench.html" data-i18n="header.bench" class="px-2.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-medium text-[#0f766e] hover:border-[#0d9488] transition">
+            🔬 Virtual Bench
+          </a>
           <button id="btn-open-glossary" type="button" data-i18n="header.glossary" class="px-2.5 py-1.5 rounded-xl bg-[#f1f5f9] border border-slate-200 text-xs font-medium text-[#334155] hover:border-[#0d9488] hover:text-[#0f766e] transition">
             📖 คำศัพท์
           </button>
@@ -105,6 +108,7 @@
         <a href="#module-5" data-i18n="nav.m5" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">5. คลินิก &amp; DBS</a>
         <a href="#module-6" data-i18n="nav.m6" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">6. การใช้งานจริง (IRL)</a>
         <a href="#module-7" data-i18n="nav.m7" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">7. บทความวิจัย</a>
+        <a href="#module-8" data-i18n="nav.m8" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">8. ฮาร์ดแวร์ USB FSCV</a>
       </nav>
     </div>
   </header>
@@ -1121,6 +1125,295 @@
             </div>
           </details>
         </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- โมดูลที่ 8: ฮาร์ดแวร์ตั้งโต๊ะ USB FSCV & ห้องปฏิบัติการ WebSerial สด    -->
+    <!-- ===================================================================== -->
+    <section id="module-8" class="scroll-mt-32 space-y-6 module-divider">
+      <div class="clinical-card p-6 sm:p-8 space-y-6">
+        <!-- Header & Connection Toolbar -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="max-w-3xl space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-i18n="m8.badge" class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] text-xs font-semibold">
+                🔌 โมดูลที่ 8 · ฮาร์ดแวร์ต้นแบบ NeuroStat-USB v1.0 &amp; WebSerial Studio (~$77)
+              </span>
+              <span id="ws-status-badge" class="px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-xs font-medium">
+                ⚪ Standby (Disconnected)
+              </span>
+            </div>
+            <h2 data-i18n="m8.title" class="text-xl sm:text-2xl font-bold text-[#0f172a] leading-snug">
+              วงจร Potentiostat 3 ขั้วแบบ USB 4 เลเยอร์ และการแสดงผลโวลแทมโมแกรมสดผ่าน WebSerial
+            </h2>
+            <p data-i18n-html="m8.intro" class="read-body prose-comfort text-[#334155]">
+              เชื่อมต่อบอร์ด <span class="formula-pill">ESP32-S3 + DAC8563 + LMP7721 + ADS8860</span> เข้ากับเบราว์เซอร์ Chrome/Edge โดยตรงผ่าน USB-C (ไม่ต้องลงไดรเวอร์) หรือกดปุ่ม <strong>จำลองสัญญาณฮาร์ดแวร์ (10 Hz Loopback)</strong> เพื่อทดสอบการหักลบกระแสพื้นหลัง (<span class="font-mono-tech">I_BG</span>) และกราฟสีเทียม FSCV แบบเรียลไทม์ทันที
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 self-start xl:self-center shrink-0">
+            <button id="btn-ws-connect" type="button" data-i18n="m8.btnConnect" class="px-3.5 py-2 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium text-xs shadow-xs transition">
+              🔌 เชื่อมต่อพอร์ต USB (WebSerial)
+            </button>
+            <button id="btn-ws-loopback" type="button" data-i18n="m8.btnLoopback" class="px-3.5 py-2 rounded-xl bg-[#eef2ff] hover:bg-indigo-100 text-[#4f46e5] border border-indigo-200 font-medium text-xs transition">
+              ▶ จำลองสัญญาณฮาร์ดแวร์ (10 Hz)
+            </button>
+            <button id="btn-ws-capbg" type="button" data-i18n="m8.btnCapBg" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] border border-slate-200 font-medium text-xs transition">
+              🎯 จับค่าพื้นหลัง (10-Sweep Avg)
+            </button>
+            <button id="btn-ws-csv" type="button" data-i18n="m8.btnCsv" class="px-3 py-2 rounded-xl bg-[#f1f5f9] hover:bg-slate-200 text-[#334155] border border-slate-200 font-medium text-xs transition">
+              📥 CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Hardware Control Strip: Gain, Scan Rate, ABS & Safe Test Cell / Bolus Injector -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 sm:p-5">
+          <!-- Col 1: Scan Rate & TIA Gain -->
+          <div class="lg:col-span-5 space-y-3">
+            <div>
+              <label for="ws-select-gain" data-i18n="m8.lblGain" class="block text-xs font-medium text-[#0f172a] mb-1">
+                อัตราขยายวงจร TIA (TMUX1104 Switchable R_F)
+              </label>
+              <select id="ws-select-gain" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-[#0d9488]">
+                <option value="0">GAIN 0 · 100 kΩ (±20.5 µA · SPCE Beaker)</option>
+                <option value="1">GAIN 1 · 1.00 MΩ (±2,048 nA · Wide CFME)</option>
+                <option value="2" selected>GAIN 2 · 4.02 MΩ (±510 nA · 7 µm CFME Sweet Spot)</option>
+                <option value="3">GAIN 3 · 10.0 MΩ (±205 nA · Low-Noise + ABS)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="ws-select-rate" data-i18n="m8.lblRate" class="block text-xs font-medium text-[#0f172a] mb-1">
+                  อัตราการกวาดศักย์ (Scan Rate)
+                </label>
+                <select id="ws-select-rate" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-[#0d9488]">
+                  <option value="100">100 V/s (34.0 ms)</option>
+                  <option value="200">200 V/s (17.0 ms)</option>
+                  <option value="400" selected>400 V/s (8.50 ms Std)</option>
+                </select>
+              </div>
+              <div>
+                <span data-i18n="m8.lblAbs" class="block text-xs font-medium text-[#0f172a] mb-1">
+                  หักพื้นหลังแอนะล็อก (DAC-B ABS)
+                </span>
+                <button id="btn-ws-abs" type="button" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-[#0d9488] transition">
+                  ABS: OFF (0 nA)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Test Cell Preset & Bolus Injection Controls -->
+          <div class="lg:col-span-7 space-y-3 lg:border-l lg:border-slate-200 lg:pl-4">
+            <div>
+              <label for="ws-select-cell" data-i18n="m8.lblCell" class="block text-xs font-medium text-[#0f172a] mb-1">
+                โหมดเซลล์ทดสอบจำลอง (Phase 1 RC Dummy Cell → Phase 2 Wet-Lab Beaker)
+              </label>
+              <select id="ws-select-cell" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#0f172a] focus:outline-none focus:border-[#0d9488]">
+                <option value="rc_dummy">Phase 1 · RC Dummy Cell (1.0 nF C0G + 10 MΩ · ไร้สารเคมี)</option>
+                <option value="cfme_pbs" selected>Phase 2A · ขั้ว 7 µm CFME ในสารละลาย PBS 7.4 (พร้อมฉีดโดปามีนทดสอบ)</option>
+                <option value="spce_fe">Phase 2B · ขั้วพิมพ์สกรีน SPCE + 50 µM Ferricyanide (ใช้คู่กับ GAIN 0: 100 kΩ)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span data-i18n="m8.lblBolus" class="text-xs font-medium text-[#0f172a]">จำลองการหยดสารตัวอย่างแบบพัลส์ (Transient Bolus Injection)</span>
+                <span id="ws-bolus-readout" class="font-mono-tech text-[11px] text-[#0f766e]">[Analyte]: 0 nM</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-bolus-da="250" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-[#0f766e] border border-teal-200 text-xs font-medium transition">
+                  💉 +250 nM Dopamine
+                </button>
+                <button type="button" data-bolus-da="500" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-[#0f766e] border border-teal-200 text-xs font-medium transition">
+                  💉 +500 nM Dopamine
+                </button>
+                <button type="button" data-bolus-da="1000" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0284c7] border border-sky-200 text-xs font-medium transition">
+                  💉 +1.0 µM Dopamine
+                </button>
+                <button type="button" data-bolus-aa="200" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#fef3c7]/60 hover:bg-[#fef3c7] text-[#d97706] border border-amber-200 text-xs font-medium transition">
+                  🧪 +200 µM Vitamin C (AA)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Real-Time Hardware Telemetry KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
+            <div data-i18n="m8.k1" class="text-[11px] font-medium text-[#64748b]">จำนวนรอบกวาด &amp; อัตราเฟรม</div>
+            <div id="ws-kpi-seq" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">#0 · 0.0 Hz</div>
+            <div id="ws-kpi-mode" class="text-[11px] text-[#64748b] mt-0.5">850 samples @ 100 kSPS</div>
+          </div>
+          <div id="ws-card-fs" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 transition">
+            <div data-i18n="m8.k2" class="text-[11px] font-medium text-[#64748b]">พิสัยใช้งานตัวแปลง ADS8860</div>
+            <div id="ws-kpi-fs" class="font-mono-tech text-lg font-bold text-[#0284c7] mt-0.5">0.0% FS</div>
+            <div id="ws-kpi-fs-sub" class="text-[11px] text-[#0f766e] mt-0.5">Linear (No Clipping)</div>
+          </div>
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
+            <div data-i18n="m8.k3" class="text-[11px] font-medium text-[#64748b]">กระแสพีคออกซิเดชันสุทธิ (ΔI_ox)</div>
+            <div id="ws-kpi-iox" class="font-mono-tech text-lg font-bold text-[#0d9488] mt-0.5">0.00 nA</div>
+            <div id="ws-kpi-est-da" class="font-mono-tech text-[11px] text-[#475569] mt-0.5">Est. [DA] ≈ 0 nM</div>
+          </div>
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
+            <div data-i18n="m8.k4" class="text-[11px] font-medium text-[#64748b]">สัญญาณรบกวนฐานหลังหักลบ</div>
+            <div id="ws-kpi-noise" class="font-mono-tech text-lg font-bold text-[#4f46e5] mt-0.5">-- pA_rms</div>
+            <div class="text-[11px] text-[#64748b] mt-0.5">VREF = 4.096 V Ratiometric</div>
+          </div>
+        </div>
+
+        <!-- 3 Live Synchronized Instruments: Oscilloscope, Subtracted CV, and Rolling False-Color Plot -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Instrument 1: Raw I_total vs Captured I_BG -->
+          <div class="lg:col-span-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-i18n="m8.p1.tag" class="text-[11px] font-mono-tech font-medium text-[#0284c7]">CH1 · TIA OSCILLOSCOPE</span>
+              <span class="text-[11px] font-mono-tech text-[#64748b]">-0.4V → +1.3V → -0.4V</span>
+            </div>
+            <h3 data-i18n="m8.p1.title" class="text-sm font-semibold text-[#0f172a]">กระแสรวม (I_total) เทียบค่าพื้นหลังที่บันทึก (I_BG)</h3>
+            <div class="chart-box-sm">
+              <canvas id="wsRawScopeChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Instrument 2: Background-Subtracted Cyclic Voltammogram -->
+          <div class="lg:col-span-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-i18n="m8.p2.tag" class="text-[11px] font-mono-tech font-medium text-[#0d9488]">CH2 · SUBTRACTED CV (ΔI)</span>
+              <span class="text-[11px] font-mono-tech text-[#64748b]">Ox +0.60V / Red -0.20V</span>
+            </div>
+            <h3 data-i18n="m8.p2.title" class="text-sm font-semibold text-[#0f172a]">โวลแทมโมแกรมหลังหักลบพื้นหลัง (ΔI vs. E_cell)</h3>
+            <div class="chart-box-sm">
+              <canvas id="wsSubCvChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Instrument 3: Rolling 15s FSCV False-Color Plot -->
+          <div class="lg:col-span-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span data-i18n="m8.p3.tag" class="text-[11px] font-mono-tech font-medium text-[#4f46e5]">CH3 · FSCV FALSE-COLOR PLOT</span>
+              <span class="text-[11px] font-mono-tech text-[#64748b]">15 s Rolling (150 Sweeps)</span>
+            </div>
+            <h3 data-i18n="m8.p3.title" class="text-sm font-semibold text-[#0f172a]">แผนภาพสีเทียม 3 มิติ (เวลา × ศักย์กวาด × กระแส ΔI)</h3>
+            <div class="relative w-full h-[215px] rounded-xl overflow-hidden border border-slate-200 bg-[#0b1120]">
+              <canvas id="wsColorPlotCanvas" width="360" height="215" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute inset-y-2 left-2 flex flex-col justify-between text-[10px] font-mono-tech text-slate-300/90">
+                <span>-0.4V</span>
+                <span class="text-teal-300">+1.3V ▲</span>
+                <span>-0.4V</span>
+              </div>
+              <div class="pointer-events-none absolute bottom-1.5 right-2.5 text-[10px] font-mono-tech text-slate-300/90">
+                Time (15 s @ 10 Hz) →
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Serial Console Log Drawer -->
+        <details class="report-accordion">
+          <summary>
+            <span data-i18n="m8.logTitle" class="text-xs font-mono-tech font-medium text-[#0f172a]">⌨️ คอนโซลคำสั่งและบันทึกข้อมูล USB WebSerial (921600 baud JSON Protocol)</span>
+            <span class="acc-chevron">▼</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
+            <div class="flex gap-2">
+              <input id="ws-cmd-input" type="text" placeholder="Type MCU command: STATUS, GAIN 2, RATE 400, ABS ON, BOLUS 500..." class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono-tech text-xs text-[#0f172a] focus:outline-none focus:border-[#0d9488]" />
+              <button id="btn-ws-send" type="button" data-i18n="m8.btnSend" class="px-3.5 py-1.5 rounded-lg bg-[#0d9488] text-white font-mono-tech text-xs font-medium hover:bg-[#0f766e] transition">Send</button>
+            </div>
+            <pre id="ws-serial-log" class="h-28 overflow-y-auto custom-scrollbar rounded-lg bg-[#0b1120] text-teal-300 p-3 font-mono-tech text-[11px] leading-relaxed">[NeuroStat-USB Studio] Ready. Click "Simulate Hardware (10 Hz)" or plug in an ESP32-S3 via USB-C.</pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- Card 2: Verified 4-Layer PCB Architecture, SPICE Benchmarks & Priced JLCPCB BOM -->
+      <div class="clinical-card p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 data-i18n="m8.hw.title" class="text-base sm:text-lg font-bold text-[#0f172a]">🛠️ สถาปัตยกรรมวงจร 4 เลเยอร์ ผลจำลอง SPICE และรายการอุปกรณ์สั่งผลิต JLCPCB (~$77 รวมประกอบ SMT)</h3>
+            <p data-i18n="m8.hw.sub" class="text-xs text-[#64748b] mt-0.5">ออกแบบด้วยระบบอ้างอิงร่วม REF5040 (4.096 V → 62.5 µV/LSB) ให้การกวาด 64 LSB/10 µs = 400.000 V/s แบบไร้เศษปัดกลม พร้อมวงแหวนทองคำป้องกันไฟรั่วระดับเฟมโตแอมแปร์รอบขา LMP7721</p>
+          </div>
+          <a href="hardware/BOM_JLCPCB_LCSC.csv" download class="px-3.5 py-2 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium text-xs shadow-xs transition self-start shrink-0" data-i18n="m8.hw.dlBom">
+            📦 ดาวน์โหลดไฟล์ BOM (JLCPCB / LCSC CSV)
+          </a>
+        </div>
+
+        <!-- SPICE-Verified 4-Range TIA Table -->
+        <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-[#f1f5f9] text-[#0f172a] text-xs border-b border-slate-200">
+                <th data-i18n="m8.tbl.h1" class="py-3 px-4 font-semibold">ช่วงอัตราขยาย TIA</th>
+                <th data-i18n="m8.tbl.h2" class="py-3 px-4 font-semibold">R_F || C_F (C0G)</th>
+                <th data-i18n="m8.tbl.h3" class="py-3 px-4 font-semibold">พิสัยกระแสเชิงเส้น</th>
+                <th data-i18n="m8.tbl.h4" class="py-3 px-4 font-semibold">Phase Margin (@ 1 nF)</th>
+                <th data-i18n="m8.tbl.h5" class="py-3 px-4 font-semibold">สัญญาณรบกวนรวม (5 kHz)</th>
+                <th data-i18n="m8.tbl.h6" class="py-3 px-4 font-semibold">การประยุกต์ใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-xs text-[#334155] bg-white font-mono-tech">
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-bold text-[#0f172a]">GAIN 0</td>
+                <td class="py-3 px-4">100 kΩ || 150 pF</td>
+                <td class="py-3 px-4">±20.48 µA (625 pA/LSB)</td>
+                <td class="py-3 px-4 text-[#0f766e]">72.1° (Unconditional)</td>
+                <td class="py-3 px-4">255.1 pA_rms (@ 25 nF)</td>
+                <td data-i18n="m8.tbl.r0" class="py-3 px-4 font-sans">ขั้วพิมพ์สกรีน SPCE ในบีกเกอร์ PBS + Ferricyanide / Vitamin C</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-bold text-[#0f172a]">GAIN 1</td>
+                <td class="py-3 px-4">1.00 MΩ || 15 pF</td>
+                <td class="py-3 px-4">±2,048 nA (62.5 pA/LSB)</td>
+                <td class="py-3 px-4 text-[#0f766e]">78.4°</td>
+                <td class="py-3 px-4">13.6 pA_rms</td>
+                <td data-i18n="m8.tbl.r1" class="py-3 px-4 font-sans">ขั้ว 7 µm CFME ที่อัตราเร็วสูง 400–1000 V/s หรือเคลือบ PEDOT-CNT</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition bg-teal-50/40">
+                <td class="py-3 px-4 font-bold text-[#0f766e]">GAIN 2 ★</td>
+                <td class="py-3 px-4">4.02 MΩ || 3.9 pF</td>
+                <td class="py-3 px-4">±509.5 nA (15.5 pA/LSB)</td>
+                <td class="py-3 px-4 text-[#0f766e]">68.5°</td>
+                <td class="py-3 px-4 font-semibold text-[#0f766e]">11.1 pA_rms (55.4 dB SNR)</td>
+                <td data-i18n="m8.tbl.r2" class="py-3 px-4 font-sans">จุดเหมาะสมที่สุดสำหรับ 7 µm CFME @ 400 V/s (I_BG 400 nA ใช้พิสัย 81.6%)</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="py-3 px-4 font-bold text-[#4f46e5]">GAIN 3 + ABS</td>
+                <td class="py-3 px-4">10.0 MΩ || 2.2 pF</td>
+                <td class="py-3 px-4">±204.8 nA (6.25 pA/LSB)</td>
+                <td class="py-3 px-4 text-[#0f766e]">66.1°</td>
+                <td class="py-3 px-4 font-semibold text-[#4f46e5]">11.2 pA_rms (55.2 dB SNR)</td>
+                <td data-i18n="m8.tbl.r3" class="py-3 px-4 font-sans">ความไวสูงสุด คู่กับวงจรหักล้างพื้นหลังแอนะล็อก DAC-B ผ่านตัวต้านทาน 2.00 MΩ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4 Engineering Package File Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
+          <a href="hardware/README_HARDWARE.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#0d9488] rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f766e]">1. ARCHITECTURE &amp; TEST PLAN</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/README_HARDWARE.md</div>
+            <p data-i18n="m8.f1" class="text-xs text-[#64748b]">สมการคำนวณสัญญาณ แผนทดสอบ RC Dummy Cell → บีกเกอร์ PBS และตาราง FMEA</p>
+          </a>
+          <a href="hardware/kicad_netlist_pinout.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#0284c7] rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0284c7]">2. KICAD PINOUT &amp; 4L GUARD RING</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/kicad_netlist_pinout.md</div>
+            <p data-i18n="m8.f2" class="text-xs text-[#64748b]">ผังขาไอซีทุกตัว โครงสร้าง PCB 4 ชั้น ENIG และกฎการตีวงแหวน Guard Ring 2.048 V</p>
+          </a>
+          <a href="hardware/spice/fscv_afe_tia.cir" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#4f46e5] rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#4f46e5]">3. NGSPICE / LTSPICE NETLIST</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/spice/fscv_afe_tia.cir</div>
+            <p data-i18n="m8.f3" class="text-xs text-[#64748b]">ไฟล์จำลองวงจรแอนะล็อกส่วนหน้า 3 ขั้ว พร้อมแบบจำลองเซลล์โดปามีนและ DAC-B ABS</p>
+          </a>
+          <a href="hardware/firmware/src/main.cpp" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#d97706] rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#d97706]">4. ESP32-S3 100 kHz FIRMWARE</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/firmware/src/main.cpp</div>
+            <p data-i18n="m8.f4" class="text-xs text-[#64748b]">เฟิร์มแวร์ C++ อินเทอร์รัปต์ฮาร์ดแวร์ 10 µs แม่นยำสูง พร้อมโหมดจำลองในตัวสำหรับทดสอบทันที</p>
+          </a>
+        </div>
       </div>
     </section>
 
