@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบสำรวจไบโอเซนเซอร์ทางเคมีไฟฟ้าและวงจร CMOS สำหรับการตรวจวัดสารสื่อประสาทในสมอง</title>
   <meta name="description" content="Interactive bilingual (Thai/English) engineering synthesis of implantable neurochemical biosensors, low-noise CMOS potentiostats, chemometrics, and closed-loop DBS." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 12L18 35h13l-3 17 18-23H33l3-17z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M10 34h12l6-16 8 28 6-12h12' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Implantable Neurochemical Biosensors & CMOS Potentiostats Dashboard" />
   <meta property="og:description" content="Interactive bilingual (TH/EN) synthesis covering 7 µm CFMEs, nanomaterials, 26.5 pArms CMOS AFEs, chemometrics, and closed-loop DBS." />
@@ -46,7 +46,7 @@
   </script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="antialiased overflow-x-hidden selection:bg-teal-500/20 selection:text-teal-900">
+<body class="antialiased overflow-x-hidden selection:bg-[#f8fafc]0/20 selection:text-teal-900">
   <!-- แถบแสดงความคืบหน้าการอ่าน -->
   <div id="reading-progress" aria-hidden="true"></div>
 
@@ -55,60 +55,62 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col gap-2">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0d9488] to-[#0284c7] flex items-center justify-center text-white font-medium text-base shadow-sm shrink-0">
-            ⚡
+          <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-white shadow-xs shrink-0" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="2 13 7 13 10 5 14 19 17 13 22 13"></polyline>
+            </svg>
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-              <span data-i18n="header.badge" class="px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] text-[11px] font-medium">
+              <span data-i18n="header.badge" class="px-2 py-0.5 rounded-md bg-[#f1f5f9] border border-slate-200 text-[#334155] text-[11px] font-medium">
                 รายงานสังเคราะห์ทางวิศวกรรมชีวการแพทย์และอิเล็กทรอนิกส์ (Biomedical EE Synthesis)
               </span>
-              <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-[11px]">
-                Light Clinical Precision Edition
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#f8fafc] border border-slate-200 text-[#64748b] font-mono-tech text-[11px]">
+                Editorial Precision Edition
               </span>
             </div>
             <h1 data-i18n="header.title" class="text-sm sm:text-base font-medium text-[#0f172a] leading-snug truncate">
               ไบโอเซนเซอร์ทางเคมีไฟฟ้าและไมโครอิเล็กโทรดอาร์เรย์แบบฝังในสมอง (Implantable Neurochemical Biosensors &amp; MEAs)
             </h1>
             <p data-i18n-html="header.subtitle" class="hidden md:block text-xs text-[#64748b] leading-relaxed truncate">
-              การออกแบบร่วมกันระหว่างขั้วไฟฟ้าขนาดไมโคร/นาโน วงจร Analog Front-End สัญญาณรบกวนระดับพิโคแอมแปร์ (<span class="font-mono-tech text-[#0f766e] font-medium">10⁻¹² A</span>) และการถอดรหัสสัญญาณทางเคมีไฟฟ้าแบบเรียลไทม์
+              การออกแบบร่วมกันระหว่างขั้วไฟฟ้าขนาดไมโคร/นาโน วงจร Analog Front-End สัญญาณรบกวนระดับพิโคแอมแปร์ (<span class="font-mono-tech text-[#0f172a] font-medium">10⁻¹² A</span>) และการถอดรหัสสัญญาณทางเคมีไฟฟ้าแบบเรียลไทม์
             </p>
           </div>
         </div>
 
-        <!-- ปุ่ม Glossary, สลับภาษา ไทย / English และ Light / Dark Mode -->
+        <!-- ปุ่ม Virtual Bench, Glossary, สลับภาษา TH / EN และ Light / Dark Mode -->
         <div class="flex items-center gap-2 self-start lg:self-center shrink-0">
-          <a href="prototype/bench.html" data-i18n="header.bench" class="px-2.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-medium text-[#0f766e] hover:border-[#0d9488] transition">
-            🔬 Virtual Bench
+          <a href="prototype/bench.html" data-i18n="header.bench" class="px-2.5 py-1.5 rounded-lg pill-inactive text-xs transition">
+            Virtual Bench
           </a>
-          <button id="btn-open-glossary" type="button" data-i18n="header.glossary" class="px-2.5 py-1.5 rounded-xl bg-[#f1f5f9] border border-slate-200 text-xs font-medium text-[#334155] hover:border-[#0d9488] hover:text-[#0f766e] transition">
-            📖 คำศัพท์
+          <button id="btn-open-glossary" type="button" data-i18n="header.glossary" class="px-2.5 py-1.5 rounded-lg pill-inactive text-xs transition">
+            คำศัพท์
           </button>
-          <div class="inline-flex items-center rounded-xl p-1 bg-[#f1f5f9] border border-slate-200" role="group" aria-label="Language Switcher">
-            <button id="lang-btn-th" type="button" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#0d9488] text-white shadow-xs transition">
-              🇹🇭 ไทย
+          <div class="inline-flex items-center rounded-lg p-0.5 bg-[#f1f5f9] border border-slate-200" role="group" aria-label="Language Switcher">
+            <button id="lang-btn-th" type="button" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-md text-xs pill-active transition">
+              TH
             </button>
-            <button id="lang-btn-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-normal text-[#334155] hover:text-[#0f172a] transition">
-              🇺🇸 EN
+            <button id="lang-btn-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs pill-inactive transition">
+              EN
             </button>
           </div>
-          <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="w-8 h-8 rounded-xl bg-[#f1f5f9] border border-slate-200 flex items-center justify-center text-sm hover:border-[#0d9488] transition" aria-label="Toggle Light/Dark Mode" title="Switch to Dark Mode">
-            🌙
+          <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="w-8 h-8 rounded-lg pill-inactive flex items-center justify-center transition" aria-label="Toggle Light/Dark Mode" title="Switch to Dark Mode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- แถบแท็บนำทาง 8 โมดูล (เริ่มจาก 0. Intro) -->
+      <!-- แถบแท็บนำทาง 9 โมดูล -->
       <nav aria-label="เมนูนำทางหลัก" class="flex flex-wrap items-center gap-1.5 text-xs pt-1 border-t border-slate-100">
-        <a href="#module-0" data-i18n="nav.m0" class="nav-pill px-3 py-1 rounded-lg bg-[#0d9488] text-white shadow-xs transition font-medium">0. สรุปเข้าใจง่าย</a>
-        <a href="#module-1" data-i18n="nav.m1" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">1. ภาพรวมและข้อจำกัด</a>
-        <a href="#module-2" data-i18n="nav.m2" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">2. ฟิสิกส์ FSCV</a>
-        <a href="#module-3" data-i18n="nav.m3" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">3. วัสดุขั้วไฟฟ้า</a>
-        <a href="#module-4" data-i18n="nav.m4" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">4. วงจร CMOS AFE</a>
-        <a href="#module-5" data-i18n="nav.m5" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">5. คลินิก &amp; DBS</a>
-        <a href="#module-6" data-i18n="nav.m6" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">6. การใช้งานจริง (IRL)</a>
-        <a href="#module-7" data-i18n="nav.m7" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">7. บทความวิจัย</a>
-        <a href="#module-8" data-i18n="nav.m8" class="nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition">8. ฮาร์ดแวร์ USB FSCV</a>
+        <a href="#module-0" data-i18n="nav.m0" class="nav-pill px-3 py-1 rounded-lg pill-active transition">0. สรุปเข้าใจง่าย</a>
+        <a href="#module-1" data-i18n="nav.m1" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">1. ภาพรวมและข้อจำกัด</a>
+        <a href="#module-2" data-i18n="nav.m2" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">2. ฟิสิกส์ FSCV</a>
+        <a href="#module-3" data-i18n="nav.m3" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">3. วัสดุขั้วไฟฟ้า</a>
+        <a href="#module-4" data-i18n="nav.m4" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">4. วงจร CMOS AFE</a>
+        <a href="#module-5" data-i18n="nav.m5" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">5. คลินิก &amp; DBS</a>
+        <a href="#module-6" data-i18n="nav.m6" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">6. การใช้งานจริง (IRL)</a>
+        <a href="#module-7" data-i18n="nav.m7" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">7. บทความวิจัย</a>
+        <a href="#module-8" data-i18n="nav.m8" class="nav-pill px-3 py-1 rounded-lg pill-inactive transition">8. ฮาร์ดแวร์ USB FSCV</a>
       </nav>
     </div>
   </header>
@@ -122,8 +124,8 @@
       <div class="clinical-card p-6 sm:p-8 space-y-7">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="max-w-3xl space-y-2.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] text-xs font-medium">
-              <span data-i18n="m0.badge">✨ เริ่มต้นที่นี่ · สรุปภาพรวมแบบเข้าใจง่าย (Start Here: Plain-Language Guide)</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f8fafc] border border-slate-200 text-[#0f766e] text-xs font-medium">
+              <span data-i18n="m0.badge">เริ่มต้นที่นี่ · สรุปภาพรวมแบบเข้าใจง่าย (Start Here: Plain-Language Guide)</span>
             </div>
             <h2 data-i18n="m0.title" class="text-xl sm:text-2xl font-medium text-[#0f172a] leading-snug">
               งานวิจัยนี้คืออะไร? พูดง่ายๆ ก็คือ “เทอร์โมสตัทอัจฉริยะสำหรับสารเคมีในสมอง”
@@ -132,7 +134,7 @@
               ลองนึกภาพว่าสมองของเราสื่อสารกันด้วยสารเคมีเล็กๆ (เช่น โดปามีนที่เกี่ยวกับการเคลื่อนไหวและแรงจูงใจ หรือเซโรโทนินที่เกี่ยวกับอารมณ์) งานวิจัยนี้สร้าง “สายตรวจขนาดเล็กกว่าเส้นผม 10 เท่า” คู่กับ “ไมโครชิปจิ๋ว” เพื่อแอบฟังสารเคมีเหล่านั้นแบบสดๆ วินาทีต่อวินาที
             </p>
           </div>
-          <a href="#module-1" data-i18n="m0.jumpBtn" class="px-4 py-2.5 rounded-xl bg-[#f1f5f9] hover:bg-teal-50 text-[#0f766e] border border-slate-200 text-xs font-medium transition self-start shrink-0">
+          <a href="#module-1" data-i18n="m0.jumpBtn" class="px-4 py-2.5 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#0f766e] border border-slate-200 text-xs font-medium transition self-start shrink-0">
             ดูรายละเอียดเชิงลึกด้านเทคนิค ↓
           </a>
         </div>
@@ -155,14 +157,14 @@
             </div>
 
             <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-5 space-y-1.5">
-              <div data-i18n="m0.q2.t" class="text-sm font-medium text-[#0284c7]">2. นี่คือไบโอชิป (Biochip) หรือแค่งานวิจัยลอยๆ?</div>
+              <div data-i18n="m0.q2.t" class="text-sm font-medium text-[#0f172a]">2. นี่คือไบโอชิป (Biochip) หรือแค่งานวิจัยลอยๆ?</div>
               <p data-i18n="m0.q2.p" class="read-card-text text-[#334155]">
                 ใช่ครับ นี่คือ “ระบบไบโอชิปฝังในร่างกายจริง” ประกอบด้วย 2 ส่วนคือ (1) สายตรวจคาร์บอนนิ่มๆ ที่ไม่บาดเนื้อเยื่อสมอง และ (2) ชิปอิเล็กทรอนิกส์ (CMOS) ที่กินไฟน้อยมากระดับไมโครวัตต์ โดยเริ่มมีการทดสอบแล้วทั้งในสัตว์ทดลองและในห้องผ่าตัดสมองมนุษย์จริง
               </p>
             </div>
 
             <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-5 space-y-1.5">
-              <div data-i18n="m0.q3.t" class="text-sm font-medium text-[#4f46e5]">3. เจ้าสิ่งนี้เอาไปทำอะไรได้บ้าง? (What can it do?)</div>
+              <div data-i18n="m0.q3.t" class="text-sm font-medium text-[#0f172a]">3. เจ้าสิ่งนี้เอาไปทำอะไรได้บ้าง? (What can it do?)</div>
               <p data-i18n="m0.q3.p" class="read-card-text text-[#334155]">
                 ช่วยรักษาโรคพาร์กินสันด้วยเครื่องกระตุ้นสมองอัจฉริยะ (กระตุ้นเฉพาะตอนโดปามีนตก เหมือนแอร์ตัดไฟอัตโนมัติ), ช่วยบริษัทยาทดสอบยาแก้ซึมเศร้าและยาเลิกเสพติดได้เร็วขึ้นจากหลายวันเหลือไม่กี่นาที และต่อยอดสู่แขนกล/คอมพิวเตอร์ที่เข้าใจอารมณ์ผู้ป่วย
               </p>
@@ -182,26 +184,26 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="bg-[#f8fafc] border border-teal-200 rounded-xl p-4 space-y-1">
+            <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 space-y-1">
               <div class="font-mono-tech text-xs font-medium text-[#0f766e]">STEP 1</div>
               <div data-i18n="m0.s1.t" class="text-sm font-medium text-[#0f172a]">สมองหลั่งสารเคมี</div>
               <p data-i18n="m0.s1.p" class="read-card-text text-[#334155]">เวลาเราคิด ขยับตัว หรือรู้สึกดี สมองจะปล่อยสารสื่อประสาท (เช่น โดปามีน) ออกมาในปริมาณน้อยมาก</p>
             </div>
 
-            <div class="bg-[#f8fafc] border border-sky-200 rounded-xl p-4 space-y-1">
-              <div class="font-mono-tech text-xs font-medium text-[#0284c7]">STEP 2</div>
+            <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 space-y-1">
+              <div class="font-mono-tech text-xs font-medium text-[#0f172a]">STEP 2</div>
               <div data-i18n="m0.s2.t" class="text-sm font-medium text-[#0f172a]">สายตรวจจับสัญญาณ</div>
               <p data-i18n="m0.s2.p" class="read-card-text text-[#334155]">ขั้วไฟฟ้าเล็กกว่าเส้นผมจะปล่อยแรงดันไฟเบาๆ ทำให้สารเคมีเกิดปฏิกิริยาและกลายเป็นกระแสไฟฟ้าจิ๋ว</p>
             </div>
 
-            <div class="bg-[#f8fafc] border border-indigo-200 rounded-xl p-4 space-y-1">
-              <div class="font-mono-tech text-xs font-medium text-[#4f46e5]">STEP 3</div>
+            <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 space-y-1">
+              <div class="font-mono-tech text-xs font-medium text-[#0f172a]">STEP 3</div>
               <div data-i18n="m0.s3.t" class="text-sm font-medium text-[#0f172a]">ไมโครชิป + AI แปลผล</div>
               <p data-i18n="m0.s3.p" class="read-card-text text-[#334155]">ชิป CMOS แยกสัญญาณจิ๋วนี้ออกจากเสียงรบกวน แล้วให้ AI คำนวณออกมาทันทีว่าตอนนี้สารเคมีมีกี่หน่วย</p>
             </div>
 
-            <div class="bg-[#f8fafc] border border-amber-200 rounded-xl p-4 space-y-1">
-              <div class="font-mono-tech text-xs font-medium text-[#d97706]">STEP 4</div>
+            <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 space-y-1">
+              <div class="font-mono-tech text-xs font-medium text-[#0f172a]">STEP 4</div>
               <div data-i18n="m0.s4.t" class="text-sm font-medium text-[#0f172a]">ปรับสมดุลอัตโนมัติ</div>
               <p data-i18n="m0.s4.p" class="read-card-text text-[#334155]">ถ้าระดับสารเคมีตกต่ำกว่าปกติ เครื่องจะส่งพัลส์ไฟอ่อนๆ ไปกระตุ้นสมองให้กลับมาสมดุลเหมือนเทอร์โมสตัท</p>
             </div>
@@ -216,8 +218,8 @@
     <section id="module-1" class="scroll-mt-32 space-y-6 module-divider">
       <div class="clinical-card p-6 sm:p-8 space-y-6">
         <div class="max-w-4xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] text-xs font-semibold">
-            <span data-i18n="m1.badge">🧠 โมดูลที่ 1 · ภาพรวมระบบและข้อจำกัดสู่คลินิก (System Overview &amp; Translational Bottlenecks)</span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f8fafc] border border-slate-200 text-[#0f766e] text-xs font-semibold">
+            <span data-i18n="m1.badge">โมดูลที่ 1 · ภาพรวมระบบและข้อจำกัดสู่คลินิก (System Overview &amp; Translational Bottlenecks)</span>
           </div>
           <h2 data-i18n="m1.title" class="text-xl sm:text-2xl font-bold text-[#0f172a] leading-tight">
             การออกแบบร่วมระหว่างวัสดุศาสตร์ วงจรรวมแอนะล็อก และประสาทวิทยาศาสตร์เชิงคำนวณ
@@ -226,7 +228,7 @@
             <p>การตรวจวัดการเปลี่ยนแปลงของสารสื่อประสาทในสมองแบบเรียลไทม์ต้องผสานการทำงานของระบบย่อย 3 ส่วนหลัก ได้แก่</p>
             <ol class="list-decimal pl-5 space-y-1.5">
               <li><strong class="text-[#0f172a]">ขั้วไฟฟ้าขนาดไมโคร/นาโนที่ฝังในเนื้อเยื่อได้</strong> (เส้นใยคาร์บอน CFMEs ขนาด <span class="formula-pill">7 µm</span>, ท่อนาโนคาร์บอน CNTs, กราฟีน, เพชรเจือโบรอน BDD, พอลิเมอร์นำไฟฟ้า PEDOT และอนุภาคนาโนทองคำ AuNPs)</li>
-              <li><strong class="text-[#0f172a]">วงจร CMOS Potentiostat สัญญาณรบกวนต่ำ</strong> ที่กวาดศักย์ไฟฟ้าความเร็วสูงและแยกกระแสรีดอกซ์ระดับพิโคแอมแปร์ (<span class="formula-pill-indigo">10⁻¹² A</span>) ออกจากกระแสประจุพื้นหลังขนาดใหญ่ <span class="px-2 py-0.5 rounded bg-[#fef3c7] text-[#d97706] font-mono-tech text-xs font-semibold">300–400 nA</span></li>
+              <li><strong class="text-[#0f172a]">วงจร CMOS Potentiostat สัญญาณรบกวนต่ำ</strong> ที่กวาดศักย์ไฟฟ้าความเร็วสูงและแยกกระแสรีดอกซ์ระดับพิโคแอมแปร์ (<span class="formula-pill-indigo">10⁻¹² A</span>) ออกจากกระแสประจุพื้นหลังขนาดใหญ่ <span class="px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] font-mono-tech text-xs font-semibold">300–400 nA</span></li>
               <li><strong class="text-[#0f172a]">อัลกอริทึมเคมีมิติ (Chemometrics)</strong> เพื่อถอดรหัสโดปามีนและเซโรโทนินในการรักษาโรคพาร์กินสัน การเสพติด และโรคซึมเศร้า</li>
             </ol>
           </div>
@@ -234,37 +236,37 @@
 
         <!-- 4 Hero KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-[#0d9488] transition">
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-slate-400 transition">
             <div data-i18n="m1.kpi1.label" class="text-xs font-semibold text-[#64748b]">ขนาดขั้วไฟฟ้ามาตรฐาน (Electrode Footprint)</div>
-            <div class="font-mono-tech text-2xl font-bold text-[#0d9488] mt-1">7 µm CFME</div>
+            <div class="font-mono-tech text-2xl font-bold text-[#0f172a] mt-1">7 µm CFME</div>
             <div data-i18n="m1.kpi1.sub" class="text-xs font-medium text-[#0f766e] mt-0.5">ปลายเปิด ~100 µm</div>
             <p data-i18n="m1.kpi1.desc" class="text-xs text-[#334155] mt-2 leading-relaxed">
               เส้นผ่านศูนย์กลางขั้วไฟฟ้าคาร์บอนไฟเบอร์มาตรฐาน ลดการทำลายเนื้อเยื่อและหลอดเลือดเทียบกับ Microdialysis (~200–300 µm) และ BOLD fMRI ขนาด 4 mm
             </p>
           </div>
 
-          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-[#d97706] transition">
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-slate-400 transition">
             <div data-i18n="m1.kpi2.label" class="text-xs font-semibold text-[#64748b]">กระแสสัญญาณเทียบพื้นหลัง (Signal vs. Background)</div>
-            <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[#d97706] mt-1">&lt; 10 nA vs. 300–400 nA</div>
-            <div class="text-xs font-medium text-amber-800 bg-[#fef3c7] inline-block px-2 py-0.5 rounded mt-1">I_redox vs. I_BG</div>
+            <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">&lt; 10 nA vs. 300–400 nA</div>
+            <div class="text-xs font-medium text-[#475569] bg-[#f1f5f9] inline-block px-2 py-0.5 rounded mt-1">I_redox vs. I_BG</div>
             <p data-i18n-html="m1.kpi2.desc" class="text-xs text-[#334155] mt-2 leading-relaxed">
               กระแสฟาราเดอิกจากสารสื่อประสาท (<span class="font-mono-tech">I_redox</span>) ซ่อนอยู่ใต้กระแสประจุพื้นหลัง (<span class="font-mono-tech">I_BG</span>) ขนาดใหญ่กว่า 30–40 เท่า
             </p>
           </div>
 
-          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-[#4f46e5] transition">
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-slate-400 transition">
             <div data-i18n="m1.kpi3.label" class="text-xs font-semibold text-[#64748b]">สัญญาณรบกวนวงจร CMOS AFE</div>
-            <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[#4f46e5] mt-1">26.5 / 39.2 pA<sub>rms</sub></div>
-            <div class="text-xs font-medium text-[#4f46e5] mt-0.5">Open Input vs. 1 nF Load (5 kHz)</div>
+            <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">26.5 / 39.2 pA<sub>rms</sub></div>
+            <div class="text-xs font-medium text-[#0f172a] mt-0.5">Open Input vs. 1 nF Load (5 kHz)</div>
             <p data-i18n-html="m1.kpi3.desc" class="text-xs text-[#334155] mt-2 leading-relaxed">
               สัญญาณรบกวนอ้างอิงขาเข้าของวงจร CMOS AFE (Hall et al. 2022<a href="#ref-1" class="cite-link">[1]</a>) ที่แบนด์วิดท์ 5 kHz ด้วยกำลังงานเฉลี่ยเพียง <span class="font-mono-tech">3.74 µW</span>
             </p>
           </div>
 
-          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-[#0284c7] transition">
+          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-4 hover:border-slate-400 transition">
             <div data-i18n="m1.kpi4.label" class="text-xs font-semibold text-[#64748b]">ความต่างค่ามอดูลัสเชิงกล (Young's Modulus)</div>
-            <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[#0284c7] mt-1">&lt; 30 kPa vs. &gt; 1 GPa</div>
-            <div data-i18n="m1.kpi4.sub" class="text-xs font-medium text-[#0284c7] mt-0.5">เนื้อเยื่อสมอง vs. ซิลิคอน/โลหะแข็ง</div>
+            <div class="font-mono-tech text-xl sm:text-2xl font-bold text-[#0f172a] mt-1">&lt; 30 kPa vs. &gt; 1 GPa</div>
+            <div data-i18n="m1.kpi4.sub" class="text-xs font-medium text-[#0f172a] mt-0.5">เนื้อเยื่อสมอง vs. ซิลิคอน/โลหะแข็ง</div>
             <p data-i18n-html="m1.kpi4.desc" class="text-xs text-[#334155] mt-2 leading-relaxed">
               ค่า Young's Modulus ของเนื้อเยื่อสมองเทียบกับโพรบซิลิคอน/โลหะแข็งที่ต่างกันกว่า <span class="font-mono-tech">10⁵–10⁶</span> เท่า ทำให้เกิดแผลเป็นเกลีย
             </p>
@@ -275,7 +277,7 @@
         <div class="pt-6 border-t border-slate-200 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 data-i18n="m1.diag.title" class="text-base font-bold text-[#0f172a]">⚡ แผนภาพสถาปัตยกรรมระบบแบบวงปิด (Interactive Co-Design Signal Chain)</h3>
+              <h3 data-i18n="m1.diag.title" class="text-base font-bold text-[#0f172a]">แผนภาพสถาปัตยกรรมระบบแบบวงปิด (Interactive Co-Design Signal Chain)</h3>
               <p data-i18n="m1.diag.sub" class="text-xs text-[#64748b]">คลิกที่แต่ละบล็อกเพื่อข้ามไปยังโมดูลที่เกี่ยวข้อง</p>
             </div>
             <span class="formula-pill self-start">Sense → Amplify → Decode → Stimulate</span>
@@ -284,36 +286,33 @@
           <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-3 sm:p-5 overflow-x-auto custom-scrollbar">
             <svg viewBox="0 0 960 215" class="w-full min-w-[680px] h-auto" role="img" aria-label="Neurochemical Closed-Loop Co-Design Diagram">
               <defs>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                </marker>
                 <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
-                </marker>
-                <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
-                </marker>
-                <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
                 </marker>
               </defs>
 
               <!-- Forward Signal Path Arrows -->
-              <line x1="215" y1="80" x2="258" y2="80" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arrow-teal)" />
-              <line x1="455" y1="80" x2="498" y2="80" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-indigo)" />
-              <line x1="695" y1="80" x2="738" y2="80" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-amber)" />
+              <line x1="215" y1="80" x2="258" y2="80" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+              <line x1="455" y1="80" x2="498" y2="80" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+              <line x1="695" y1="80" x2="738" y2="80" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
 
               <!-- Closed-Loop Feedback Path -->
-              <path d="M 840 132 L 840 182 L 120 182 L 120 135" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-amber)" />
-              <rect x="275" y="168" width="410" height="26" rx="13" class="svg-surface" stroke="#d97706" stroke-width="1.2" />
-              <text x="480" y="185" text-anchor="middle" font-size="11" font-weight="500" fill="#d97706" data-i18n="m1.diag.fb">
+              <path d="M 840 132 L 840 182 L 120 182 L 120 135" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-teal)" />
+              <rect x="275" y="168" width="410" height="26" rx="13" class="svg-surface" stroke="#0f766e" stroke-width="1.1" />
+              <text x="480" y="185" text-anchor="middle" font-size="11" font-weight="500" fill="#0f766e" data-i18n="m1.diag.fb">
                 Closed-Loop DBS Feedback (~100 Hz Charge-Balanced Pulses)
               </text>
 
               <!-- Node 1: Micro/Nano Electrode -->
               <a href="#module-3">
                 <g class="svg-node">
-                  <rect x="20" y="25" width="195" height="107" rx="14" class="svg-surface" stroke-width="1.6" />
-                  <rect x="20" y="25" width="195" height="6" rx="3" fill="#0d9488" />
-                  <text x="36" y="54" font-size="11" font-family="JetBrains Mono, monospace" fill="#0d9488" font-weight="600">01 · SENSOR</text>
-                  <text x="36" y="75" font-size="13" class="svg-text-title" font-weight="600" data-i18n="m1.diag.n1t">ขั้วไฟฟ้าไมโคร/นาโน</text>
+                  <rect x="20" y="25" width="195" height="107" rx="12" class="svg-surface" stroke-width="1.4" />
+                  <rect x="20" y="25" width="195" height="4" rx="2" fill="#0f766e" />
+                  <text x="36" y="54" font-size="11" font-family="JetBrains Mono, monospace" fill="#0f766e" font-weight="600">01 · SENSOR</text>
+                  <text x="36" y="75" font-size="13" class="svg-text-title" font-weight="500" data-i18n="m1.diag.n1t">ขั้วไฟฟ้าไมโคร/นาโน</text>
                   <text x="36" y="96" font-size="11" class="svg-text-sub">7 µm CFME · PEDOT-CNT</text>
                   <text x="36" y="114" font-size="11" class="svg-text-sub">LoD 2.03 nM · &lt;30 kPa</text>
                 </g>
@@ -322,10 +321,10 @@
               <!-- Node 2: CMOS AFE -->
               <a href="#module-4">
                 <g class="svg-node">
-                  <rect x="260" y="25" width="195" height="107" rx="14" class="svg-surface" stroke-width="1.6" />
-                  <rect x="260" y="25" width="195" height="6" rx="3" fill="#0284c7" />
-                  <text x="276" y="54" font-size="11" font-family="JetBrains Mono, monospace" fill="#0284c7" font-weight="600">02 · CMOS AFE</text>
-                  <text x="276" y="75" font-size="13" class="svg-text-title" font-weight="600" data-i18n="m1.diag.n2t">วงจร Potentiostat</text>
+                  <rect x="260" y="25" width="195" height="107" rx="12" class="svg-surface" stroke-width="1.4" />
+                  <rect x="260" y="25" width="195" height="4" rx="2" fill="#334155" />
+                  <text x="276" y="54" font-size="11" font-family="JetBrains Mono, monospace" class="svg-text-sub" font-weight="600">02 · CMOS AFE</text>
+                  <text x="276" y="75" font-size="13" class="svg-text-title" font-weight="500" data-i18n="m1.diag.n2t">วงจร Potentiostat</text>
                   <text x="276" y="96" font-size="11" class="svg-text-sub">26.5–39.2 pArms · 3.74 µW</text>
                   <text x="276" y="114" font-size="11" class="svg-text-sub">83 dB DR · I-ΔΣ ADC</text>
                 </g>
@@ -334,10 +333,10 @@
               <!-- Node 3: Chemometrics & AI -->
               <a href="#module-5">
                 <g class="svg-node">
-                  <rect x="500" y="25" width="195" height="107" rx="14" class="svg-surface" stroke-width="1.6" />
-                  <rect x="500" y="25" width="195" height="6" rx="3" fill="#4f46e5" />
-                  <text x="516" y="54" font-size="11" font-family="JetBrains Mono, monospace" fill="#4f46e5" font-weight="600">03 · DECODER</text>
-                  <text x="516" y="75" font-size="13" class="svg-text-title" font-weight="600" data-i18n="m1.diag.n3t">เคมีมิติและ AI</text>
+                  <rect x="500" y="25" width="195" height="107" rx="12" class="svg-surface" stroke-width="1.4" />
+                  <rect x="500" y="25" width="195" height="4" rx="2" fill="#334155" />
+                  <text x="516" y="54" font-size="11" font-family="JetBrains Mono, monospace" class="svg-text-sub" font-weight="600">03 · DECODER</text>
+                  <text x="516" y="75" font-size="13" class="svg-text-title" font-weight="500" data-i18n="m1.diag.n3t">เคมีมิติและ AI</text>
                   <text x="516" y="96" font-size="11" class="svg-text-sub">PCR · PLSR · Elastic Net</text>
                   <text x="516" y="114" font-size="11" class="svg-text-sub">1D-CNN · LSTM · PINNs</text>
                 </g>
@@ -346,10 +345,10 @@
               <!-- Node 4: Closed-Loop DBS -->
               <a href="#module-5">
                 <g class="svg-node">
-                  <rect x="740" y="25" width="195" height="107" rx="14" class="svg-surface" stroke-width="1.6" />
-                  <rect x="740" y="25" width="195" height="6" rx="3" fill="#d97706" />
-                  <text x="756" y="54" font-size="11" font-family="JetBrains Mono, monospace" fill="#d97706" font-weight="600">04 · ACTUATOR</text>
-                  <text x="756" y="75" font-size="13" class="svg-text-title" font-weight="600" data-i18n="m1.diag.n4t">กระตุ้นสมองวงปิด</text>
+                  <rect x="740" y="25" width="195" height="107" rx="12" class="svg-surface" stroke-width="1.4" />
+                  <rect x="740" y="25" width="195" height="4" rx="2" fill="#334155" />
+                  <text x="756" y="54" font-size="11" font-family="JetBrains Mono, monospace" class="svg-text-sub" font-weight="600">04 · ACTUATOR</text>
+                  <text x="756" y="75" font-size="13" class="svg-text-title" font-weight="500" data-i18n="m1.diag.n4t">กระตุ้นสมองวงปิด</text>
                   <text x="756" y="96" font-size="11" class="svg-text-sub">ANN (150 Hidden Neurons)</text>
                   <text x="756" y="114" font-size="11" class="svg-text-sub">20–200 Hz · 0.1–2.0 ms</text>
                 </g>
@@ -361,7 +360,7 @@
         <!-- Interactive 4-Pillar Translational Bottleneck Switcher -->
         <div class="pt-6 border-t border-slate-200 space-y-4">
           <div>
-            <h3 data-i18n="m1.bn.title" class="text-base font-bold text-[#0f172a]">🔍 ตัวสลับสำรวจ 4 เสาหลักข้อจำกัดสู่คลินิกและแนวทางแก้ไขทางวิศวกรรม</h3>
+            <h3 data-i18n="m1.bn.title" class="text-base font-bold text-[#0f172a]">ตัวสลับสำรวจ 4 เสาหลักข้อจำกัดสู่คลินิกและแนวทางแก้ไขทางวิศวกรรม</h3>
             <p data-i18n="m1.bn.sub" class="text-xs text-[#64748b]">คลิกเลือกแต่ละเสาหลักด้านล่างเพื่อเปรียบเทียบกลไกปัญหาและนวัตกรรมการแก้ไขที่ได้รับการพิสูจน์แล้ว</p>
           </div>
 
@@ -376,10 +375,10 @@
     <!-- ===================================================================== -->
     <section id="module-2" class="scroll-mt-32 space-y-6 module-divider">
       <div class="max-w-4xl space-y-2">
-        <span data-i18n="m2.tag" class="text-xs font-bold uppercase tracking-wider text-[#0284c7]">โมดูลที่ 2 · เทคนิคทางเคมีไฟฟ้าและฟิสิกส์ของสัญญาณ</span>
+        <span data-i18n="m2.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">โมดูลที่ 2 · เทคนิคทางเคมีไฟฟ้าและฟิสิกส์ของสัญญาณ</span>
         <h2 data-i18n="m2.title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">เทคนิคเคมีไฟฟ้าและความท้าทาย Phasic–Tonic พร้อมเครื่องจำลองฟิสิกส์ FSCV</h2>
         <p data-i18n-html="m2.intro" class="read-body prose-comfort text-[#334155]">
-          ในเทคนิค <span class="formula-pill">Fast-Scan Cyclic Voltammetry (FSCV)</span> การกวาดศักย์ไฟฟ้ารูปสามเหลี่ยม (<span class="font-mono-tech text-[#0f172a]">-0.4 V → +1.3 V → -0.4 V vs. Ag/AgCl</span>) ที่ความถี่ <span class="font-mono-tech">10 Hz</span> ทำให้โดปามีนเกิดปฏิกิริยาออกซิเดชันเป็น Dopamine-o-quinone (~<span class="font-mono-tech">+0.60 V</span>) และรีดักชันกลับ (~<span class="font-mono-tech">-0.20 V</span>) โดยกระแสพีคฟาราเดอิกแปรผันตาม <span class="formula-pill">i_p ∝ √v</span> (สมการ Randles–Ševčík) ขณะที่กระแสประจุพื้นหลังแปรผันตรงตาม <span class="px-2 py-0.5 rounded bg-[#fef3c7] text-[#d97706] font-mono-tech text-xs font-semibold">I_BG = C_dl · v</span>
+          ในเทคนิค <span class="formula-pill">Fast-Scan Cyclic Voltammetry (FSCV)</span> การกวาดศักย์ไฟฟ้ารูปสามเหลี่ยม (<span class="font-mono-tech text-[#0f172a]">-0.4 V → +1.3 V → -0.4 V vs. Ag/AgCl</span>) ที่ความถี่ <span class="font-mono-tech">10 Hz</span> ทำให้โดปามีนเกิดปฏิกิริยาออกซิเดชันเป็น Dopamine-o-quinone (~<span class="font-mono-tech">+0.60 V</span>) และรีดักชันกลับ (~<span class="font-mono-tech">-0.20 V</span>) โดยกระแสพีคฟาราเดอิกแปรผันตาม <span class="formula-pill">i_p ∝ √v</span> (สมการ Randles–Ševčík) ขณะที่กระแสประจุพื้นหลังแปรผันตรงตาม <span class="px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] font-mono-tech text-xs font-semibold">I_BG = C_dl · v</span>
         </p>
       </div>
 
@@ -388,23 +387,23 @@
         <div class="lg:col-span-4 clinical-card p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
-              <h3 data-i18n="m2.sim.title" class="text-base font-bold text-[#0f172a]">🎛️ ตัวควบคุมพารามิเตอร์ FSCV</h3>
-              <span class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0f766e] border border-teal-200 font-semibold">Interactive</span>
+              <h3 data-i18n="m2.sim.title" class="text-base font-bold text-[#0f172a]">ตัวควบคุมพารามิเตอร์ FSCV</h3>
+              <span class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-[#f8fafc] text-[#0f766e] border border-slate-200 font-semibold">Interactive</span>
             </div>
 
             <!-- 1-Click FSCV Presets -->
             <div id="fscv-presets" class="flex flex-wrap gap-1.5">
-              <button type="button" data-rate="400" data-cdl="1.0" data-conc="250" data-i18n="m2.pre.std" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#0d9488] text-white transition">Standard CFME</button>
-              <button type="button" data-rate="1000" data-cdl="0.8" data-conc="150" data-i18n="m2.pre.fast" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-teal-50 transition">Fast 5-HT (1000 V/s)</button>
-              <button type="button" data-rate="400" data-cdl="1.0" data-conc="40" data-i18n="m2.pre.pd" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-teal-50 transition">Parkinsonian Low-DA</button>
-              <button type="button" data-rate="400" data-cdl="1.8" data-conc="500" data-i18n="m2.pre.cnt" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-teal-50 transition">High-Area CNT</button>
+              <button type="button" data-rate="400" data-cdl="1.0" data-conc="250" data-i18n="m2.pre.std" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Standard CFME</button>
+              <button type="button" data-rate="1000" data-cdl="0.8" data-conc="150" data-i18n="m2.pre.fast" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Fast 5-HT (1000 V/s)</button>
+              <button type="button" data-rate="400" data-cdl="1.0" data-conc="40" data-i18n="m2.pre.pd" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Parkinsonian Low-DA</button>
+              <button type="button" data-rate="400" data-cdl="1.8" data-conc="500" data-i18n="m2.pre.cnt" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">High-Area CNT</button>
             </div>
 
             <div class="space-y-4 pt-1">
               <div>
                 <div class="flex justify-between text-xs font-medium mb-1">
                   <span data-i18n-html="m2.sim.rate" class="text-[#334155]">อัตราการกวาดศักย์ <span class="font-mono-tech">Scan Rate (v)</span></span>
-                  <span id="label-scan-rate" class="font-mono-tech font-bold text-[#0d9488]">400 V/s</span>
+                  <span id="label-scan-rate" class="font-mono-tech font-bold text-[#0f172a]">400 V/s</span>
                 </div>
                 <input id="input-scan-rate" type="range" min="100" max="1200" step="50" value="400" class="w-full" />
                 <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
@@ -417,7 +416,7 @@
               <div>
                 <div class="flex justify-between text-xs font-medium mb-1">
                   <span data-i18n-html="m2.sim.cdl" class="text-[#334155]">ความจุชั้นคู่ไฟฟ้า <span class="font-mono-tech">C<sub>dl</sub></span></span>
-                  <span id="label-cdl" class="font-mono-tech font-bold text-[#0284c7]">1.0 nF</span>
+                  <span id="label-cdl" class="font-mono-tech font-bold text-[#0f172a]">1.0 nF</span>
                 </div>
                 <input id="input-cdl" type="range" min="0.2" max="2.0" step="0.1" value="1.0" class="w-full" />
                 <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
@@ -430,7 +429,7 @@
               <div>
                 <div class="flex justify-between text-xs font-medium mb-1">
                   <span data-i18n-html="m2.sim.conc" class="text-[#334155]">ความเข้มข้นโดปามีน <span class="font-mono-tech">[DA]</span></span>
-                  <span id="label-conc" class="font-mono-tech font-bold text-[#4f46e5]">250 nM</span>
+                  <span id="label-conc" class="font-mono-tech font-bold text-[#0f172a]">250 nM</span>
                 </div>
                 <input id="input-conc" type="range" min="20" max="1000" step="10" value="250" class="w-full" />
                 <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
@@ -451,21 +450,21 @@
               </div>
               <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
                 <div data-i18n="m2.sim.m2" class="text-[11px] text-[#64748b]">Duty Cycle (รอบ 100 ms)</div>
-                <div id="metric-duty-cycle" class="font-mono-tech text-base font-bold text-[#0284c7] mt-0.5">8.5%</div>
+                <div id="metric-duty-cycle" class="font-mono-tech text-base font-bold text-[#0f172a] mt-0.5">8.5%</div>
               </div>
-              <div class="bg-[#fef3c7]/60 border border-amber-200 rounded-xl p-3">
-                <div data-i18n-html="m2.sim.m3" class="text-[11px] text-amber-900 font-medium">กระแสพื้นหลัง <span class="font-mono-tech">I<sub>BG</sub></span></div>
-                <div id="metric-ibg" class="font-mono-tech text-base font-bold text-[#d97706] mt-0.5">400.0 nA</div>
+              <div class="bg-[#f1f5f9] border border-slate-200 rounded-xl p-3">
+                <div data-i18n-html="m2.sim.m3" class="text-[11px] text-[#475569] font-medium">กระแสพื้นหลัง <span class="font-mono-tech">I<sub>BG</sub></span></div>
+                <div id="metric-ibg" class="font-mono-tech text-base font-bold text-[#0f172a] mt-0.5">400.0 nA</div>
               </div>
-              <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3">
+              <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
                 <div data-i18n-html="m2.sim.m4" class="text-[11px] text-[#0f766e] font-medium">กระแสพีค <span class="font-mono-tech">I<sub>redox</sub></span></div>
-                <div id="metric-ip" class="font-mono-tech text-base font-bold text-[#0d9488] mt-0.5">3.25 nA</div>
+                <div id="metric-ip" class="font-mono-tech text-base font-bold text-[#0f172a] mt-0.5">3.25 nA</div>
               </div>
             </div>
 
-            <div class="flex items-center justify-between bg-[#eef2ff] border border-indigo-200 rounded-xl px-3.5 py-2.5 text-xs">
+            <div class="flex items-center justify-between bg-[#f8fafc] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
               <span data-i18n-html="m2.sim.sbr" class="text-[#334155] font-medium">อัตราส่วนสัญญาณต่อพื้นหลัง (<span class="font-mono-tech">I<sub>redox</sub> / I<sub>BG</sub></span>):</span>
-              <span id="metric-sbr" class="font-mono-tech text-sm font-bold text-[#4f46e5]">0.81%</span>
+              <span id="metric-sbr" class="font-mono-tech text-sm font-bold text-[#0f172a]">0.81%</span>
             </div>
           </div>
         </div>
@@ -474,7 +473,7 @@
         <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="clinical-card p-5 flex flex-col justify-between space-y-3">
             <div>
-              <span data-i18n="m2.c1.tag" class="text-[11px] font-mono-tech font-semibold text-[#0284c7]">กราฟที่ 1 · Total vs. Background Current</span>
+              <span data-i18n="m2.c1.tag" class="text-[11px] font-mono-tech font-semibold text-[#0f172a]">กราฟที่ 1 · Total vs. Background Current</span>
               <h3 data-i18n-html="m2.c1.title" class="text-sm sm:text-base font-bold text-[#0f172a] mt-0.5">คลื่นกระแสรวม <span class="font-mono-tech">I<sub>total</sub></span> เทียบกับกระแสพื้นหลัง <span class="font-mono-tech">I<sub>BG</sub></span></h3>
               <p data-i18n="m2.c1.desc" class="text-xs text-[#64748b] mt-1">แสดงกระแสประจุพื้นหลังขนาดใหญ่ที่ครอบงำกระแสรีดอกซ์ตลอดคาบการกวาดสามเหลี่ยม</p>
             </div>
@@ -485,7 +484,7 @@
 
           <div class="clinical-card p-5 flex flex-col justify-between space-y-3">
             <div>
-              <span data-i18n="m2.c2.tag" class="text-[11px] font-mono-tech font-semibold text-[#0d9488]">กราฟที่ 2 · Background-Subtracted CV</span>
+              <span data-i18n="m2.c2.tag" class="text-[11px] font-mono-tech font-semibold text-[#0f172a]">กราฟที่ 2 · Background-Subtracted CV</span>
               <h3 data-i18n="m2.c2.title" class="text-sm sm:text-base font-bold text-[#0f172a] mt-0.5">Cyclic Voltammogram (CV) หลังหักพื้นหลัง</h3>
               <p data-i18n-html="m2.c2.desc" class="text-xs text-[#64748b] mt-1">เผยพีคออกซิเดชันของ Dopamine (~<span class="font-mono-tech">+0.60 V</span>) และพีครีดักชันของ Quinone (~<span class="font-mono-tech">-0.20 V</span>)</p>
             </div>
@@ -500,14 +499,14 @@
       <div class="clinical-card p-6 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h3 data-i18n="m2.tbl.title" class="text-base font-bold text-[#0f172a]">📊 ตารางเปรียบเทียบ 7 เทคนิคทางเคมีไฟฟ้าสำหรับวัดสัญญาณ Phasic และ Tonic</h3>
+            <h3 data-i18n="m2.tbl.title" class="text-base font-bold text-[#0f172a]">ตารางเปรียบเทียบ 7 เทคนิคทางเคมีไฟฟ้าสำหรับวัดสัญญาณ Phasic และ Tonic</h3>
             <p data-i18n-html="m2.tbl.sub" class="text-xs text-[#64748b]">เลือกตัวกรองด้านขวาเพื่อดูเฉพาะเทคนิคที่วัดสัญญาณฉับพลัน (<span class="font-mono-tech">Phasic</span>) ค่าพื้นฐาน (<span class="font-mono-tech">Tonic</span>) หรือทั้งสองช่วงเวลา</p>
           </div>
           <div class="flex flex-wrap gap-1.5" id="modality-filter-group">
-            <button data-filter="all" data-i18n="m2.tbl.all" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d9488] text-white transition">ทั้งหมด (7)</button>
-            <button data-filter="Phasic" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition">Phasic</button>
-            <button data-filter="Tonic" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition">Tonic</button>
-            <button data-filter="Phasic + Tonic" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition">Phasic + Tonic</button>
+            <button data-filter="all" data-i18n="m2.tbl.all" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold pill-active transition">ทั้งหมด (7)</button>
+            <button data-filter="Phasic" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-[#f8fafc] border border-slate-200 transition">Phasic</button>
+            <button data-filter="Tonic" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-[#f8fafc] border border-slate-200 transition">Tonic</button>
+            <button data-filter="Phasic + Tonic" class="mod-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-[#f8fafc] border border-slate-200 transition">Phasic + Tonic</button>
           </div>
         </div>
 
@@ -534,7 +533,7 @@
     <!-- ===================================================================== -->
     <section id="module-3" class="scroll-mt-32 space-y-6 module-divider">
       <div class="max-w-4xl space-y-2">
-        <span data-i18n="m3.tag" class="text-xs font-bold uppercase tracking-wider text-[#0d9488]">โมดูลที่ 3 · วัสดุนาโนและวิศวกรรมกลศาสตร์ของขั้วไฟฟ้า</span>
+        <span data-i18n="m3.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">โมดูลที่ 3 · วัสดุนาโนและวิศวกรรมกลศาสตร์ของขั้วไฟฟ้า</span>
         <h2 data-i18n="m3.title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">วัสดุขั้วไฟฟ้าขั้นสูงและความเข้ากันได้เชิงกลกับเนื้อเยื่อสมอง</h2>
         <p data-i18n-html="m3.intro" class="read-body prose-comfort text-[#334155]">
           การดัดแปรผิวเส้นใยคาร์บอนด้วยวัสดุนาโน (<span class="formula-pill">PEDOT-CNT</span>, <span class="formula-pill">PEI-CNT</span>, <span class="formula-pill">B-NCD</span>, <span class="formula-pill">Graphene/AuNPs</span>) ช่วยลดขีดจำกัดการตรวจวัด (<span class="font-mono-tech">LoD</span>) ลงสู่ระดับนาโนโมลาร์ตอนต้นและป้องกันการอุดตันจากโปรตีนและ <span class="font-mono-tech">5-HT</span> ขณะที่ฐานรองพอลิเมอร์ยืดหยุ่นช่วยลดแรงเฉือนต่อเนื้อเยื่อสมอง
@@ -546,11 +545,11 @@
         <div class="lg:col-span-7 clinical-card p-6 flex flex-col justify-between space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 data-i18n="m3.chart.title" class="text-base font-bold text-[#0f172a]">📈 กราฟเปรียบเทียบประสิทธิภาพของวัสดุขั้วไฟฟ้า</h3>
+              <h3 data-i18n="m3.chart.title" class="text-base font-bold text-[#0f172a]">กราฟเปรียบเทียบประสิทธิภาพของวัสดุขั้วไฟฟ้า</h3>
               <p data-i18n-html="m3.chart.sub" class="text-xs text-[#64748b]">สลับเปรียบเทียบระหว่าง <span class="font-mono-tech">LoD (nM)</span> และ <span class="font-mono-tech">Sensitivity (nA/µM)</span></p>
             </div>
             <div class="inline-flex rounded-xl p-1 bg-[#f1f5f9] border border-slate-200 self-start">
-              <button id="btn-toggle-lod" data-i18n="m3.chart.btnLod" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0d9488] text-white transition">LoD (nM — ยิ่งต่ำยิ่งดี)</button>
+              <button id="btn-toggle-lod" data-i18n="m3.chart.btnLod" class="px-3 py-1.5 rounded-lg text-xs font-semibold pill-active transition">LoD (nM — ยิ่งต่ำยิ่งดี)</button>
               <button id="btn-toggle-sens" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#334155] hover:text-[#0f172a] transition">Sensitivity (nA/µM)</button>
             </div>
           </div>
@@ -567,7 +566,7 @@
         <!-- แถบเปรียบเทียบความแข็งเชิงกล (Young's Modulus Logarithmic Comparison) -->
         <div class="lg:col-span-5 clinical-card p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
-            <h3 data-i18n="m3.ym.title" class="text-base font-bold text-[#0f172a]">🛡️ การเปรียบเทียบความแข็งเชิงกล (Young's Modulus — สเกลลอการิทึม)</h3>
+            <h3 data-i18n="m3.ym.title" class="text-base font-bold text-[#0f172a]">การเปรียบเทียบความแข็งเชิงกล (Young's Modulus — สเกลลอการิทึม)</h3>
             <p data-i18n-html="m3.ym.sub" class="text-xs text-[#64748b] leading-relaxed">
               ความต่างของค่า Young's Modulus ระหว่างซิลิคอนแข็ง (<span class="font-mono-tech">&gt;100 GPa</span>) กับเนื้อเยื่อสมอง (<span class="font-mono-tech">&lt;30 kPa</span>) ทำให้เกิดแรงเฉือนจากการเต้นของชีพจรและแผลเป็นเกลีย
             </p>
@@ -579,37 +578,37 @@
                   <span class="font-mono-tech font-bold text-[#0f766e]">&lt; 30 kPa</span>
                 </div>
                 <div class="w-full h-3 rounded-full bg-[#f1f5f9] border border-slate-200 overflow-hidden">
-                  <div class="h-full bg-[#0d9488] rounded-full" style="width: 8%"></div>
+                  <div class="h-full bg-[#0f766e] rounded-full" style="width: 8%"></div>
                 </div>
               </div>
 
               <div class="space-y-1">
                 <div class="flex justify-between text-xs">
-                  <span class="font-semibold text-[#0284c7]">2. PDMS Nanowire / SEBS NeuroString</span>
-                  <span class="font-mono-tech font-bold text-[#0284c7]">1.9 MPa</span>
+                  <span class="font-semibold text-[#0f172a]">2. PDMS Nanowire / SEBS NeuroString</span>
+                  <span class="font-mono-tech font-bold text-[#0f172a]">1.9 MPa</span>
                 </div>
                 <div class="w-full h-3 rounded-full bg-[#f1f5f9] border border-slate-200 overflow-hidden">
-                  <div class="h-full bg-[#0284c7] rounded-full" style="width: 34%"></div>
+                  <div class="h-full bg-slate-400 rounded-full" style="width: 34%"></div>
                 </div>
               </div>
 
               <div class="space-y-1">
                 <div class="flex justify-between text-xs">
-                  <span class="font-semibold text-[#4f46e5]">3. Polyimide / Parylene-C</span>
-                  <span class="font-mono-tech font-bold text-[#4f46e5]">~2.5–4 GPa</span>
+                  <span class="font-semibold text-[#0f172a]">3. Polyimide / Parylene-C</span>
+                  <span class="font-mono-tech font-bold text-[#0f172a]">~2.5–4 GPa</span>
                 </div>
                 <div class="w-full h-3 rounded-full bg-[#f1f5f9] border border-slate-200 overflow-hidden">
-                  <div class="h-full bg-[#4f46e5] rounded-full" style="width: 68%"></div>
+                  <div class="h-full bg-slate-600 rounded-full" style="width: 68%"></div>
                 </div>
               </div>
 
               <div class="space-y-1">
                 <div class="flex justify-between text-xs">
-                  <span data-i18n="m3.ym.b4" class="font-semibold text-[#d97706]">4. ซิลิคอนและโลหะแข็ง (Silicon / Metal Shanks)</span>
-                  <span class="font-mono-tech font-bold text-[#d97706]">&gt; 100 GPa</span>
+                  <span data-i18n="m3.ym.b4" class="font-semibold text-[#0f172a]">4. ซิลิคอนและโลหะแข็ง (Silicon / Metal Shanks)</span>
+                  <span class="font-mono-tech font-bold text-[#0f172a]">&gt; 100 GPa</span>
                 </div>
                 <div class="w-full h-3 rounded-full bg-[#f1f5f9] border border-slate-200 overflow-hidden">
-                  <div class="h-full bg-[#d97706] rounded-full" style="width: 100%"></div>
+                  <div class="h-full bg-slate-800 rounded-full" style="width: 100%"></div>
                 </div>
               </div>
             </div>
@@ -619,7 +618,7 @@
             <div data-i18n="m3.ab.title" class="text-xs font-bold text-[#0f172a]">เทคนิคการสอดใส่ขั้วไฟฟ้ายืดหยุ่นโดยไม่โค้งงอ (Anti-Buckling)</div>
             <ul class="text-xs text-[#334155] space-y-1.5 list-disc pl-4 leading-relaxed">
               <li data-i18n-html="m3.ab.li1"><strong class="text-[#0f766e]">สารช่วยแข็งชั่วคราว Pullulan:</strong> เคลือบโพรบยืดหยุ่นด้วยพอลิแซ็กคาไรด์ <span class="font-mono-tech">Pullulan</span> ที่ละลายน้ำได้ ช่วยเพิ่มความแข็งขณะแทงผ่านเยื่อหุ้มสมองและสลายตัวทันทีหลังฝัง</li>
-              <li data-i18n-html="m3.ab.li2"><strong class="text-[#0284c7]">อาร์เรย์ fGCFs 16 ช่อง:</strong> เส้นใยคาร์บอนคล้ายแก้วแบบยืดหยุ่นสามารถสอดเข้าสู่สมองส่วนลึกได้โดยไม่ต้องใช้เข็มนำร่อง</li>
+              <li data-i18n-html="m3.ab.li2"><strong class="text-[#0f172a]">อาร์เรย์ fGCFs 16 ช่อง:</strong> เส้นใยคาร์บอนคล้ายแก้วแบบยืดหยุ่นสามารถสอดเข้าสู่สมองส่วนลึกได้โดยไม่ต้องใช้เข็มนำร่อง</li>
             </ul>
           </div>
         </div>
@@ -628,11 +627,11 @@
       <!-- การ์ดตรวจสอบรายละเอียดวัสดุทั้ง 7 ชนิด -->
       <div class="clinical-card p-6 space-y-4">
         <div>
-          <h3 data-i18n="m3.ins.title" class="text-base font-bold text-[#0f172a]">🔬 ตัวตรวจสอบความจำเพาะเจาะจงและเสถียรภาพของวัสดุขั้วไฟฟ้าทั้ง 7 กลุ่ม</h3>
+          <h3 data-i18n="m3.ins.title" class="text-base font-bold text-[#0f172a]">ตัวตรวจสอบความจำเพาะเจาะจงและเสถียรภาพของวัสดุขั้วไฟฟ้าทั้ง 7 กลุ่ม</h3>
           <p data-i18n-html="m3.ins.sub" class="text-xs text-[#64748b]">คลิกเลือกวัสดุแต่ละกลุ่มเพื่อดูค่าอัตราส่วนคัดแยกสารรบกวน (<span class="font-mono-tech">DA/AA</span>, <span class="font-mono-tech">DA/DOPAC</span>) และอายุการใช้งานในร่างกาย</p>
         </div>
         <div id="material-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-        <div id="material-inspector-box" class="bg-[#f8fafc] border border-teal-200 rounded-xl p-5"></div>
+        <div id="material-inspector-box" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5"></div>
       </div>
     </section>
 
@@ -641,7 +640,7 @@
     <!-- ===================================================================== -->
     <section id="module-4" class="scroll-mt-32 space-y-6 module-divider">
       <div class="max-w-4xl space-y-2">
-        <span data-i18n="m4.tag" class="text-xs font-bold uppercase tracking-wider text-[#4f46e5]">โมดูลที่ 4 · การออกแบบวงจรรวมแอนะล็อกสัญญาณรบกวนต่ำ</span>
+        <span data-i18n="m4.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">โมดูลที่ 4 · การออกแบบวงจรรวมแอนะล็อกสัญญาณรบกวนต่ำ</span>
         <h2 data-i18n="m4.title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">วงจร CMOS Potentiostat สัญญาณรบกวนต่ำและสมดุลการออกแบบ AFE</h2>
         <p data-i18n-html="m4.intro" class="read-body prose-comfort text-[#334155]">
           วงจร Analog Front-End (<span class="formula-pill-indigo">AFE</span>) บนชิป CMOS ที่ฝังในสมองต้องสร้างคลื่นกวาดศักย์ <span class="font-mono-tech">1.4–1.7 V<sub>pp</sub></span> และตรวจจับกระแสรีดอกซ์ระดับพิโคแอมแปร์ที่ซ้อนบนกระแสประจุพื้นหลัง <span class="font-mono-tech">300–400 nA</span> ภายใต้กำลังงานระดับไมโครวัตต์
@@ -652,7 +651,7 @@
         <!-- กราฟ Scatter/Bubble Plot เปรียบเทียบ Noise vs Area -->
         <div class="lg:col-span-7 clinical-card p-6 flex flex-col justify-between space-y-4">
           <div>
-            <h3 data-i18n-html="m4.sc.title" class="text-base font-bold text-[#0f172a]">📉 แผนภาพสมดุล: สัญญาณรบกวนขาเข้า (pA<sub>rms</sub>) vs. พื้นที่ซิลิคอน (mm²)</h3>
+            <h3 data-i18n-html="m4.sc.title" class="text-base font-bold text-[#0f172a]">แผนภาพสมดุล: สัญญาณรบกวนขาเข้า (pA<sub>rms</sub>) vs. พื้นที่ซิลิคอน (mm²)</h3>
             <p data-i18n="m4.sc.sub" class="text-xs text-[#64748b]">
               เปรียบเทียบสถาปัตยกรรม CMOS ทั้ง 6 รุ่นบนสเกลลอการิทึม (พิกเซล Amperometry มีพื้นที่เล็กมากและสัญญาณรบกวนต่ำระดับเฟมโตแอมแปร์ แต่จะอิ่มตัวหากใช้กับพื้นหลัง FSCV ขนาด 400 nA)
             </p>
@@ -663,7 +662,7 @@
           </div>
 
           <div data-i18n-html="m4.sc.note" class="text-xs text-[#334155] bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 leading-relaxed">
-            <span class="text-[#4f46e5] font-bold">ข้อสรุปเชิงสถาปัตยกรรม:</span> วงจรของ <span class="font-mono-tech font-semibold">Hall et al. (2022)</span><a href="#ref-1" class="cite-link">[1]</a> ทำสัญญาณรบกวนได้ <span class="font-mono-tech font-semibold text-[#0f766e]">26.5 pA<sub>rms</sub></span> (Open) และ <span class="font-mono-tech font-semibold text-[#0f766e]">39.2 pA<sub>rms</sub></span> (ต่อโหลด <span class="font-mono-tech">1 nF</span> ที่ <span class="font-mono-tech">5 kHz</span>) ขณะที่อาร์เรย์ <span class="font-mono-tech">128-Ch R-TIA</span><a href="#ref-2" class="cite-link">[2]</a> บรรจุได้ 128 ช่องในพื้นที่รวม <span class="font-mono-tech">2.25 mm²</span>
+            <span class="text-[#0f172a] font-bold">ข้อสรุปเชิงสถาปัตยกรรม:</span> วงจรของ <span class="font-mono-tech font-semibold">Hall et al. (2022)</span><a href="#ref-1" class="cite-link">[1]</a> ทำสัญญาณรบกวนได้ <span class="font-mono-tech font-semibold text-[#0f766e]">26.5 pA<sub>rms</sub></span> (Open) และ <span class="font-mono-tech font-semibold text-[#0f766e]">39.2 pA<sub>rms</sub></span> (ต่อโหลด <span class="font-mono-tech">1 nF</span> ที่ <span class="font-mono-tech">5 kHz</span>) ขณะที่อาร์เรย์ <span class="font-mono-tech">128-Ch R-TIA</span><a href="#ref-2" class="cite-link">[2]</a> บรรจุได้ 128 ช่องในพื้นที่รวม <span class="font-mono-tech">2.25 mm²</span>
           </div>
         </div>
 
@@ -671,7 +670,7 @@
         <div class="lg:col-span-5 clinical-card p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
-              <h3 data-i18n="m4.calc.title" class="text-base font-bold text-[#0f172a]">🧮 ตัวคำนวณสัญญาณรบกวน AFE (Hall et al.)</h3>
+              <h3 data-i18n="m4.calc.title" class="text-base font-bold text-[#0f172a]">ตัวคำนวณสัญญาณรบกวน AFE (Hall et al.)</h3>
               <span class="formula-pill-indigo">BW = 5 kHz</span>
             </div>
             <p data-i18n-html="m4.calc.desc" class="text-xs text-[#64748b] leading-relaxed">
@@ -682,7 +681,7 @@
               <div>
                 <div class="flex justify-between text-xs font-medium mb-1">
                   <span data-i18n-html="m4.calc.cdl" class="text-[#334155]">ความจุชั้นคู่ไฟฟ้าขั้วทำงาน (<span class="font-mono-tech">C<sub>dl</sub></span>)</span>
-                  <span id="calc-label-cdl" class="font-mono-tech font-bold text-[#0d9488]">1.0 nF</span>
+                  <span id="calc-label-cdl" class="font-mono-tech font-bold text-[#0f172a]">1.0 nF</span>
                 </div>
                 <input id="calc-slider-cdl" type="range" min="0.0" max="2.0" step="0.1" value="1.0" class="w-full" />
               </div>
@@ -690,7 +689,7 @@
               <div>
                 <div class="flex justify-between text-xs font-medium mb-1">
                   <span data-i18n-html="m4.calc.ibias" class="text-[#334155]">กระแสไบแอส (<span class="font-mono-tech">I<sub>CMR</sub> + I<sub>CC</sub></span>)</span>
-                  <span id="calc-label-ibias" class="font-mono-tech font-bold text-[#0284c7]">200 nA</span>
+                  <span id="calc-label-ibias" class="font-mono-tech font-bold text-[#0f172a]">200 nA</span>
                 </div>
                 <input id="calc-slider-ibias" type="range" min="50" max="500" step="10" value="200" class="w-full" />
               </div>
@@ -698,7 +697,7 @@
               <div>
                 <div class="flex justify-between text-xs font-medium mb-1">
                   <span data-i18n-html="m4.calc.vnop" class="text-[#334155]">สัญญาณรบกวนแรงดัน Opamp (<span class="font-mono-tech">v<sub>n,op</sub></span>)</span>
-                  <span id="calc-label-vnop" class="font-mono-tech font-bold text-[#4f46e5]">40 nV/√Hz</span>
+                  <span id="calc-label-vnop" class="font-mono-tech font-bold text-[#0f172a]">40 nV/√Hz</span>
                 </div>
                 <input id="calc-slider-vnop" type="range" min="20" max="100" step="5" value="40" class="w-full" />
               </div>
@@ -708,21 +707,21 @@
             <div class="grid grid-cols-3 gap-2 pt-1">
               <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-2.5 text-center">
                 <div class="text-[10px] text-[#64748b]">Shot Noise</div>
-                <div id="calc-out-shot" class="font-mono-tech text-sm font-bold text-[#0284c7] mt-0.5">26.5 pA</div>
+                <div id="calc-out-shot" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-0.5">26.5 pA</div>
               </div>
-              <div class="bg-[#fef3c7]/50 border border-amber-200 rounded-xl p-2.5 text-center">
-                <div class="text-[10px] text-amber-900">C<sub>dl</sub> Noise</div>
-                <div id="calc-out-cap" class="font-mono-tech text-sm font-bold text-[#d97706] mt-0.5">28.9 pA</div>
+              <div class="bg-[#f1f5f9] border border-slate-200 rounded-xl p-2.5 text-center">
+                <div class="text-[10px] text-[#475569]">C<sub>dl</sub> Noise</div>
+                <div id="calc-out-cap" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-0.5">28.9 pA</div>
               </div>
-              <div class="bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-center">
+              <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-2.5 text-center">
                 <div class="text-[10px] text-[#0f766e] font-semibold">Total i<sub>n,rms</sub></div>
-                <div id="calc-out-total" class="font-mono-tech text-sm font-bold text-[#0d9488] mt-0.5">39.2 pA<sub>rms</sub></div>
+                <div id="calc-out-total" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-0.5">39.2 pA<sub>rms</sub></div>
               </div>
             </div>
 
-            <div class="flex items-center justify-between bg-[#eef2ff] border border-indigo-200 rounded-xl px-3.5 py-2 text-xs">
+            <div class="flex items-center justify-between bg-[#f8fafc] border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
               <span data-i18n-html="m4.calc.dr" class="text-[#334155]">Effective Dynamic Range (เทียบ 290 nA<sub>pp</sub> CMR):</span>
-              <span id="calc-out-dr" class="font-mono-tech font-bold text-[#4f46e5]">83.0 dB</span>
+              <span id="calc-out-dr" class="font-mono-tech font-bold text-[#0f172a]">83.0 dB</span>
             </div>
           </div>
 
@@ -736,7 +735,7 @@
       <div class="clinical-card p-6 space-y-5">
         <div class="space-y-3">
           <div>
-            <h3 data-i18n="m4.topo.title" class="text-base font-bold text-[#0f172a]">🔀 ตัวเลือกวิเคราะห์สถาปัตยกรรมวงจร Potentiostat (Topology Selector)</h3>
+            <h3 data-i18n="m4.topo.title" class="text-base font-bold text-[#0f172a]">ตัวเลือกวิเคราะห์สถาปัตยกรรมวงจร Potentiostat (Topology Selector)</h3>
             <p data-i18n="m4.topo.sub" class="text-xs text-[#64748b]">เปรียบเทียบจุดเด่นและข้อจำกัดของโทโพโลยีหลัก 3 รูปแบบที่ใช้ในวงจร CMOS AFE</p>
           </div>
           <div id="topology-tabs" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
@@ -745,9 +744,9 @@
 
         <div class="pt-4 border-t border-slate-200 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h4 data-i18n="m4.tbl.title" class="text-sm font-bold text-[#0f172a]">🔌 ตารางเปรียบเทียบประสิทธิภาพชิป CMOS Potentiostat และ AFE ทั้ง 6 รุ่น</h4>
-            <button id="btn-export-cmos-csv" type="button" data-i18n="m4.tbl.csv" class="px-3 py-1.5 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#0f766e] border border-slate-200 text-xs font-medium transition self-start">
-              📥 ดาวน์โหลด CSV
+            <h4 data-i18n="m4.tbl.title" class="text-sm font-bold text-[#0f172a]">ตารางเปรียบเทียบประสิทธิภาพชิป CMOS Potentiostat และ AFE ทั้ง 6 รุ่น</h4>
+            <button id="btn-export-cmos-csv" type="button" data-i18n="m4.tbl.csv" class="px-3 py-1.5 rounded-lg bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#0f766e] border border-slate-200 text-xs font-medium transition self-start">
+              ดาวน์โหลด CSV
             </button>
           </div>
           <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
@@ -774,7 +773,7 @@
     <!-- ===================================================================== -->
     <section id="module-5" class="scroll-mt-32 space-y-6 module-divider">
       <div class="max-w-4xl space-y-2">
-        <span data-i18n="m5.tag" class="text-xs font-bold uppercase tracking-wider text-[#d97706]">โมดูลที่ 5 · การประยุกต์ใช้ทางคลินิกและการควบคุมวงปิด</span>
+        <span data-i18n="m5.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">โมดูลที่ 5 · การประยุกต์ใช้ทางคลินิกและการควบคุมวงปิด</span>
         <h2 data-i18n="m5.title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">Chemometrics การประยุกต์ใช้ทางคลินิก และระบบ Closed-Loop DBS</h2>
         <p data-i18n-html="m5.intro" class="read-body prose-comfort text-[#334155]">
           การผสานอัลกอริทึมทางสถิติหลายตัวแปรและโครงข่ายประสาทเทียมเชิงลึกเข้ากับข้อมูลโวลแทมเมทรีแบบเรียลไทม์ ช่วยเปิดเผยกลไกของโรคทางระบบประสาทจิตเวชและขับเคลื่อนการกระตุ้นสมองส่วนลึกแบบปรับตัวอัตโนมัติ (<span class="formula-pill">Closed-Loop DBS</span>)
@@ -784,10 +783,10 @@
       <!-- แท็บสำรวจ 4 หัวข้อ: Chemometrics & AI, พาร์กินสัน, การเสพติด, โรคซึมเศร้าและการผ่าตัดในมนุษย์ -->
       <div class="clinical-card p-6 space-y-5">
         <div class="flex flex-wrap gap-2" id="clinical-domain-tabs">
-          <button data-domain="chemometrics" data-i18n="m5.tab1" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0d9488] text-white transition">1. Chemometrics &amp; AI</button>
-          <button data-domain="parkinsons" data-i18n="m5.tab2" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition">2. โรคพาร์กินสัน (Parkinson's)</button>
-          <button data-domain="addiction" data-i18n="m5.tab3" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition">3. การเสพติด (Addiction)</button>
-          <button data-domain="depression_human" data-i18n="m5.tab4" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition">4. โรคซึมเศร้าและการผ่าตัดในมนุษย์ (Depression &amp; Human Surgery)</button>
+          <button data-domain="chemometrics" data-i18n="m5.tab1" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold pill-active transition">1. Chemometrics &amp; AI</button>
+          <button data-domain="parkinsons" data-i18n="m5.tab2" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-[#f8fafc] border border-slate-200 transition">2. โรคพาร์กินสัน (Parkinson's)</button>
+          <button data-domain="addiction" data-i18n="m5.tab3" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-[#f8fafc] border border-slate-200 transition">3. การเสพติด (Addiction)</button>
+          <button data-domain="depression_human" data-i18n="m5.tab4" class="clin-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#f1f5f9] text-[#334155] hover:bg-[#f8fafc] border border-slate-200 transition">4. โรคซึมเศร้าและการผ่าตัดในมนุษย์ (Depression &amp; Human Surgery)</button>
         </div>
 
         <div id="clinical-domain-panel" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5 sm:p-6"></div>
@@ -796,8 +795,8 @@
       <!-- แบบจำลอง Closed-Loop DBS 5 ขั้นตอน & ตัวสำรวจพารามิเตอร์กระตุ้น -->
       <div class="clinical-card p-6 space-y-6">
         <div>
-          <span class="text-xs font-mono-tech font-semibold text-[#4f46e5]">Closed-Loop DBS Control Pipeline</span>
-          <h3 data-i18n="m5.dbs.title" class="text-lg font-bold text-[#0f172a] mt-0.5">⚙️ แบบจำลองระบบควบคุมการกระตุ้นสมองส่วนลึกแบบวงปิด 5 ขั้นตอน</h3>
+          <span class="text-xs font-mono-tech font-semibold text-[#0f172a]">Closed-Loop DBS Control Pipeline</span>
+          <h3 data-i18n="m5.dbs.title" class="text-lg font-bold text-[#0f172a] mt-0.5">แบบจำลองระบบควบคุมการกระตุ้นสมองส่วนลึกแบบวงปิด 5 ขั้นตอน</h3>
           <p data-i18n-html="m5.dbs.sub" class="text-xs text-[#64748b] mt-1">
             คลิกเลือกแต่ละขั้นตอนในสายการประมวลผล และทดลองปรับตัวเลื่อน <span class="font-mono-tech">Frequency (20–200 Hz)</span> และ <span class="font-mono-tech">Pulse Width (0.1–2.0 ms)</span> เพื่อจำลองการตอบสนองของการหลั่งโดปามีนตามแบบจำลอง ANN (150 Hidden Neurons, Levenberg–Marquardt)
           </p>
@@ -808,10 +807,10 @@
         <div id="dbs-step-detail" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5"></div>
 
         <!-- Stimulus Parameter Explorer (Frequency 20-200 Hz & Pulse Width 0.1-2.0 ms) -->
-        <div class="bg-[#f8fafc] border border-indigo-200 rounded-xl p-5 space-y-5">
+        <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
             <div>
-              <h4 data-i18n="m5.exp.title" class="text-sm font-bold text-[#0f172a]">🎯 ตัวสำรวจพารามิเตอร์กระตุ้น DBS (Stimulus Parameter Explorer)</h4>
+              <h4 data-i18n="m5.exp.title" class="text-sm font-bold text-[#0f172a]">ตัวสำรวจพารามิเตอร์กระตุ้น DBS (Stimulus Parameter Explorer)</h4>
               <p data-i18n="m5.exp.sub" class="text-xs text-[#64748b]">ปรับความถี่พัลส์และความกว้างพัลส์เพื่อดูการตอบสนองของความเข้มข้นโดปามีนและดัชนีประสิทธิภาพพลังงาน</p>
             </div>
             <span class="formula-pill-indigo self-start">ANN: 150 Hidden Neurons · LM</span>
@@ -819,16 +818,16 @@
 
           <!-- 1-Click DBS Presets -->
           <div id="dbs-presets" class="flex flex-wrap gap-1.5">
-            <button type="button" data-freq="100" data-pw="1.0" data-i18n="m5.pre.opt" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#4f46e5] text-white transition">Optimal (100 Hz · 1.0 ms)</button>
-            <button type="button" data-freq="40" data-pw="0.5" data-i18n="m5.pre.low" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-indigo-50 transition">Sub-Threshold (40 Hz · 0.5 ms)</button>
-            <button type="button" data-freq="180" data-pw="1.75" data-i18n="m5.pre.high" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-indigo-50 transition">Over-Stim (180 Hz · 1.75 ms)</button>
+            <button type="button" data-freq="100" data-pw="1.0" data-i18n="m5.pre.opt" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Optimal (100 Hz · 1.0 ms)</button>
+            <button type="button" data-freq="40" data-pw="0.5" data-i18n="m5.pre.low" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Sub-Threshold (40 Hz · 0.5 ms)</button>
+            <button type="button" data-freq="180" data-pw="1.75" data-i18n="m5.pre.high" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Over-Stim (180 Hz · 1.75 ms)</button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
               <div class="flex justify-between text-xs font-medium mb-1">
                 <span data-i18n-html="m5.exp.freq" class="text-[#334155]">ความถี่การกระตุ้น <span class="font-mono-tech">Stimulation Frequency</span></span>
-                <span id="dbs-freq-label" class="font-mono-tech font-bold text-[#0d9488]">100 Hz</span>
+                <span id="dbs-freq-label" class="font-mono-tech font-bold text-[#0f172a]">100 Hz</span>
               </div>
               <input id="dbs-freq-slider" type="range" min="20" max="200" step="5" value="100" class="w-full" />
               <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
@@ -841,7 +840,7 @@
             <div>
               <div class="flex justify-between text-xs font-medium mb-1">
                 <span data-i18n-html="m5.exp.pw" class="text-[#334155]">ความกว้างพัลส์กระตุ้น <span class="font-mono-tech">Pulse Width</span></span>
-                <span id="dbs-pw-label" class="font-mono-tech font-bold text-[#4f46e5]">1.00 ms</span>
+                <span id="dbs-pw-label" class="font-mono-tech font-bold text-[#0f172a]">1.00 ms</span>
               </div>
               <input id="dbs-pw-slider" type="range" min="0.1" max="2.0" step="0.05" value="1.0" class="w-full" />
               <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
@@ -855,23 +854,23 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="bg-white border border-slate-200 rounded-xl p-3.5">
               <div data-i18n-html="m5.exp.o1" class="text-[11px] text-[#64748b]">การหลั่งโดปามีนที่กระตุ้นได้ (<span class="font-mono-tech">Δ[DA]<sub>evoked</sub></span>)</div>
-              <div id="dbs-out-da" class="font-mono-tech text-lg font-bold text-[#0d9488] mt-0.5">245 nM</div>
+              <div id="dbs-out-da" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">245 nM</div>
               <div data-i18n="m5.exp.o1s" class="text-[10px] text-[#64748b] mt-0.5">จุดสูงสุดทางสรีรวิทยาที่ ~100 Hz</div>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3.5">
               <div data-i18n="m5.exp.o2" class="text-[11px] text-[#64748b]">อัตราการฟื้นคืนระดับ Tonic Striatum</div>
-              <div id="dbs-out-tonic" class="font-mono-tech text-lg font-bold text-[#0284c7] mt-0.5">97.2%</div>
+              <div id="dbs-out-tonic" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">97.2%</div>
               <div data-i18n="m5.exp.o2s" class="text-[10px] text-[#64748b] mt-0.5">เทียบค่าสมดุลปกติ</div>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3.5">
               <div data-i18n="m5.exp.o3" class="text-[11px] text-[#64748b]">ประจุต่อเฟส (Charge Density Index)</div>
-              <div id="dbs-out-charge" class="font-mono-tech text-lg font-bold text-[#4f46e5] mt-0.5">1.00×</div>
+              <div id="dbs-out-charge" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">1.00×</div>
               <div data-i18n="m5.exp.o3s" class="text-[10px] text-[#64748b] mt-0.5">สัดส่วนตามความกว้างพัลส์</div>
             </div>
-            <div class="bg-[#fef3c7]/50 border border-amber-200 rounded-xl p-3.5">
-              <div data-i18n="m5.exp.o4" class="text-[11px] text-amber-900">สถานะประสิทธิภาพพลังงาน (Energy Efficiency)</div>
-              <div id="dbs-out-eff" class="font-mono-tech text-sm font-bold text-[#d97706] mt-1">เหมาะสมสูงสุด (Optimal)</div>
-              <div data-i18n="m5.exp.o4s" class="text-[10px] text-amber-800 mt-0.5">หลีกเลี่ยงภาวะกระตุ้นเกินความจำเป็น</div>
+            <div class="bg-[#f1f5f9] border border-slate-200 rounded-xl p-3.5">
+              <div data-i18n="m5.exp.o4" class="text-[11px] text-[#475569]">สถานะประสิทธิภาพพลังงาน (Energy Efficiency)</div>
+              <div id="dbs-out-eff" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-1">เหมาะสมสูงสุด (Optimal)</div>
+              <div data-i18n="m5.exp.o4s" class="text-[10px] text-[#475569] mt-0.5">หลีกเลี่ยงภาวะกระตุ้นเกินความจำเป็น</div>
             </div>
           </div>
         </div>
@@ -883,7 +882,7 @@
     <!-- ===================================================================== -->
     <section id="module-6" class="scroll-mt-32 space-y-6 module-divider">
       <div class="max-w-4xl space-y-2">
-        <span data-i18n="m6.tag" class="text-xs font-bold uppercase tracking-wider text-[#0d9488]">โมดูลที่ 6 · การประยุกต์ใช้จริงในโลกแห่งความเป็นจริง (Real-World / IRL Applications &amp; Translational Systems)</span>
+        <span data-i18n="m6.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">โมดูลที่ 6 · การประยุกต์ใช้จริงในโลกแห่งความเป็นจริง (Real-World / IRL Applications &amp; Translational Systems)</span>
         <h2 data-i18n="m6.title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">การเปลี่ยนผ่านจากห้องปฏิบัติการสู่ห้องผ่าตัดจริง อุตสาหกรรมยา และระบบประสาทเทียม</h2>
         <p data-i18n-html="m6.intro" class="read-body prose-comfort text-[#334155]">
           การผสานขั้วไฟฟ้าขนาดเล็กพิเศษระดับไมโครเมตรเข้ากับวงจร <span class="formula-pill-indigo">CMOS Potentiostat</span> สัญญาณรบกวนระดับพิโคแอมแปร์ไม่ได้หยุดอยู่เพียงงานวิจัยพื้นฐาน แต่กำลังถูกนำไปใช้งานจริง (<span class="font-mono-tech text-[#0f766e] font-semibold">IRL Deployment</span>) ในห้องผ่าตัดประสาทศัลยศาสตร์ เครื่องกระตุ้นสมองอัตโนมัติ การพัฒนายาทางจิตเวช อิเล็กทรอนิกส์ชีวภาพแบบนิ่มสำหรับแกนสมอง–ลำไส้ และอินเทอร์เฟซสมองกับคอมพิวเตอร์รุ่นถัดไป
@@ -894,7 +893,7 @@
       <div class="clinical-card p-6 sm:p-8 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 data-i18n="m6.exp.title" class="text-base sm:text-lg font-bold text-[#0f172a]">🌍 ตัวสำรวจการประยุกต์ใช้จริงทั้ง 6 สถานการณ์ (Interactive 6-Scenario IRL Deployment Explorer)</h3>
+            <h3 data-i18n="m6.exp.title" class="text-base sm:text-lg font-bold text-[#0f172a]">ตัวสำรวจการประยุกต์ใช้จริงทั้ง 6 สถานการณ์ (Interactive 6-Scenario IRL Deployment Explorer)</h3>
             <p data-i18n="m6.exp.sub" class="text-xs text-[#64748b] mt-0.5">คลิกเลือกแต่ละสถานการณ์ด้านล่างเพื่อตรวจสอบปัญหาในโลกจริง ชุดฮาร์ดแวร์/อัลกอริทึมที่ติดตั้งใช้งาน และข้อได้เปรียบเหนือเทคโนโลยีดั้งเดิม</p>
           </div>
           <span class="formula-pill self-start">6 Real-World Deployments</span>
@@ -907,7 +906,7 @@
       <!-- ตารางเปรียบเทียบเทคโนโลยีดั้งเดิม vs. ระบบไบโอเซนเซอร์เคมีไฟฟ้า + CMOS สมัยใหม่ -->
       <div class="clinical-card p-6 space-y-4">
         <div>
-          <h3 data-i18n="m6.tbl.title" class="text-base font-bold text-[#0f172a]">⚖️ ตารางเปรียบเทียบความพร้อมใช้งานจริง: เทคโนโลยีดั้งเดิม vs. ระบบไบโอเซนเซอร์เคมีไฟฟ้า + CMOS สมัยใหม่</h3>
+          <h3 data-i18n="m6.tbl.title" class="text-base font-bold text-[#0f172a]">ตารางเปรียบเทียบความพร้อมใช้งานจริง: เทคโนโลยีดั้งเดิม vs. ระบบไบโอเซนเซอร์เคมีไฟฟ้า + CMOS สมัยใหม่</h3>
           <p data-i18n="m6.tbl.sub" class="text-xs text-[#64748b] mt-0.5">เปรียบเทียบสมรรถนะในสภาพแวดล้อมคลินิกและอุตสาหกรรมระหว่างระบบรุ่นเก่ากับสถาปัตยกรรมเคมีไฟฟ้าความละเอียดสูง</p>
         </div>
 
@@ -943,7 +942,7 @@
                   <strong class="text-[#334155]">BOLD fMRI:</strong> ขนาด Voxel ระดับ ~3–4 mm
                 </td>
                 <td data-i18n-html="m6.tbl.r2c3" class="py-3.5 px-4">
-                  <strong class="text-[#0284c7]">CFME / µIP-CFM:</strong> เส้นผ่านศูนย์กลางเพียง <span class="font-mono-tech font-semibold">7 µm</span> (เล็กกว่า Microdialysis ~30–40 เท่า) และชิป CMOS เล็กระดับ <span class="font-mono-tech font-semibold">0.0176–0.256 mm²/ช่อง</span>
+                  <strong class="text-[#0f172a]">CFME / µIP-CFM:</strong> เส้นผ่านศูนย์กลางเพียง <span class="font-mono-tech font-semibold">7 µm</span> (เล็กกว่า Microdialysis ~30–40 เท่า) และชิป CMOS เล็กระดับ <span class="font-mono-tech font-semibold">0.0176–0.256 mm²/ช่อง</span>
                 </td>
                 <td data-i18n="m6.tbl.r2c4" class="py-3.5 px-4">
                   เจาะจงระดับจุลภาคใน Nucleus Accumbens / Striatum โดยไม่ทำลายวงจรประสาทและฝังร่วมกับหัวตรวจทางคลินิกได้
@@ -956,7 +955,7 @@
                   <strong class="text-[#334155]">โพรบซิลิคอน/โลหะแข็ง (&gt;100 GPa):</strong> เกิดแรงเฉือนจากการเต้นของชีพจร เกิดแผลเป็นเกลีย (Glial Scar) และเกิด Biofouling ภายในไม่กี่สัปดาห์
                 </td>
                 <td data-i18n-html="m6.tbl.r3c3" class="py-3.5 px-4">
-                  <strong class="text-[#4f46e5]">NeuroString (SEBS / Polyimide &lt;30 kPa) + PEDOT/CNT + PSB:</strong> ยืดหยุ่นตามเนื้อเยื่อสมองและลำไส้ ป้องกันการเกาะติดของโปรตีน
+                  <strong class="text-[#0f172a]">NeuroString (SEBS / Polyimide &lt;30 kPa) + PEDOT/CNT + PSB:</strong> ยืดหยุ่นตามเนื้อเยื่อสมองและลำไส้ ป้องกันการเกาะติดของโปรตีน
                 </td>
                 <td data-i18n-html="m6.tbl.r3c4" class="py-3.5 px-4">
                   บันทึกสัญญาณในสมองได้นานกว่า <span class="font-mono-tech font-semibold text-[#0f766e]">1 ปี</span> และฝังในทางเดินอาหารที่บีบตัวตลอดเวลา (Gut-Brain Axis) ได้อย่างปลอดภัย
@@ -969,7 +968,7 @@
                   <strong class="text-[#334155]">Spike-Only BCI / Open-Loop DBS:</strong> อ่านได้เฉพาะสัญญาณไฟฟ้าเซลล์ประสาท ไม่รู้สภาวะอารมณ์/แรงจูงใจ และใช้พลังงานสูงจากวงจรตั้งโต๊ะขนาดใหญ่
                 </td>
                 <td data-i18n-html="m6.tbl.r4c3" class="py-3.5 px-4">
-                  <strong class="text-[#d97706]">Neurochemostat / WINCS Harmoni / Hall et al. SoC:</strong> กินไฟต่ำ <span class="font-mono-tech font-semibold">3.74 µW</span> สัญญาณรบกวน <span class="font-mono-tech font-semibold">39.2 pA<sub>rms</sub></span> พร้อมตัวถอดรหัส AI/ANN บนชิป
+                  <strong class="text-[#0f172a]">Neurochemostat / WINCS Harmoni / Hall et al. SoC:</strong> กินไฟต่ำ <span class="font-mono-tech font-semibold">3.74 µW</span> สัญญาณรบกวน <span class="font-mono-tech font-semibold">39.2 pA<sub>rms</sub></span> พร้อมตัวถอดรหัส AI/ANN บนชิป
                 </td>
                 <td data-i18n="m6.tbl.r4c4" class="py-3.5 px-4">
                   ทำงานเป็นเทอร์โมสตัททางเคมีประสาทแบบไร้สาย ยืดอายุแบตเตอรี่เครื่องกระตุ้นสมอง และลดผลข้างเคียงด้านการพูดและการเคลื่อนไหว
@@ -989,27 +988,27 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
           <div>
             <span data-i18n="m7.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f766e]">โมดูลที่ 7 · เอกสารวิชาการฉบับสมบูรณ์</span>
-            <h2 data-i18n="m7.title" class="text-xl sm:text-2xl font-bold text-[#0f172a] mt-0.5">📄 บทสังเคราะห์งานวิจัยฉบับสมบูรณ์ (Full Thai Research Report + IRL Synthesis)</h2>
+            <h2 data-i18n="m7.title" class="text-xl sm:text-2xl font-bold text-[#0f172a] mt-0.5">บทสังเคราะห์งานวิจัยฉบับสมบูรณ์ (Full Thai Research Report + IRL Synthesis)</h2>
             <p data-i18n="m7.sub" class="text-xs text-[#64748b] mt-0.5">ครอบคลุมหลักการออกแบบร่วม เคมีไฟฟ้า วัสดุศาสตร์ วงจร CMOS ประสาทวิทยาศาสตร์คลินิก และการประยุกต์ใช้จริงในโลกแห่งความเป็นจริง</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
-            <button id="btn-toggle-report" type="button" data-i18n="m7.toggleBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] border border-slate-200 font-medium text-xs transition">
-              ↕️ ย่อ/ขยายทั้งหมด
+            <button id="btn-toggle-report" type="button" data-i18n="m7.toggleBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#334155] border border-slate-200 font-medium text-xs transition">
+              ย่อ/ขยายทั้งหมด
             </button>
-            <button id="btn-print-report" type="button" data-i18n="m7.printBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] border border-slate-200 font-medium text-xs transition">
-              🖨️ พิมพ์ / PDF
+            <button id="btn-print-report" type="button" data-i18n="m7.printBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#334155] border border-slate-200 font-medium text-xs transition">
+              พิมพ์ / PDF
             </button>
-            <button id="btn-copy-bibtex" type="button" data-i18n="m7.bibBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-indigo-50 text-[#4f46e5] border border-slate-200 font-medium text-xs transition">
+            <button id="btn-copy-bibtex" type="button" data-i18n="m7.bibBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#0f172a] border border-slate-200 font-medium text-xs transition">
               ❞ BibTeX
             </button>
-            <button id="btn-copy-research" data-i18n="m7.copyBtn" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] text-white font-semibold text-xs shadow-xs transition">
-              📋 คัดลอกบทความวิจัย (Copy Thai Report)
+            <button id="btn-copy-research" data-i18n="m7.copyBtn" class="px-4 py-2 rounded-xl pill-active font-semibold text-xs shadow-xs transition">
+              คัดลอกบทความวิจัย (Copy Thai Report)
             </button>
           </div>
         </div>
 
-        <div id="copy-toast" data-i18n="m7.copyToast" class="hidden text-xs font-semibold text-[#0f766e] bg-teal-50 border border-teal-200 rounded-xl px-4 py-3">
-          ✅ คัดลอกบทความวิจัยภาษาไทยทั้งหมดไปยังคลิปบอร์ดเรียบร้อยแล้ว
+        <div id="copy-toast" data-i18n="m7.copyToast" class="hidden text-xs font-semibold text-[#0f766e] bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-3">
+          คัดลอกบทความวิจัยภาษาไทยทั้งหมดไปยังคลิปบอร์ดเรียบร้อยแล้ว
         </div>
 
         <article id="thai-research-text" class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-6 sm:p-8 text-sm sm:text-[15px] text-[#334155] space-y-4 leading-relaxed prose-comfort mx-auto">
@@ -1078,48 +1077,48 @@
               <div>
                 <div class="font-medium text-[#0f766e] mb-1.5">CMOS Potentiostats, Analog Front-Ends &amp; SoCs</div>
                 <ol class="list-decimal pl-5 space-y-1">
-                  <li id="ref-1"><a href="https://bioee.ucsd.edu/papers/A%2026.5%20pArms%20Neurotransmitter%20Front-End%20With%20Class-AB%20Background%20Subtraction%20-%20Hall%20(TBioCAS,%202022).pdf" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Hall et al. (IEEE TBioCAS, 2022) — 26.5 / 39.2 pArms Class-AB Background-Subtracting FSCV Front-End (PDF)</a></li>
-                  <li id="ref-2"><a href="https://www.biorxiv.org/content/10.1101/2023.06.20.545834v1" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">White, Darroudi, Park &amp; Kim (bioRxiv 2023 / IEEE Sensors J. 2024) — 128-Ch Resistive-Feedback TIA Array (220 pArms)</a></li>
-                  <li id="ref-3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5936076/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Hybrid CMOS–Graphene Sensor Array (Dual-Slope ROI ADC, 70.7 dB SNR) — PMC5936076</a></li>
-                  <li id="ref-4"><a href="https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2026.1888883/full" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">180 nm Switched-Capacitor TIA + 3-Bit PGA + SAR ADC (0.21 mW, Frontiers in Nanotechnology 2026)</a></li>
-                  <li id="ref-5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4809062/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Bozorgzadeh, Mohseni et al. (2016) — Neurochemostat Closed-Loop Dopamine SoC (0.35 µm CMOS)</a></li>
-                  <li id="ref-6"><a href="https://www.semanticscholar.org/paper/A-Neurochemical-Pattern-Generator-SoC-With-for-and-Bozorgzadeh-Covey/83c52c33ec068356bd8f0f51be5c0526397a5a9f" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Bozorgzadeh et al. (IEEE JSSC, 2014) — Neurochemical Pattern Generator SoC (9.3 µW, 78 pArms)</a></li>
-                  <li id="ref-7"><a href="https://www.researchgate.net/figure/General-multimodal-potentiostat-architecture_fig4_408851646" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Alkhalifa, Eskandari, Sawan &amp; Salama (IEEE Sensors Reviews, 2026) — CMOS Potentiostats for Electrochemical Biosensors</a></li>
+                  <li id="ref-1"><a href="https://bioee.ucsd.edu/papers/A%2026.5%20pArms%20Neurotransmitter%20Front-End%20With%20Class-AB%20Background%20Subtraction%20-%20Hall%20(TBioCAS,%202022).pdf" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Hall et al. (IEEE TBioCAS, 2022) — 26.5 / 39.2 pArms Class-AB Background-Subtracting FSCV Front-End (PDF)</a></li>
+                  <li id="ref-2"><a href="https://www.biorxiv.org/content/10.1101/2023.06.20.545834v1" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">White, Darroudi, Park &amp; Kim (bioRxiv 2023 / IEEE Sensors J. 2024) — 128-Ch Resistive-Feedback TIA Array (220 pArms)</a></li>
+                  <li id="ref-3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5936076/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Hybrid CMOS–Graphene Sensor Array (Dual-Slope ROI ADC, 70.7 dB SNR) — PMC5936076</a></li>
+                  <li id="ref-4"><a href="https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2026.1888883/full" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">180 nm Switched-Capacitor TIA + 3-Bit PGA + SAR ADC (0.21 mW, Frontiers in Nanotechnology 2026)</a></li>
+                  <li id="ref-5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4809062/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Bozorgzadeh, Mohseni et al. (2016) — Neurochemostat Closed-Loop Dopamine SoC (0.35 µm CMOS)</a></li>
+                  <li id="ref-6"><a href="https://www.semanticscholar.org/paper/A-Neurochemical-Pattern-Generator-SoC-With-for-and-Bozorgzadeh-Covey/83c52c33ec068356bd8f0f51be5c0526397a5a9f" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Bozorgzadeh et al. (IEEE JSSC, 2014) — Neurochemical Pattern Generator SoC (9.3 µW, 78 pArms)</a></li>
+                  <li id="ref-7"><a href="https://www.researchgate.net/figure/General-multimodal-potentiostat-architecture_fig4_408851646" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Alkhalifa, Eskandari, Sawan &amp; Salama (IEEE Sensors Reviews, 2026) — CMOS Potentiostats for Electrochemical Biosensors</a></li>
                 </ol>
               </div>
               <div>
-                <div class="font-medium text-[#0284c7] mb-1.5">Electrochemical Modalities, Waveforms &amp; Chemometrics</div>
+                <div class="font-medium text-[#0f172a] mb-1.5">Electrochemical Modalities, Waveforms &amp; Chemometrics</div>
                 <ol start="8" class="list-decimal pl-5 space-y-1">
-                  <li id="ref-8"><a href="https://pubs.acs.org/doi/10.1021/acsomega.1c04475" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Steered FSCV — 0.17 nM Dopamine LoD &amp; 39× Serotonin LoD Reduction (ACS Omega)</a></li>
-                  <li id="ref-9"><a href="https://www.researchgate.net/publication/5420055_Dopamine_Detection_with_Fast-Scan_Cyclic_Voltammetry_Used_with_Analog_Background_Subtraction" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">FSCV with Analog Background Subtraction &amp; SDBR Drift Removal</a></li>
-                  <li id="ref-10"><a href="https://escholarship.org/uc/item/3tb4231s" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Rapid-Pulse Voltammetry with Partial Least Squares Regression (RPV-PLSR) — UC eScholarship</a></li>
-                  <li id="ref-11"><a href="https://pubmed.ncbi.nlm.nih.gov/20527815/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Keithley, Heien &amp; Wightman — PCR Rank Estimation &amp; Malinowski’s F-test for In Vivo FSCV (PubMed)</a></li>
-                  <li id="ref-12"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7922317/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Comparative Review of DPV, SWV, and FSCV on Carbon-Fiber Microelectrodes — PMC7922317</a></li>
+                  <li id="ref-8"><a href="https://pubs.acs.org/doi/10.1021/acsomega.1c04475" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Steered FSCV — 0.17 nM Dopamine LoD &amp; 39× Serotonin LoD Reduction (ACS Omega)</a></li>
+                  <li id="ref-9"><a href="https://www.researchgate.net/publication/5420055_Dopamine_Detection_with_Fast-Scan_Cyclic_Voltammetry_Used_with_Analog_Background_Subtraction" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">FSCV with Analog Background Subtraction &amp; SDBR Drift Removal</a></li>
+                  <li id="ref-10"><a href="https://escholarship.org/uc/item/3tb4231s" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Rapid-Pulse Voltammetry with Partial Least Squares Regression (RPV-PLSR) — UC eScholarship</a></li>
+                  <li id="ref-11"><a href="https://pubmed.ncbi.nlm.nih.gov/20527815/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Keithley, Heien &amp; Wightman — PCR Rank Estimation &amp; Malinowski’s F-test for In Vivo FSCV (PubMed)</a></li>
+                  <li id="ref-12"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7922317/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Comparative Review of DPV, SWV, and FSCV on Carbon-Fiber Microelectrodes — PMC7922317</a></li>
                 </ol>
               </div>
               <div>
-                <div class="font-medium text-[#4f46e5] mb-1.5">Implantable Electrode Materials, Coatings &amp; Flexible Probes</div>
+                <div class="font-medium text-[#0f172a] mb-1.5">Implantable Electrode Materials, Coatings &amp; Flexible Probes</div>
                 <ol start="13" class="list-decimal pl-5 space-y-1">
-                  <li id="ref-13"><a href="https://doi.org/10.1021/acs.analchem.9b02904" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Taylor, Patel, Freedman, Castagnola &amp; Cui (Analytical Chemistry, 2019) — PEDOT-CNT SWV Resting Dopamine Detection (2.03 nM LoD)</a></li>
-                  <li id="ref-14"><a href="https://doi.org/10.1021/ac502165f" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Vreeland, Atcherley, Heien et al. (Analytical Chemistry, 2015) — Biocompatible PEDOT:Nafion Coatings (46 nA/µM, 1540× AA Selectivity)</a></li>
-                  <li id="ref-15"><a href="https://doi.org/10.1038/s41586-022-04615-2" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Li, Liu, Bao et al. (Nature, 2022) — NeuroString: A Tissue-Like Neurotransmitter Sensor for the Brain and Gut</a></li>
-                  <li id="ref-16"><a href="https://pubmed.ncbi.nlm.nih.gov/41409014/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Boron-Doped Nanocrystalline Diamond (B-NCD) Coatings on Carbon-Fiber Microelectrodes (PubMed)</a></li>
-                  <li id="ref-17"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9855027/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Boron-Doped Diamond (BDD) Biointerfaces &amp; Neurosensing — PMC9855027</a></li>
-                  <li id="ref-18"><a href="https://pubs.acs.org/ascefj/article/4/9/2403/504275/Nanodiamond-Coating-Improves-the-Sensitivity-and" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Puthongkham &amp; Venton (2019) — Carboxylated Nanodiamond (ND-COOH) Coatings on CFMEs (ACS)</a></li>
-                  <li id="ref-19"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12918813/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">PSB Antifouling Ag/AgCl Reference &amp; PEDOT/CNT Flexible MEAs (2026) — PMC12918813</a></li>
-                  <li id="ref-20"><a href="https://chemrxiv.org/doi/10.26434/chemrxiv.10002065" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Antifouling Carbon-Nanofiber Electrodes &amp; &gt;+1.3 V Oxidation Protocols (ChemRxiv)</a></li>
+                  <li id="ref-13"><a href="https://doi.org/10.1021/acs.analchem.9b02904" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Taylor, Patel, Freedman, Castagnola &amp; Cui (Analytical Chemistry, 2019) — PEDOT-CNT SWV Resting Dopamine Detection (2.03 nM LoD)</a></li>
+                  <li id="ref-14"><a href="https://doi.org/10.1021/ac502165f" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Vreeland, Atcherley, Heien et al. (Analytical Chemistry, 2015) — Biocompatible PEDOT:Nafion Coatings (46 nA/µM, 1540× AA Selectivity)</a></li>
+                  <li id="ref-15"><a href="https://doi.org/10.1038/s41586-022-04615-2" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Li, Liu, Bao et al. (Nature, 2022) — NeuroString: A Tissue-Like Neurotransmitter Sensor for the Brain and Gut</a></li>
+                  <li id="ref-16"><a href="https://pubmed.ncbi.nlm.nih.gov/41409014/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Boron-Doped Nanocrystalline Diamond (B-NCD) Coatings on Carbon-Fiber Microelectrodes (PubMed)</a></li>
+                  <li id="ref-17"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9855027/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Boron-Doped Diamond (BDD) Biointerfaces &amp; Neurosensing — PMC9855027</a></li>
+                  <li id="ref-18"><a href="https://pubs.acs.org/ascefj/article/4/9/2403/504275/Nanodiamond-Coating-Improves-the-Sensitivity-and" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Puthongkham &amp; Venton (2019) — Carboxylated Nanodiamond (ND-COOH) Coatings on CFMEs (ACS)</a></li>
+                  <li id="ref-19"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12918813/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">PSB Antifouling Ag/AgCl Reference &amp; PEDOT/CNT Flexible MEAs (2026) — PMC12918813</a></li>
+                  <li id="ref-20"><a href="https://chemrxiv.org/doi/10.26434/chemrxiv.10002065" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Antifouling Carbon-Nanofiber Electrodes &amp; &gt;+1.3 V Oxidation Protocols (ChemRxiv)</a></li>
                 </ol>
               </div>
               <div>
-                <div class="font-medium text-[#d97706] mb-1.5">Translational Neuroscience, Human DBS, M-CSWV &amp; Closed-Loop Systems</div>
+                <div class="font-medium text-[#0f172a] mb-1.5">Translational Neuroscience, Human DBS, M-CSWV &amp; Closed-Loop Systems</div>
                 <ol start="21" class="list-decimal pl-5 space-y-1">
-                  <li id="ref-21"><a href="https://doi.org/10.1073/pnas.1513619112" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Kishida, Saez, Lohrenz, Montague et al. (PNAS, 2016) — Subsecond Dopamine in Human Striatum Encodes Actual &amp; Counterfactual Reward Prediction Errors</a></li>
-                  <li id="ref-22"><a href="https://doi.org/10.1038/srep46675" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Lee et al. (Scientific Reports, 2017) — WINCS Harmoni: Closed-Loop Dynamic Neurochemical Control of Therapeutic Interventions</a></li>
-                  <li id="ref-23"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8290896/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Yuen et al. (2021) — Multiple-Cyclic Square Wave Voltammetry (M-CSWV) for Tonic &amp; Phasic NAcc Dopamine — PMC8290896</a></li>
-                  <li id="ref-24"><a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2023.1061578/full" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Yuen et al. (2023) — High-Frequency DBS &amp; M-CSWV Tonic Dopamine in Rat NAcc (Frontiers in Neuroscience)</a></li>
-                  <li id="ref-25"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13110376/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Oxycodone Tonic &amp; Phasic Serotonin in Rat NAcc (N-MCSWV, ESW 5-HT &amp; MAVEN) — PMC13110376</a></li>
-                  <li id="ref-26"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4070176/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Grahn et al. (2014) — Closed-Loop DBS via Dopamine FSCV &amp; Levenberg–Marquardt ANN — PMC4070176</a></li>
-                  <li id="ref-27"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6710388/" target="_blank" rel="noopener noreferrer" class="text-[#0284c7] hover:underline">Neurochemical Closed-Loop Neuromodulation &amp; Adaptive DBS Review — PMC6710388</a></li>
+                  <li id="ref-21"><a href="https://doi.org/10.1073/pnas.1513619112" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Kishida, Saez, Lohrenz, Montague et al. (PNAS, 2016) — Subsecond Dopamine in Human Striatum Encodes Actual &amp; Counterfactual Reward Prediction Errors</a></li>
+                  <li id="ref-22"><a href="https://doi.org/10.1038/srep46675" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Lee et al. (Scientific Reports, 2017) — WINCS Harmoni: Closed-Loop Dynamic Neurochemical Control of Therapeutic Interventions</a></li>
+                  <li id="ref-23"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8290896/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Yuen et al. (2021) — Multiple-Cyclic Square Wave Voltammetry (M-CSWV) for Tonic &amp; Phasic NAcc Dopamine — PMC8290896</a></li>
+                  <li id="ref-24"><a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2023.1061578/full" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Yuen et al. (2023) — High-Frequency DBS &amp; M-CSWV Tonic Dopamine in Rat NAcc (Frontiers in Neuroscience)</a></li>
+                  <li id="ref-25"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13110376/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Oxycodone Tonic &amp; Phasic Serotonin in Rat NAcc (N-MCSWV, ESW 5-HT &amp; MAVEN) — PMC13110376</a></li>
+                  <li id="ref-26"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4070176/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Grahn et al. (2014) — Closed-Loop DBS via Dopamine FSCV &amp; Levenberg–Marquardt ANN — PMC4070176</a></li>
+                  <li id="ref-27"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6710388/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Neurochemical Closed-Loop Neuromodulation &amp; Adaptive DBS Review — PMC6710388</a></li>
                 </ol>
               </div>
             </div>
@@ -1137,8 +1136,8 @@
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 border-b border-slate-200">
           <div class="max-w-3xl space-y-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span data-i18n="m8.badge" class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] text-xs font-semibold">
-                🔌 โมดูลที่ 8 · ฮาร์ดแวร์ต้นแบบ NeuroStat-USB v1.0 &amp; WebSerial Studio (~$77)
+              <span data-i18n="m8.badge" class="px-3 py-1 rounded-full bg-[#f8fafc] border border-slate-200 text-[#0f766e] text-xs font-semibold">
+                โมดูลที่ 8 · ฮาร์ดแวร์ต้นแบบ NeuroStat-USB v1.0 &amp; WebSerial Studio (~$77)
               </span>
               <span id="ws-status-badge" class="px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-xs font-medium">
                 ⚪ Standby (Disconnected)
@@ -1153,17 +1152,17 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 self-start xl:self-center shrink-0">
-            <button id="btn-ws-connect" type="button" data-i18n="m8.btnConnect" class="px-3.5 py-2 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium text-xs shadow-xs transition">
-              🔌 เชื่อมต่อพอร์ต USB (WebSerial)
+            <button id="btn-ws-connect" type="button" data-i18n="m8.btnConnect" class="px-3.5 py-2 rounded-xl pill-active font-medium text-xs shadow-xs transition">
+              เชื่อมต่อพอร์ต USB (WebSerial)
             </button>
-            <button id="btn-ws-loopback" type="button" data-i18n="m8.btnLoopback" class="px-3.5 py-2 rounded-xl bg-[#eef2ff] hover:bg-indigo-100 text-[#4f46e5] border border-indigo-200 font-medium text-xs transition">
+            <button id="btn-ws-loopback" type="button" data-i18n="m8.btnLoopback" class="px-3.5 py-2 rounded-xl bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 font-medium text-xs transition">
               ▶ จำลองสัญญาณฮาร์ดแวร์ (10 Hz)
             </button>
-            <button id="btn-ws-capbg" type="button" data-i18n="m8.btnCapBg" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] border border-slate-200 font-medium text-xs transition">
-              🎯 จับค่าพื้นหลัง (10-Sweep Avg)
+            <button id="btn-ws-capbg" type="button" data-i18n="m8.btnCapBg" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#334155] border border-slate-200 font-medium text-xs transition">
+              จับค่าพื้นหลัง (10-Sweep Avg)
             </button>
             <button id="btn-ws-csv" type="button" data-i18n="m8.btnCsv" class="px-3 py-2 rounded-xl bg-[#f1f5f9] hover:bg-slate-200 text-[#334155] border border-slate-200 font-medium text-xs transition">
-              📥 CSV
+              CSV
             </button>
           </div>
         </div>
@@ -1176,7 +1175,7 @@
               <label for="ws-select-gain" data-i18n="m8.lblGain" class="block text-xs font-medium text-[#0f172a] mb-1">
                 อัตราขยายวงจร TIA (TMUX1104 Switchable R_F)
               </label>
-              <select id="ws-select-gain" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-[#0d9488]">
+              <select id="ws-select-gain" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-slate-500">
                 <option value="0">GAIN 0 · 100 kΩ (±20.5 µA · SPCE Beaker)</option>
                 <option value="1">GAIN 1 · 1.00 MΩ (±2,048 nA · Wide CFME)</option>
                 <option value="2" selected>GAIN 2 · 4.02 MΩ (±510 nA · 7 µm CFME Sweet Spot)</option>
@@ -1189,7 +1188,7 @@
                 <label for="ws-select-rate" data-i18n="m8.lblRate" class="block text-xs font-medium text-[#0f172a] mb-1">
                   อัตราการกวาดศักย์ (Scan Rate)
                 </label>
-                <select id="ws-select-rate" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-[#0d9488]">
+                <select id="ws-select-rate" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-slate-500">
                   <option value="100">100 V/s (34.0 ms)</option>
                   <option value="200">200 V/s (17.0 ms)</option>
                   <option value="400" selected>400 V/s (8.50 ms Std)</option>
@@ -1199,7 +1198,7 @@
                 <span data-i18n="m8.lblAbs" class="block text-xs font-medium text-[#0f172a] mb-1">
                   หักพื้นหลังแอนะล็อก (DAC-B ABS)
                 </span>
-                <button id="btn-ws-abs" type="button" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-[#0d9488] transition">
+                <button id="btn-ws-abs" type="button" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-slate-400 transition">
                   ABS: OFF (0 nA)
                 </button>
               </div>
@@ -1212,7 +1211,7 @@
               <label for="ws-select-cell" data-i18n="m8.lblCell" class="block text-xs font-medium text-[#0f172a] mb-1">
                 โหมดเซลล์ทดสอบจำลอง (Phase 1 RC Dummy Cell → Phase 2 Wet-Lab Beaker)
               </label>
-              <select id="ws-select-cell" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#0f172a] focus:outline-none focus:border-[#0d9488]">
+              <select id="ws-select-cell" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#0f172a] focus:outline-none focus:border-slate-500">
                 <option value="rc_dummy">Phase 1 · RC Dummy Cell (1.0 nF C0G + 10 MΩ · ไร้สารเคมี)</option>
                 <option value="cfme_pbs" selected>Phase 2A · ขั้ว 7 µm CFME ในสารละลาย PBS 7.4 (พร้อมฉีดโดปามีนทดสอบ)</option>
                 <option value="spce_fe">Phase 2B · ขั้วพิมพ์สกรีน SPCE + 50 µM Ferricyanide (ใช้คู่กับ GAIN 0: 100 kΩ)</option>
@@ -1225,17 +1224,17 @@
                 <span id="ws-bolus-readout" class="font-mono-tech text-[11px] text-[#0f766e]">[Analyte]: 0 nM</span>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" data-bolus-da="250" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-[#0f766e] border border-teal-200 text-xs font-medium transition">
-                  💉 +250 nM Dopamine
+                <button type="button" data-bolus-da="250" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f766e] border border-slate-200 text-xs font-medium transition">
+                  +250 nM Dopamine
                 </button>
-                <button type="button" data-bolus-da="500" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-[#0f766e] border border-teal-200 text-xs font-medium transition">
-                  💉 +500 nM Dopamine
+                <button type="button" data-bolus-da="500" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f766e] border border-slate-200 text-xs font-medium transition">
+                  +500 nM Dopamine
                 </button>
-                <button type="button" data-bolus-da="1000" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#0284c7] border border-sky-200 text-xs font-medium transition">
-                  💉 +1.0 µM Dopamine
+                <button type="button" data-bolus-da="1000" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 text-xs font-medium transition">
+                  +1.0 µM Dopamine
                 </button>
-                <button type="button" data-bolus-aa="200" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#fef3c7]/60 hover:bg-[#fef3c7] text-[#d97706] border border-amber-200 text-xs font-medium transition">
-                  🧪 +200 µM Vitamin C (AA)
+                <button type="button" data-bolus-aa="200" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 text-xs font-medium transition">
+                  +200 µM Vitamin C (AA)
                 </button>
               </div>
             </div>
@@ -1251,17 +1250,17 @@
           </div>
           <div id="ws-card-fs" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 transition">
             <div data-i18n="m8.k2" class="text-[11px] font-medium text-[#64748b]">พิสัยใช้งานตัวแปลง ADS8860</div>
-            <div id="ws-kpi-fs" class="font-mono-tech text-lg font-bold text-[#0284c7] mt-0.5">0.0% FS</div>
+            <div id="ws-kpi-fs" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">0.0% FS</div>
             <div id="ws-kpi-fs-sub" class="text-[11px] text-[#0f766e] mt-0.5">Linear (No Clipping)</div>
           </div>
           <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
             <div data-i18n="m8.k3" class="text-[11px] font-medium text-[#64748b]">กระแสพีคออกซิเดชันสุทธิ (ΔI_ox)</div>
-            <div id="ws-kpi-iox" class="font-mono-tech text-lg font-bold text-[#0d9488] mt-0.5">0.00 nA</div>
+            <div id="ws-kpi-iox" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">0.00 nA</div>
             <div id="ws-kpi-est-da" class="font-mono-tech text-[11px] text-[#475569] mt-0.5">Est. [DA] ≈ 0 nM</div>
           </div>
           <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
             <div data-i18n="m8.k4" class="text-[11px] font-medium text-[#64748b]">สัญญาณรบกวนฐานหลังหักลบ</div>
-            <div id="ws-kpi-noise" class="font-mono-tech text-lg font-bold text-[#4f46e5] mt-0.5">-- pA_rms</div>
+            <div id="ws-kpi-noise" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">-- pA_rms</div>
             <div class="text-[11px] text-[#64748b] mt-0.5">VREF = 4.096 V Ratiometric</div>
           </div>
         </div>
@@ -1271,7 +1270,7 @@
           <!-- Instrument 1: Raw I_total vs Captured I_BG -->
           <div class="lg:col-span-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span data-i18n="m8.p1.tag" class="text-[11px] font-mono-tech font-medium text-[#0284c7]">CH1 · TIA OSCILLOSCOPE</span>
+              <span data-i18n="m8.p1.tag" class="text-[11px] font-mono-tech font-medium text-[#0f172a]">CH1 · TIA OSCILLOSCOPE</span>
               <span class="text-[11px] font-mono-tech text-[#64748b]">-0.4V → +1.3V → -0.4V</span>
             </div>
             <h3 data-i18n="m8.p1.title" class="text-sm font-semibold text-[#0f172a]">กระแสรวม (I_total) เทียบค่าพื้นหลังที่บันทึก (I_BG)</h3>
@@ -1283,7 +1282,7 @@
           <!-- Instrument 2: Background-Subtracted Cyclic Voltammogram -->
           <div class="lg:col-span-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span data-i18n="m8.p2.tag" class="text-[11px] font-mono-tech font-medium text-[#0d9488]">CH2 · SUBTRACTED CV (ΔI)</span>
+              <span data-i18n="m8.p2.tag" class="text-[11px] font-mono-tech font-medium text-[#0f172a]">CH2 · SUBTRACTED CV (ΔI)</span>
               <span class="text-[11px] font-mono-tech text-[#64748b]">Ox +0.60V / Red -0.20V</span>
             </div>
             <h3 data-i18n="m8.p2.title" class="text-sm font-semibold text-[#0f172a]">โวลแทมโมแกรมหลังหักลบพื้นหลัง (ΔI vs. E_cell)</h3>
@@ -1295,7 +1294,7 @@
           <!-- Instrument 3: Rolling 15s FSCV False-Color Plot -->
           <div class="lg:col-span-4 bg-[#f8fafc] border border-slate-200 rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span data-i18n="m8.p3.tag" class="text-[11px] font-mono-tech font-medium text-[#4f46e5]">CH3 · FSCV FALSE-COLOR PLOT</span>
+              <span data-i18n="m8.p3.tag" class="text-[11px] font-mono-tech font-medium text-[#0f172a]">CH3 · FSCV FALSE-COLOR PLOT</span>
               <span class="text-[11px] font-mono-tech text-[#64748b]">15 s Rolling (150 Sweeps)</span>
             </div>
             <h3 data-i18n="m8.p3.title" class="text-sm font-semibold text-[#0f172a]">แผนภาพสีเทียม 3 มิติ (เวลา × ศักย์กวาด × กระแส ΔI)</h3>
@@ -1316,13 +1315,13 @@
         <!-- Serial Console Log Drawer -->
         <details class="report-accordion">
           <summary>
-            <span data-i18n="m8.logTitle" class="text-xs font-mono-tech font-medium text-[#0f172a]">⌨️ คอนโซลคำสั่งและบันทึกข้อมูล USB WebSerial (921600 baud JSON Protocol)</span>
+            <span data-i18n="m8.logTitle" class="text-xs font-mono-tech font-medium text-[#0f172a]">คอนโซลคำสั่งและบันทึกข้อมูล USB WebSerial (921600 baud JSON Protocol)</span>
             <span class="acc-chevron">▼</span>
           </summary>
           <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
             <div class="flex gap-2">
-              <input id="ws-cmd-input" type="text" placeholder="Type MCU command: STATUS, GAIN 2, RATE 400, ABS ON, BOLUS 500..." class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono-tech text-xs text-[#0f172a] focus:outline-none focus:border-[#0d9488]" />
-              <button id="btn-ws-send" type="button" data-i18n="m8.btnSend" class="px-3.5 py-1.5 rounded-lg bg-[#0d9488] text-white font-mono-tech text-xs font-medium hover:bg-[#0f766e] transition">Send</button>
+              <input id="ws-cmd-input" type="text" placeholder="Type MCU command: STATUS, GAIN 2, RATE 400, ABS ON, BOLUS 500..." class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono-tech text-xs text-[#0f172a] focus:outline-none focus:border-slate-500" />
+              <button id="btn-ws-send" type="button" data-i18n="m8.btnSend" class="px-3.5 py-1.5 rounded-lg pill-active font-mono-tech text-xs font-medium hover:bg-[#0f766e] transition">Send</button>
             </div>
             <pre id="ws-serial-log" class="h-28 overflow-y-auto custom-scrollbar rounded-lg bg-[#0b1120] text-teal-300 p-3 font-mono-tech text-[11px] leading-relaxed">[NeuroStat-USB Studio] Ready. Click "Simulate Hardware (10 Hz)" or plug in an ESP32-S3 via USB-C.</pre>
           </div>
@@ -1333,11 +1332,11 @@
       <div class="clinical-card p-6 sm:p-8 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 data-i18n="m8.hw.title" class="text-base sm:text-lg font-bold text-[#0f172a]">🛠️ สถาปัตยกรรมวงจร 4 เลเยอร์ ผลจำลอง SPICE และรายการอุปกรณ์สั่งผลิต JLCPCB (~$77 รวมประกอบ SMT)</h3>
+            <h3 data-i18n="m8.hw.title" class="text-base sm:text-lg font-bold text-[#0f172a]">สถาปัตยกรรมวงจร 4 เลเยอร์ ผลจำลอง SPICE และรายการอุปกรณ์สั่งผลิต JLCPCB (~$77 รวมประกอบ SMT)</h3>
             <p data-i18n="m8.hw.sub" class="text-xs text-[#64748b] mt-0.5">ออกแบบด้วยระบบอ้างอิงร่วม REF5040 (4.096 V → 62.5 µV/LSB) ให้การกวาด 64 LSB/10 µs = 400.000 V/s แบบไร้เศษปัดกลม พร้อมวงแหวนทองคำป้องกันไฟรั่วระดับเฟมโตแอมแปร์รอบขา LMP7721</p>
           </div>
-          <a href="hardware/BOM_JLCPCB_LCSC.csv" download class="px-3.5 py-2 rounded-xl bg-[#0d9488] hover:bg-[#0f766e] text-white font-medium text-xs shadow-xs transition self-start shrink-0" data-i18n="m8.hw.dlBom">
-            📦 ดาวน์โหลดไฟล์ BOM (JLCPCB / LCSC CSV)
+          <a href="hardware/BOM_JLCPCB_LCSC.csv" download class="px-3.5 py-2 rounded-xl pill-active font-medium text-xs shadow-xs transition self-start shrink-0" data-i18n="m8.hw.dlBom">
+            ดาวน์โหลดไฟล์ BOM (JLCPCB / LCSC CSV)
           </a>
         </div>
 
@@ -1371,7 +1370,7 @@
                 <td class="py-3 px-4">13.6 pA_rms</td>
                 <td data-i18n="m8.tbl.r1" class="py-3 px-4 font-sans">ขั้ว 7 µm CFME ที่อัตราเร็วสูง 400–1000 V/s หรือเคลือบ PEDOT-CNT</td>
               </tr>
-              <tr class="hover:bg-slate-50 transition bg-teal-50/40">
+              <tr class="hover:bg-slate-50 transition bg-[#f8fafc]">
                 <td class="py-3 px-4 font-bold text-[#0f766e]">GAIN 2 ★</td>
                 <td class="py-3 px-4">4.02 MΩ || 3.9 pF</td>
                 <td class="py-3 px-4">±509.5 nA (15.5 pA/LSB)</td>
@@ -1380,11 +1379,11 @@
                 <td data-i18n="m8.tbl.r2" class="py-3 px-4 font-sans">จุดเหมาะสมที่สุดสำหรับ 7 µm CFME @ 400 V/s (I_BG 400 nA ใช้พิสัย 81.6%)</td>
               </tr>
               <tr class="hover:bg-slate-50 transition">
-                <td class="py-3 px-4 font-bold text-[#4f46e5]">GAIN 3 + ABS</td>
+                <td class="py-3 px-4 font-bold text-[#0f172a]">GAIN 3 + ABS</td>
                 <td class="py-3 px-4">10.0 MΩ || 2.2 pF</td>
                 <td class="py-3 px-4">±204.8 nA (6.25 pA/LSB)</td>
                 <td class="py-3 px-4 text-[#0f766e]">66.1°</td>
-                <td class="py-3 px-4 font-semibold text-[#4f46e5]">11.2 pA_rms (55.2 dB SNR)</td>
+                <td class="py-3 px-4 font-semibold text-[#0f172a]">11.2 pA_rms (55.2 dB SNR)</td>
                 <td data-i18n="m8.tbl.r3" class="py-3 px-4 font-sans">ความไวสูงสุด คู่กับวงจรหักล้างพื้นหลังแอนะล็อก DAC-B ผ่านตัวต้านทาน 2.00 MΩ</td>
               </tr>
             </tbody>
@@ -1393,23 +1392,23 @@
 
         <!-- 4 Engineering Package File Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
-          <a href="hardware/README_HARDWARE.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#0d9488] rounded-xl p-4 space-y-1 transition block">
+          <a href="hardware/README_HARDWARE.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
             <div class="font-mono-tech text-xs font-semibold text-[#0f766e]">1. ARCHITECTURE &amp; TEST PLAN</div>
             <div class="text-sm font-medium text-[#0f172a]">hardware/README_HARDWARE.md</div>
             <p data-i18n="m8.f1" class="text-xs text-[#64748b]">สมการคำนวณสัญญาณ แผนทดสอบ RC Dummy Cell → บีกเกอร์ PBS และตาราง FMEA</p>
           </a>
-          <a href="hardware/kicad_netlist_pinout.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#0284c7] rounded-xl p-4 space-y-1 transition block">
-            <div class="font-mono-tech text-xs font-semibold text-[#0284c7]">2. KICAD PINOUT &amp; 4L GUARD RING</div>
+          <a href="hardware/kicad_netlist_pinout.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f172a]">2. KICAD PINOUT &amp; 4L GUARD RING</div>
             <div class="text-sm font-medium text-[#0f172a]">hardware/kicad_netlist_pinout.md</div>
             <p data-i18n="m8.f2" class="text-xs text-[#64748b]">ผังขาไอซีทุกตัว โครงสร้าง PCB 4 ชั้น ENIG และกฎการตีวงแหวน Guard Ring 2.048 V</p>
           </a>
-          <a href="hardware/spice/fscv_afe_tia.cir" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#4f46e5] rounded-xl p-4 space-y-1 transition block">
-            <div class="font-mono-tech text-xs font-semibold text-[#4f46e5]">3. NGSPICE / LTSPICE NETLIST</div>
+          <a href="hardware/spice/fscv_afe_tia.cir" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f172a]">3. NGSPICE / LTSPICE NETLIST</div>
             <div class="text-sm font-medium text-[#0f172a]">hardware/spice/fscv_afe_tia.cir</div>
             <p data-i18n="m8.f3" class="text-xs text-[#64748b]">ไฟล์จำลองวงจรแอนะล็อกส่วนหน้า 3 ขั้ว พร้อมแบบจำลองเซลล์โดปามีนและ DAC-B ABS</p>
           </a>
-          <a href="hardware/firmware/src/main.cpp" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-teal-50 border border-slate-200 hover:border-[#d97706] rounded-xl p-4 space-y-1 transition block">
-            <div class="font-mono-tech text-xs font-semibold text-[#d97706]">4. ESP32-S3 100 kHz FIRMWARE</div>
+          <a href="hardware/firmware/src/main.cpp" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f172a]">4. ESP32-S3 100 kHz FIRMWARE</div>
             <div class="text-sm font-medium text-[#0f172a]">hardware/firmware/src/main.cpp</div>
             <p data-i18n="m8.f4" class="text-xs text-[#64748b]">เฟิร์มแวร์ C++ อินเทอร์รัปต์ฮาร์ดแวร์ 10 µs แม่นยำสูง พร้อมโหมดจำลองในตัวสำหรับทดสอบทันที</p>
           </a>
@@ -1423,11 +1422,11 @@
   <div id="glossary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
     <div class="clinical-card w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-        <h3 id="glossary-title" data-i18n="gl.title" class="text-base font-medium text-[#0f172a]">📖 คำศัพท์และตัวย่อสำคัญ (Glossary &amp; Abbreviations)</h3>
+        <h3 id="glossary-title" data-i18n="gl.title" class="text-base font-medium text-[#0f172a]">คำศัพท์และตัวย่อสำคัญ (Glossary &amp; Abbreviations)</h3>
         <button id="btn-close-glossary" type="button" class="w-8 h-8 rounded-lg bg-[#f1f5f9] hover:bg-slate-200 text-[#334155] flex items-center justify-center text-sm transition" aria-label="Close">✕</button>
       </div>
       <div class="px-6 py-3 border-b border-slate-200">
-        <input id="glossary-search" type="search" placeholder="Search term (e.g., FSCV, CMOS, RPE, LoD)..." class="w-full px-3.5 py-2 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-[#0d9488]" />
+        <input id="glossary-search" type="search" placeholder="Search term (e.g., FSCV, CMOS, RPE, LoD)..." class="w-full px-3.5 py-2 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-slate-500" />
       </div>
       <div id="glossary-list" class="p-6 overflow-y-auto custom-scrollbar space-y-2.5 text-xs sm:text-sm"></div>
     </div>
@@ -1441,7 +1440,7 @@
   </footer>
 
   <!-- ปุ่มกลับขึ้นด้านบน (Back to Top) -->
-  <button id="back-to-top" type="button" aria-label="Back to top" class="w-10 h-10 rounded-full bg-[#0d9488] hover:bg-[#0f766e] text-white shadow-lg flex items-center justify-center text-base transition">
+  <button id="back-to-top" type="button" aria-label="Back to top" class="w-10 h-10 rounded-full pill-active shadow-lg flex items-center justify-center text-base transition">
     ↑
   </button>
 

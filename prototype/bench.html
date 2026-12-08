@@ -23,18 +23,18 @@
       border-radius: 14px;
       box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
     }
-    input[type="range"] { accent-color: #0d9488; cursor: pointer; }
+    input[type="range"] { accent-color: #2dd4bf; cursor: pointer; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-teal-500/20 selection:text-teal-200">
   <header class="sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center text-white font-semibold shadow">🔬</span>
+        <span class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-100 shadow-xs" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 13 7 13 10 5 14 19 17 13 22 13"/></svg></span>
         <div>
           <div class="flex items-center gap-2">
-            <span class="mono text-[11px] px-2 py-0.5 rounded-full bg-teal-950 text-teal-300 border border-teal-800">TRACK 3 DIGITAL TWIN</span>
-            <span id="status-pill" class="mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800">● 10.0 Hz LIVE</span>
+            <span class="mono text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">TRACK 3 DIGITAL TWIN</span>
+            <span id="status-pill" class="mono text-[11px] px-2 py-0.5 rounded-full bg-slate-900 text-teal-300 border border-slate-700">● 10.0 Hz LIVE</span>
           </div>
           <h1 class="text-sm sm:text-base font-medium text-slate-100 mt-0.5">
             16-Bit Ratiometric FSCV Potentiostat · False-Color Waterfall · PCR Decoder · Closed-Loop DBS
@@ -43,7 +43,7 @@
       </div>
       <div class="flex items-center gap-2">
         <button id="btn-pause" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">⏸ Pause</button>
-        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-xs font-medium text-white transition">← Back to Main Dashboard</a>
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-white text-xs font-medium text-slate-900 transition">← Back to Main Dashboard</a>
       </div>
     </div>
   </header>
@@ -54,8 +54,8 @@
       <!-- Hardware AFE & Bolus Controls -->
       <div class="lg:col-span-5 bench-card p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-          <h2 class="text-sm font-medium text-slate-100">🎛️ Hardware AFE &amp; Chemical Bath Controls</h2>
-          <span class="mono text-[11px] text-sky-400">REF5040 = 4.096 V</span>
+          <h2 class="text-sm font-medium text-slate-100">Hardware AFE &amp; Chemical Bath Controls</h2>
+          <span class="mono text-[11px] text-slate-300">REF5040 = 4.096 V</span>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -70,7 +70,7 @@
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">DAC-B Analog BG Sub (ABS)</label>
-            <button id="btn-abs" type="button" class="w-full py-1.5 px-3 rounded-lg text-xs mono font-medium bg-teal-600 text-white border border-teal-500 transition">
+            <button id="btn-abs" type="button" class="w-full py-1.5 px-3 rounded-lg text-xs mono font-medium bg-slate-100 text-slate-900 border border-slate-100 transition">
               ABS: ON (395 nA Cancel)
             </button>
           </div>
@@ -87,15 +87,15 @@
           </div>
           <div>
             <div class="flex justify-between text-xs mb-0.5">
-              <span>Serotonin Co-Release <span class="mono text-sky-400">[5-HT]</span></span>
-              <span id="lbl-sht" class="mono text-sky-300">0 nM</span>
+              <span>Serotonin Co-Release <span class="mono text-slate-300">[5-HT]</span></span>
+              <span id="lbl-sht" class="mono text-slate-300">0 nM</span>
             </div>
             <input id="sl-sht" type="range" min="0" max="300" step="5" value="0" class="w-full" />
           </div>
           <div>
             <div class="flex justify-between text-xs mb-0.5">
-              <span>Ascorbate Interferent <span class="mono text-amber-400">[AA]</span></span>
-              <span id="lbl-aa" class="mono text-amber-300">0 µM</span>
+              <span>Ascorbate Interferent <span class="mono text-slate-300">[AA]</span></span>
+              <span id="lbl-aa" class="mono text-slate-300">0 µM</span>
             </div>
             <input id="sl-aa" type="range" min="0" max="400" step="10" value="0" class="w-full" />
           </div>
@@ -105,9 +105,9 @@
         <div class="pt-2 border-t border-slate-800 space-y-2.5">
           <div class="text-xs text-slate-400">Phasic Bolus Injection &amp; Closed-Loop Neurochemostat:</div>
           <div class="flex flex-wrap gap-2">
-            <button id="btn-bolus-da" type="button" class="px-3 py-1.5 rounded-lg bg-teal-950 hover:bg-teal-900 text-teal-300 border border-teal-700 text-xs font-medium transition">⚡ +250 nM DA Burst</button>
-            <button id="btn-bolus-mix" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-700 text-xs font-medium transition">🧪 DA + 5-HT + AA Mix</button>
-            <button id="btn-cl-dbs" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-950 text-slate-300 border border-slate-700 text-xs font-medium transition">🔁 Closed-Loop DBS: OFF</button>
+            <button id="btn-bolus-da" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">+250 nM DA Burst</button>
+            <button id="btn-bolus-mix" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">DA + 5-HT + AA Mix</button>
+            <button id="btn-cl-dbs" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-medium transition">Closed-Loop DBS: OFF</button>
           </div>
         </div>
       </div>
@@ -116,27 +116,27 @@
       <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3.5 content-start">
         <div class="bench-card p-4">
           <div class="text-[11px] text-slate-400">ADS8860 TIA Window</div>
-          <div id="kpi-vtia" class="mono text-base font-semibold text-emerald-400 mt-1">1.13 – 3.86 V</div>
+          <div id="kpi-vtia" class="mono text-base font-semibold text-slate-200 mt-1">1.13 – 3.86 V</div>
           <div id="kpi-clip" class="mono text-[11px] text-slate-400 mt-0.5">LINEAR (0 rail clips)</div>
         </div>
         <div class="bench-card p-4">
           <div class="text-[11px] text-slate-400">Input Noise Floor</div>
-          <div id="kpi-noise" class="mono text-base font-semibold text-sky-400 mt-1">14.6 pA_rms</div>
+          <div id="kpi-noise" class="mono text-base font-semibold text-slate-300 mt-1">14.6 pA_rms</div>
           <div class="mono text-[11px] text-slate-400 mt-0.5">850 pts @ 400 kSPS</div>
         </div>
         <div class="bench-card p-4">
           <div class="text-[11px] text-slate-400">PCR Decoded [DA]</div>
           <div id="kpi-pcr-da" class="mono text-lg font-semibold text-teal-300 mt-1">40.0 nM</div>
-          <div id="kpi-naive-da" class="mono text-[11px] text-amber-400 mt-0.5">Naive +0.6V: 40.0 nM</div>
+          <div id="kpi-naive-da" class="mono text-[11px] text-slate-300 mt-0.5">Naive +0.6V: 40.0 nM</div>
         </div>
         <div class="bench-card p-4">
           <div class="text-[11px] text-slate-400">PCR Decoded [5-HT]</div>
-          <div id="kpi-pcr-sht" class="mono text-base font-semibold text-indigo-300 mt-1">0.0 nM</div>
+          <div id="kpi-pcr-sht" class="mono text-base font-semibold text-slate-300 mt-1">0.0 nM</div>
           <div class="mono text-[11px] text-slate-400 mt-0.5">Ox +0.54 V / Red +0.05 V</div>
         </div>
         <div class="bench-card p-4">
           <div class="text-[11px] text-slate-400">PCR Decoded [AA]</div>
-          <div id="kpi-pcr-aa" class="mono text-base font-semibold text-amber-300 mt-1">0.0 µM</div>
+          <div id="kpi-pcr-aa" class="mono text-base font-semibold text-slate-300 mt-1">0.0 µM</div>
           <div class="mono text-[11px] text-slate-400 mt-0.5">Interferent Rejected</div>
         </div>
         <div class="bench-card p-4">
@@ -149,7 +149,7 @@
         <div class="col-span-2 sm:col-span-3 bench-card p-4 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-medium text-slate-200">🌈 2D False-Color FSCV Waterfall (15 s Rolling Window · 150 Scans)</span>
+              <span class="text-xs font-medium text-slate-200">2D False-Color FSCV Waterfall (15 s Rolling Window · 150 Scans)</span>
               <span class="mono text-[11px] text-slate-400 ml-2">Y: -0.4V → +1.3V → -0.4V | Color: ΔI (nA)</span>
             </div>
             <div class="flex items-center gap-1.5 text-[10px] mono text-slate-400">
@@ -184,7 +184,7 @@
       <div class="bench-card p-4 space-y-2">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-medium text-slate-200">3. Real-Time Concentration &amp; Closed-Loop Trace</h3>
-          <span class="mono text-[10px] text-indigo-400">PCR vs. Naive +0.60 V</span>
+          <span class="mono text-[10px] text-slate-300">PCR vs. Naive +0.60 V</span>
         </div>
         <div class="h-60"><canvas id="scopeTimeChart"></canvas></div>
       </div>
@@ -329,9 +329,9 @@
       data: {
         labels: timeLabels,
         datasets: [
-          { label: 'V_ADC (V)', data: [], borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0 },
-          { label: 'V_REF (4.096V)', data: Array(170).fill(4.096), borderColor: '#ef4444', borderDash: [4, 4], borderWidth: 1, pointRadius: 0 },
-          { label: 'AGND (0.0V)', data: Array(170).fill(0), borderColor: '#ef4444', borderDash: [4, 4], borderWidth: 1, pointRadius: 0 }
+          { label: 'V_ADC (V)', data: [], borderColor: '#e2e8f0', borderWidth: 2, pointRadius: 0 },
+          { label: 'V_REF (4.096V)', data: Array(170).fill(4.096), borderColor: '#64748b', borderDash: [4, 4], borderWidth: 1, pointRadius: 0 },
+          { label: 'AGND (0.0V)', data: Array(170).fill(0), borderColor: '#64748b', borderDash: [4, 4], borderWidth: 1, pointRadius: 0 }
         ]
       },
       options: {
@@ -362,8 +362,8 @@
         labels: histLabels,
         datasets: [
           { label: 'PCR [DA] (nM)', data: histPcrDa, borderColor: '#2dd4bf', borderWidth: 2, pointRadius: 0 },
-          { label: 'Naive +0.6V (nM)', data: histNaiveDa, borderColor: '#fbbf24', borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0 },
-          { label: 'DBS Target (140 nM)', data: Array(historyLen).fill(140), borderColor: '#818cf8', borderDash: [2, 4], borderWidth: 1, pointRadius: 0 }
+          { label: 'Naive +0.6V (nM)', data: histNaiveDa, borderColor: '#94a3b8', borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0 },
+          { label: 'DBS Target (140 nM)', data: Array(historyLen).fill(140), borderColor: '#475569', borderDash: [2, 4], borderWidth: 1, pointRadius: 0 }
         ]
       },
       options: {
@@ -392,8 +392,8 @@
       absOn = !absOn;
       e.target.textContent = absOn ? 'ABS: ON (395 nA Cancel)' : 'ABS: OFF (Raw TIA)';
       e.target.className = absOn
-        ? 'w-full py-1.5 px-3 rounded-lg text-xs mono font-medium bg-teal-600 text-white border border-teal-500 transition'
-        : 'w-full py-1.5 px-3 rounded-lg text-xs mono font-medium bg-slate-800 text-amber-300 border border-amber-700 transition';
+        ? 'w-full py-1.5 px-3 rounded-lg text-xs mono font-medium bg-slate-100 text-slate-900 border border-slate-100 transition'
+        : 'w-full py-1.5 px-3 rounded-lg text-xs mono font-medium bg-slate-800 text-slate-300 border border-slate-700 transition';
     });
 
     document.getElementById('btn-bolus-da').addEventListener('click', () => { bolusDa += 250; });
@@ -401,10 +401,10 @@
     document.getElementById('btn-cl-dbs').addEventListener('click', (e) => {
       clDbsOn = !clDbsOn;
       clIntegral = 0;
-      e.target.textContent = clDbsOn ? '🔁 Closed-Loop DBS: ON' : '🔁 Closed-Loop DBS: OFF';
+      e.target.textContent = clDbsOn ? 'Closed-Loop DBS: ON' : 'Closed-Loop DBS: OFF';
       e.target.className = clDbsOn
-        ? 'px-3 py-1.5 rounded-lg bg-amber-600 text-white border border-amber-500 text-xs font-medium transition'
-        : 'px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-950 text-slate-300 border border-slate-700 text-xs font-medium transition';
+        ? 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-900 border border-slate-100 text-xs font-medium transition'
+        : 'px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-medium transition';
     });
     document.getElementById('btn-pause').addEventListener('click', (e) => {
       paused = !paused;
@@ -440,7 +440,7 @@
         const eff = freqHz > 0 ? (freqHz / 100) * Math.exp(-Math.pow((freqHz - 115) / 95, 2) + 0.05) : 0;
         clEvokedDa += 0.1 * (210 * eff * Math.sqrt(pwMs) - 1.65 * clEvokedDa);
         document.getElementById('kpi-dbs').textContent = freqHz > 0 ? `${freqHz.toFixed(0)} Hz · ${pwMs.toFixed(2)} ms` : 'IDLE (0 Hz)';
-        document.getElementById('kpi-dbs').className = 'mono text-base font-semibold text-amber-300 mt-1';
+        document.getElementById('kpi-dbs').className = 'mono text-base font-semibold text-slate-300 mt-1';
       } else {
         clEvokedDa *= 0.90;
         document.getElementById('kpi-dbs').textContent = 'OFF (0 Hz)';
@@ -472,12 +472,12 @@
       vtiaEl.textContent = `${Math.max(0, sw.minV).toFixed(2)} – ${Math.min(4.096, sw.maxV).toFixed(2)} V`;
       if (sw.clips > 0) {
         vtiaEl.className = 'mono text-base font-semibold text-rose-400 mt-1';
-        clipEl.textContent = `⚠️ CLIPPED (${sw.clips} subsamples)! Enable ABS or lower gain`;
+        clipEl.textContent = `CLIPPED (${sw.clips} subsamples)! Enable ABS or lower gain`;
         clipEl.className = 'mono text-[11px] text-rose-400 mt-0.5';
       } else {
-        vtiaEl.className = 'mono text-base font-semibold text-emerald-400 mt-1';
+        vtiaEl.className = 'mono text-base font-semibold text-slate-200 mt-1';
         clipEl.textContent = 'LINEAR (0 rail clips)';
-        clipEl.className = 'mono text-[11px] text-emerald-400/80 mt-0.5';
+        clipEl.className = 'mono text-[11px] text-slate-200 mt-0.5';
       }
       document.getElementById('kpi-noise').textContent = `${sw.noisePa.toFixed(1)} pA_rms`;
       document.getElementById('kpi-pcr-da').textContent = sw.clips > 0 ? 'SATURATED' : `${pcrDa.toFixed(1)} nM`;

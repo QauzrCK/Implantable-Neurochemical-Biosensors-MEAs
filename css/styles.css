@@ -1,5 +1,6 @@
 /* =========================================================================
-   Electrochemical Biosensors & CMOS Potentiostats — Clinical & Dark Theme
+   Electrochemical Biosensors & CMOS Potentiostats
+   Editorial Monochrome + Single Restrained Deep-Teal Accent Theme
    ========================================================================= */
 
 :root {
@@ -7,19 +8,19 @@
   --bg-card: #ffffff;
   --bg-recessed: #f1f5f9;
   --bg-subtle: #f8fafc;
-  --bg-header: rgba(255, 255, 255, 0.90);
+  --bg-header: rgba(255, 255, 255, 0.92);
   --border-color: #e2e8f0;
   --border-strong: #cbd5e1;
   --text-heading: #0f172a;
   --text-body: #334155;
   --text-muted: #64748b;
+  --accent-ink: #0f172a;
+  --accent-ink-fg: #ffffff;
+  --accent-teal: #0f766e;
   --pill-bg: #f1f5f9;
-  --pill-text: #0f766e;
+  --pill-text: #334155;
   --pill-border: #e2e8f0;
-  --pill-indigo-bg: #eef2ff;
-  --pill-indigo-text: #4f46e5;
-  --pill-indigo-border: #c7d2fe;
-  --card-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --card-shadow: 0 2px 12px -3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
   --chart-grid: #e2e8f0;
   --chart-tick: #475569;
   --chart-legend: #334155;
@@ -30,23 +31,23 @@
 }
 
 html.dark {
-  --bg-page: #0b1120;
+  --bg-page: #0b0f19;
   --bg-card: #111827;
   --bg-recessed: #1e293b;
   --bg-subtle: #0f172a;
-  --bg-header: rgba(15, 23, 42, 0.90);
+  --bg-header: rgba(11, 15, 25, 0.92);
   --border-color: #1e293b;
   --border-strong: #334155;
   --text-heading: #f1f5f9;
   --text-body: #cbd5e1;
   --text-muted: #94a3b8;
-  --pill-bg: #132a2e;
-  --pill-text: #5eead4;
-  --pill-border: #115e59;
-  --pill-indigo-bg: #1e1b4b;
-  --pill-indigo-text: #a5b4fc;
-  --pill-indigo-border: #3730a3;
-  --card-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --accent-ink: #f1f5f9;
+  --accent-ink-fg: #0f172a;
+  --accent-teal: #2dd4bf;
+  --pill-bg: #1e293b;
+  --pill-text: #cbd5e1;
+  --pill-border: #334155;
+  --card-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
   --chart-grid: #1e293b;
   --chart-tick: #94a3b8;
   --chart-legend: #cbd5e1;
@@ -64,7 +65,7 @@ body {
   font-size: 15px;
   line-height: 1.75;
   letter-spacing: 0.01em;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, strong, th {
@@ -75,14 +76,14 @@ h1, h2, h3, h4, strong, th {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Reading Progress Bar */
+/* Reading Progress Bar — Single Muted Teal Line */
 #reading-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
+  height: 2px;
   width: 0%;
-  background: linear-gradient(90deg, #0d9488, #0284c7, #4f46e5);
+  background: var(--accent-teal);
   z-index: 60;
   transition: width 0.1s ease-out;
 }
@@ -91,16 +92,16 @@ h1, h2, h3, h4, strong, th {
 .site-header {
   background-color: var(--bg-header);
   border-color: var(--border-color);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Softer Card Elevation & Generous Spacing */
+/* Clean Editorial Card */
 .clinical-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow: var(--card-shadow);
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* Subtle Section Dividers */
@@ -115,26 +116,52 @@ h1, h2, h3, h4, strong, th {
   line-height: 1.8;
 }
 
-.formula-pill {
+/* Unified Neutral Monospace Code/Formula Pills */
+.formula-pill,
+.formula-pill-indigo {
   background-color: var(--pill-bg);
   color: var(--pill-text);
   font-family: 'JetBrains Mono', monospace;
-  padding: 0.15rem 0.45rem;
+  padding: 0.12rem 0.45rem;
   border-radius: 0.375rem;
-  font-size: 0.85em;
+  font-size: 0.84em;
   font-weight: 400;
   border: 1px solid var(--pill-border);
 }
 
-.formula-pill-indigo {
-  background-color: var(--pill-indigo-bg);
-  color: var(--pill-indigo-text);
-  font-family: 'JetBrains Mono', monospace;
-  padding: 0.15rem 0.45rem;
-  border-radius: 0.375rem;
-  font-size: 0.85em;
+/* Editorial Active / Inactive Interactive Pills (Dark Slate Ink) */
+.pill-active {
+  background-color: var(--accent-ink) !important;
+  color: var(--accent-ink-fg) !important;
+  border: 1px solid var(--accent-ink) !important;
+  font-weight: 500;
+}
+
+.pill-inactive {
+  background-color: var(--bg-recessed) !important;
+  color: var(--text-body) !important;
+  border: 1px solid var(--border-color) !important;
   font-weight: 400;
-  border: 1px solid var(--pill-indigo-border);
+}
+.pill-inactive:hover {
+  border-color: var(--border-strong) !important;
+  color: var(--text-heading) !important;
+}
+
+/* Editorial Selectable Cards (Left Deep-Teal Rule, Zero Pastel Flood) */
+.card-tab-active {
+  background-color: var(--bg-subtle) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: inset 3px 0 0 var(--accent-teal);
+}
+
+.card-tab-inactive {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+.card-tab-inactive:hover {
+  background-color: var(--bg-subtle) !important;
+  border-color: var(--border-strong) !important;
 }
 
 .chart-box {
@@ -154,61 +181,40 @@ h1, h2, h3, h4, strong, th {
 }
 
 input[type="range"] {
-  accent-color: #0d9488;
+  accent-color: #0f766e;
   cursor: pointer;
 }
+html.dark input[type="range"] {
+  accent-color: #2dd4bf;
+}
 
-/* Comfort Reading Scale overrides for dense utility classes */
 .read-body {
-  font-size: 0.9375rem; /* 15px */
+  font-size: 0.9375rem;
   line-height: 1.75;
 }
 .read-card-text {
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.875rem;
   line-height: 1.7;
 }
 
-/* Dark Mode Overrides for Tailwind arbitrary light utility classes */
+/* Dark Mode Overrides for Neutral & Accent Utility Classes */
 html.dark .text-\[\#0f172a\] { color: #f1f5f9 !important; }
 html.dark .text-\[\#334155\] { color: #cbd5e1 !important; }
 html.dark .text-\[\#475569\] { color: #94a3b8 !important; }
 html.dark .text-\[\#64748b\] { color: #94a3b8 !important; }
-html.dark .text-\[\#0f766e\] { color: #5eead4 !important; }
-html.dark .text-\[\#0284c7\] { color: #38bdf8 !important; }
-html.dark .text-\[\#4f46e5\] { color: #a5b4fc !important; }
-html.dark .text-\[\#d97706\] { color: #fbbf24 !important; }
-html.dark .text-amber-900,
-html.dark .text-amber-800 { color: #fde68a !important; }
+html.dark .text-\[\#0f766e\] { color: #2dd4bf !important; }
 
 html.dark .bg-white { background-color: #111827 !important; }
 html.dark .bg-\[\#f8fafc\] { background-color: #0f172a !important; }
 html.dark .bg-\[\#f1f5f9\] { background-color: #1e293b !important; }
-html.dark .bg-teal-50,
-html.dark .bg-teal-50\/70 { background-color: rgba(13, 148, 136, 0.14) !important; }
-html.dark .bg-sky-50 { background-color: rgba(2, 132, 199, 0.14) !important; }
-html.dark .bg-teal-50\/40 { background-color: rgba(13, 148, 136, 0.10) !important; }
-html.dark select,
-html.dark input[type="text"],
-html.dark input[type="search"] {
-  background-color: #0f172a !important;
-  color: #f1f5f9 !important;
-  border-color: #334155 !important;
-}
-html.dark .bg-indigo-50,
-html.dark .bg-\[\#eef2ff\] { background-color: rgba(79, 70, 229, 0.16) !important; }
-html.dark .bg-\[\#fef3c7\],
-html.dark .bg-\[\#fef3c7\]\/60,
-html.dark .bg-\[\#fef3c7\]\/50 { background-color: rgba(217, 119, 6, 0.16) !important; }
+html.dark .bg-slate-900 { background-color: #f1f5f9 !important; color: #0f172a !important; }
 
 html.dark .border-slate-100,
-html.dark .border-slate-200 { border-color: #1e293b !important; }
-html.dark .border-teal-200 { border-color: #115e59 !important; }
-html.dark .border-sky-200 { border-color: #075985 !important; }
-html.dark .border-indigo-200 { border-color: #3730a3 !important; }
-html.dark .border-amber-200 { border-color: #92400e !important; }
+html.dark .border-slate-200,
+html.dark .border-slate-300 { border-color: #1e293b !important; }
 html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b !important; }
-html.dark .hover\:bg-slate-50:hover { background-color: #1e293b !important; }
-html.dark .hover\:bg-teal-50:hover { background-color: rgba(13, 148, 136, 0.22) !important; }
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover { background-color: #1e293b !important; }
 html.dark footer { background-color: #111827 !important; border-color: #1e293b !important; }
 
 /* Custom Scrollbar */
@@ -224,7 +230,7 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   border-radius: 9999px;
 }
 
-/* Back to Top Button */
+/* Back to Top Button — Dark Slate Ink */
 #back-to-top {
   position: fixed;
   bottom: 1.5rem;
@@ -233,6 +239,9 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
+  background-color: var(--accent-ink);
+  color: var(--accent-ink-fg);
+  border: 1px solid var(--border-strong);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 #back-to-top.visible {
@@ -241,13 +250,12 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   transform: translateY(0);
 }
 
-/* Interactive Co-Design SVG Nodes */
+/* Interactive Co-Design SVG Nodes — Restrained Architectural Monochrome */
 .svg-node {
   cursor: pointer;
-  transition: transform 0.18s ease, filter 0.18s ease;
+  transition: transform 0.18s ease;
 }
 .svg-node:hover {
-  filter: drop-shadow(0 6px 14px rgba(13, 148, 136, 0.18));
   transform: translateY(-2px);
 }
 .svg-surface {
@@ -299,7 +307,7 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
 
 /* Inline Citation Links */
 .cite-link {
-  color: #0284c7;
+  color: var(--accent-teal);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8em;
   font-weight: 500;
@@ -312,7 +320,7 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
 
 /* Clean Print / PDF Export */
 @media print {
-  header, #reading-progress, #back-to-top, #btn-copy-research, #btn-toggle-report, #btn-print-report {
+  header, #reading-progress, #back-to-top, #btn-copy-research, #btn-toggle-report, #btn-print-report, #btn-copy-bibtex {
     display: none !important;
   }
   body {

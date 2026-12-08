@@ -37,8 +37,8 @@ function initBottlenecksModule() {
       const isActive = item.id === selectedId;
       return `<button data-id="${item.id}" class="text-left p-4 rounded-xl border transition ${
         isActive
-          ? 'bg-teal-50 border-[#0d9488] text-[#0f172a] shadow-xs'
-          : 'bg-white border-slate-200 text-[#334155] hover:bg-slate-50'
+          ? 'card-tab-active text-[#0f172a]'
+          : 'card-tab-inactive text-[#334155]'
       }">
         <div class="text-xs font-medium ${isActive ? 'text-[#0f766e]' : 'text-[#64748b]'}">${item.pillar}</div>
         <div class="text-sm font-medium mt-1 leading-snug text-[#0f172a]">${item.title}</div>
@@ -53,12 +53,12 @@ function initBottlenecksModule() {
           <span class="formula-pill self-start">${activeItem.subtitle}</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-          <div class="bg-white border border-amber-200 rounded-xl p-5">
-            <div class="inline-block px-2.5 py-0.5 rounded bg-[#fef3c7] text-[#d97706] text-xs font-medium mb-2.5">${t('⚠️ กลไกข้อจำกัดทางวิศวกรรม', '⚠️ Engineering Bottleneck Mechanism')}</div>
+          <div class="bg-white border border-slate-200 rounded-xl p-5">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] text-xs font-medium mb-2.5">${t('กลไกข้อจำกัดทางวิศวกรรม', 'Engineering Bottleneck Mechanism')}</div>
             <p class="read-card-text text-[#334155]">${activeItem.problem}</p>
           </div>
-          <div class="bg-white border border-teal-200 rounded-xl p-5">
-            <div class="inline-block px-2.5 py-0.5 rounded bg-teal-50 text-[#0f766e] text-xs font-medium mb-2.5">${t('✅ แนวทางแก้ไขและนวัตกรรม', '✅ Proven Solutions & Innovations')}</div>
+          <div class="bg-white border border-slate-200 rounded-xl p-5">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-[#f1f5f9] text-[#0f766e] text-xs font-medium mb-2.5">${t('แนวทางแก้ไขและนวัตกรรม', 'Proven Solutions & Innovations')}</div>
             <p class="read-card-text text-[#334155]">${activeItem.solution}</p>
           </div>
         </div>
@@ -303,8 +303,8 @@ function initFscvSimulatorModule() {
       sliderConc.value = btn.getAttribute('data-conc');
       fscvPresetBtns.forEach(b => {
         b.className = b === btn
-          ? 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#0d9488] text-white transition'
-          : 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-teal-50 transition';
+          ? 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition'
+          : 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive hover:bg-[#f1f5f9] transition';
       });
       updateSimulator();
     });
@@ -331,10 +331,8 @@ function initModalitiesTable() {
 
     tbody.innerHTML = list.map(m => {
       const badgeClass = m.mode === 'Phasic + Tonic'
-        ? 'bg-teal-50 text-[#0f766e] border-teal-200'
-        : m.mode === 'Tonic'
-          ? 'bg-[#fef3c7] text-[#d97706] border-amber-200'
-          : 'bg-sky-50 text-[#0284c7] border-sky-200';
+        ? 'bg-[#f8fafc] text-[#0f766e] border-slate-300'
+        : 'bg-[#f1f5f9] text-[#334155] border-slate-200';
       return `<tr class="hover:bg-slate-50 transition">
         <td class="py-3.5 px-4 font-medium text-[#0f172a]">${m.name}</td>
         <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeClass}">${m.mode}</span></td>
@@ -351,8 +349,8 @@ function initModalitiesTable() {
       currentFilter = btn.getAttribute('data-filter');
       buttons.forEach(b => {
         b.className = b === btn
-          ? 'mod-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0d9488] text-white transition'
-          : 'mod-btn px-3 py-1.5 rounded-lg text-xs font-normal bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition';
+          ? 'mod-btn px-3 py-1.5 rounded-lg text-xs font-medium pill-active transition'
+          : 'mod-btn px-3 py-1.5 rounded-lg text-xs font-normal bg-[#f1f5f9] text-[#334155] hover:bg-[#f1f5f9] border border-slate-200 transition';
       });
       renderTable();
     });
@@ -384,12 +382,12 @@ function initMaterialsModule() {
       'Solid BDD (FSCV)'
     ],
     values: [2.03, 5.0, 5.7, 13.0, 20.0, 50.0, 50.0, 200.0],
-    color: '#0d9488'
+    color: '#0f766e'
   };
 
   const sensData = {
     values: [46.0, 14.2, 13.0, 1.7],
-    color: '#0284c7'
+    color: '#475569'
   };
 
   const matChart = new Chart(ctx, {
@@ -432,8 +430,8 @@ function initMaterialsModule() {
 
   function renderMaterialBenchmark() {
     if (matMode === 'lod') {
-      btnLod.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0d9488] text-white transition';
-      btnSens.className = 'px-3 py-1.5 rounded-lg text-xs font-normal text-[#334155] hover:text-[#0f172a] transition';
+      btnLod.className = 'px-3 py-1.5 rounded-lg text-xs font-medium pill-active transition';
+      btnSens.className = 'px-3 py-1.5 rounded-lg text-xs font-normal pill-inactive transition';
       matChart.data.labels = lodData.labels;
       matChart.data.datasets[0].label = t('ขีดจำกัดการตรวจวัดต่ำสุด LoD (nM — ยิ่งต่ำยิ่งดี)', 'Limit of Detection LoD (nM — Lower is Better)');
       matChart.data.datasets[0].data = lodData.values;
@@ -443,8 +441,8 @@ function initMaterialsModule() {
         `<span class="text-[#0f766e] font-medium">Key Finding:</span> <span class="formula-pill">PEDOT-CNT</span> with SWV achieves <span class="font-mono-tech font-medium">LoD = 2.03 nM</span>, followed by <span class="formula-pill">PEI-CNT (5 nM)</span> and <span class="formula-pill">µIP-CFM (5.7 nM)</span>.`
       );
     } else {
-      btnSens.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[#0284c7] text-white transition';
-      btnLod.className = 'px-3 py-1.5 rounded-lg text-xs font-normal text-[#334155] hover:text-[#0f172a] transition';
+      btnSens.className = 'px-3 py-1.5 rounded-lg text-xs font-medium pill-active transition';
+      btnLod.className = 'px-3 py-1.5 rounded-lg text-xs font-normal pill-inactive transition';
       matChart.data.labels = [
         'PEDOT:Nafion',
         'Tyrosinase/CeO₂/TiO₂',
@@ -455,8 +453,8 @@ function initMaterialsModule() {
       matChart.data.datasets[0].data = sensData.values;
       matChart.data.datasets[0].backgroundColor = sensData.color;
       captionEl.innerHTML = t(
-        `<span class="text-[#0284c7] font-medium">การเพิ่มความไวสัญญาณ:</span> การเคลือบ <span class="formula-pill">PEDOT:Nafion</span> เพิ่มความไวเป็น <span class="font-mono-tech font-medium">46 nA/µM</span> เทียบกับ <span class="font-mono-tech">13 nA/µM</span> ของ Bare CFME ส่วนเอนไซม์ <span class="formula-pill">Tyrosinase/CeO₂/TiO₂</span> เพิ่มความไวจาก <span class="font-mono-tech">1.7</span> เป็น <span class="font-mono-tech">14.2 nA/µM</span>`,
-        `<span class="text-[#0284c7] font-medium">Sensitivity Boost:</span> <span class="formula-pill">PEDOT:Nafion</span> increases sensitivity to <span class="font-mono-tech font-medium">46 nA/µM</span> vs. <span class="font-mono-tech">13 nA/µM</span> for Bare CFME, while <span class="formula-pill">Tyrosinase/CeO₂/TiO₂</span> lifts Parkinsonian sensitivity from <span class="font-mono-tech">1.7</span> to <span class="font-mono-tech">14.2 nA/µM</span>.`
+        `<span class="text-[#0f172a] font-medium">การเพิ่มความไวสัญญาณ:</span> การเคลือบ <span class="formula-pill">PEDOT:Nafion</span> เพิ่มความไวเป็น <span class="font-mono-tech font-medium">46 nA/µM</span> เทียบกับ <span class="font-mono-tech">13 nA/µM</span> ของ Bare CFME ส่วนเอนไซม์ <span class="formula-pill">Tyrosinase/CeO₂/TiO₂</span> เพิ่มความไวจาก <span class="font-mono-tech">1.7</span> เป็น <span class="font-mono-tech">14.2 nA/µM</span>`,
+        `<span class="text-[#0f172a] font-medium">Sensitivity Boost:</span> <span class="formula-pill">PEDOT:Nafion</span> increases sensitivity to <span class="font-mono-tech font-medium">46 nA/µM</span> vs. <span class="font-mono-tech">13 nA/µM</span> for Bare CFME, while <span class="formula-pill">Tyrosinase/CeO₂/TiO₂</span> lifts Parkinsonian sensitivity from <span class="font-mono-tech">1.7</span> to <span class="font-mono-tech">14.2 nA/µM</span>.`
       );
     }
     matChart.update();
@@ -475,8 +473,8 @@ function initMaterialsModule() {
       const active = m.id === activeMatId;
       return `<button data-id="${m.id}" class="text-left p-3.5 rounded-xl border transition ${
         active
-          ? 'bg-teal-50 border-[#0d9488] text-[#0f172a] shadow-xs'
-          : 'bg-white border-slate-200 text-[#334155] hover:bg-slate-50'
+          ? 'card-tab-active text-[#0f172a]'
+          : 'card-tab-inactive text-[#334155]'
       }">
         <div class="text-[11px] font-normal ${active ? 'text-[#0f766e]' : 'text-[#64748b]'}">${m.tag}</div>
         <div class="text-sm font-medium mt-0.5 text-[#0f172a]">${m.name}</div>
@@ -489,10 +487,10 @@ function initMaterialsModule() {
         <div class="space-y-2">
           <div class="text-base font-medium text-[#0f172a]">${item.name}</div>
           <p class="text-[#334155]"><strong class="text-[#0f766e]">${t('ขีดจำกัดการตรวจวัด (LoD):', 'Limit of Detection (LoD):')}</strong> <span class="font-mono-tech">${item.lod}</span></p>
-          <p class="text-[#334155]"><strong class="text-[#0284c7]">${t('ความไว (Sensitivity):', 'Sensitivity:')}</strong> ${item.sensitivity}</p>
+          <p class="text-[#334155]"><strong class="text-[#0f172a]">${t('ความไว (Sensitivity):', 'Sensitivity:')}</strong> ${item.sensitivity}</p>
         </div>
         <div class="space-y-2">
-          <p class="text-[#334155]"><strong class="text-[#4f46e5]">${t('ความจำเพาะเจาะจง (Selectivity):', 'Selectivity:')}</strong> ${item.selectivity}</p>
+          <p class="text-[#334155]"><strong class="text-[#0f172a]">${t('ความจำเพาะเจาะจง (Selectivity):', 'Selectivity:')}</strong> ${item.selectivity}</p>
           <p class="text-[#334155]"><strong class="text-[#0f172a]">${t('เสถียรภาพและข้อพิจารณา:', 'Stability & Considerations:')}</strong> ${item.stability}</p>
         </div>
       </div>
@@ -520,7 +518,7 @@ function initMaterialsModule() {
 // =========================================================================
 function initCmosModule() {
   const ctxScatter = document.getElementById('cmosTradeoffChart').getContext('2d');
-  const colors = ['#0d9488', '#d97706', '#0284c7', '#4f46e5', '#0f766e', '#6366f1'];
+  const colors = ['#0f766e', '#1e293b', '#334155', '#475569', '#64748b', '#94a3b8'];
   const c = getChartThemeColors();
 
   const cmosScatterChart = new Chart(ctxScatter, {
@@ -698,23 +696,23 @@ function initCmosModule() {
       const active = tItem.id === activeTopo;
       return `<button data-id="${tItem.id}" class="text-left p-3.5 rounded-xl border transition ${
         active
-          ? 'bg-indigo-50 border-[#4f46e5] text-[#0f172a] shadow-xs'
-          : 'bg-white border-slate-200 text-[#334155] hover:bg-slate-50'
+          ? 'card-tab-active text-[#0f172a]'
+          : 'card-tab-inactive text-[#334155]'
       }">
         <div class="text-sm font-medium text-[#0f172a]">${tItem.name}</div>
-        <div class="text-xs mt-0.5 ${active ? 'text-[#4f46e5]' : 'text-[#64748b]'}">${tItem.badge}</div>
+        <div class="text-xs mt-0.5 ${active ? 'text-[#0f172a]' : 'text-[#64748b]'}">${tItem.badge}</div>
       </button>`;
     }).join('');
 
     const item = list.find(tItem => tItem.id === activeTopo);
     topoDetail.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 read-card-text">
-        <div class="bg-white border border-teal-200 rounded-xl p-4">
-          <div class="font-medium text-[#0f766e] mb-1.5">${t('✅ จุดเด่นทางสถาปัตยกรรม', '✅ Architectural Strengths')}</div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="font-medium text-[#0f766e] mb-1.5">${t('จุดเด่นทางสถาปัตยกรรม', 'Architectural Strengths')}</div>
           <p>${item.pros}</p>
         </div>
-        <div class="bg-white border border-amber-200 rounded-xl p-4">
-          <div class="font-medium text-[#d97706] mb-1.5">${t('⚠️ ข้อจำกัดและความท้าทาย', '⚠️ Limitations & Challenges')}</div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <div class="font-medium text-[#0f172a] mb-1.5">${t('ข้อจำกัดและความท้าทาย', 'Limitations & Challenges')}</div>
           <p>${item.cons}</p>
         </div>
       </div>
@@ -735,11 +733,11 @@ function initCmosModule() {
     tbody.innerHTML = list.map(ch => `
       <tr class="hover:bg-slate-50 transition">
         <td class="py-3.5 px-4 font-medium text-[#0f172a]">${ch.name}</td>
-        <td class="py-3.5 px-4 font-mono-tech text-[#4f46e5]">${ch.process}</td>
+        <td class="py-3.5 px-4 font-mono-tech text-[#0f172a]">${ch.process}</td>
         <td class="py-3.5 px-4 text-[#334155]">${ch.topology}</td>
         <td class="py-3.5 px-4 font-mono-tech text-[#0f766e]">${ch.noise}</td>
         <td class="py-3.5 px-4 text-[#334155]">${ch.dr}</td>
-        <td class="py-3.5 px-4 font-mono-tech text-[#0284c7]">${ch.powerArea}</td>
+        <td class="py-3.5 px-4 font-mono-tech text-[#0f172a]">${ch.powerArea}</td>
       </tr>
     `).join('');
   }
@@ -789,8 +787,8 @@ function initClinicalAndDbsModule() {
       activeDomain = btn.getAttribute('data-domain');
       clinBtns.forEach(b => {
         b.className = b === btn
-          ? 'clin-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-[#0d9488] text-white transition'
-          : 'clin-btn px-3.5 py-2 rounded-xl text-xs font-normal bg-[#f1f5f9] text-[#334155] hover:bg-teal-50 border border-slate-200 transition';
+          ? 'clin-btn px-3.5 py-2 rounded-xl text-xs font-medium pill-active transition'
+          : 'clin-btn px-3.5 py-2 rounded-xl text-xs font-normal bg-[#f1f5f9] text-[#334155] hover:bg-[#f1f5f9] border border-slate-200 transition';
       });
       renderClinicalDomain();
     });
@@ -807,10 +805,10 @@ function initClinicalAndDbsModule() {
       const active = idx === activeStepIdx;
       return `<button data-idx="${idx}" class="text-left p-4 rounded-xl border transition flex flex-col justify-between ${
         active
-          ? 'bg-indigo-50 border-[#4f46e5] text-[#0f172a] shadow-xs'
-          : 'bg-white border-slate-200 text-[#334155] hover:bg-slate-50'
+          ? 'card-tab-active text-[#0f172a]'
+          : 'card-tab-inactive text-[#334155]'
       }">
-        <div class="font-mono-tech text-xs ${active ? 'text-[#4f46e5]' : 'text-[#64748b]'}">${s.step}</div>
+        <div class="font-mono-tech text-xs ${active ? 'text-[#0f172a]' : 'text-[#64748b]'}">${s.step}</div>
         <div class="text-sm font-medium mt-1 text-[#0f172a]">${s.title}</div>
       </button>`;
     }).join('');
@@ -859,10 +857,10 @@ function initClinicalAndDbsModule() {
       effEl.className = 'font-mono-tech text-sm font-medium text-[#0f766e] mt-1';
     } else if (freq > 145 || pw > 1.5) {
       effEl.textContent = t('ใช้พลังงานสูง (Over-Stimulation)', 'High Power (Over-Stimulation)');
-      effEl.className = 'font-mono-tech text-sm font-medium text-[#d97706] mt-1';
+      effEl.className = 'font-mono-tech text-sm font-medium text-[#0f172a] mt-1';
     } else {
       effEl.textContent = t('กระตุ้นระดับต่ำ (Sub-Threshold)', 'Sub-Threshold Stimulation');
-      effEl.className = 'font-mono-tech text-sm font-medium text-[#0284c7] mt-1';
+      effEl.className = 'font-mono-tech text-sm font-medium text-[#0f172a] mt-1';
     }
   }
 
@@ -876,8 +874,8 @@ function initClinicalAndDbsModule() {
       pwSlider.value = btn.getAttribute('data-pw');
       dbsPresetBtns.forEach(b => {
         b.className = b === btn
-          ? 'dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#4f46e5] text-white transition'
-          : 'dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-indigo-50 transition';
+          ? 'dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition'
+          : 'dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition';
       });
       updateDbsExplorer();
     });
@@ -923,8 +921,8 @@ function initClinicalAndDbsModule() {
       setTimeout(() => copyToast.classList.add('hidden'), 3500);
     } catch (err) {
       copyToast.textContent = t(
-        '⚠️ ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความด้านล่างเพื่อคัดลอก',
-        '⚠️ Auto-copy failed. Please select the text below manually.'
+        'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความด้านล่างเพื่อคัดลอก',
+        'Auto-copy failed. Please select the text below manually.'
       );
       copyToast.classList.remove('hidden');
     }
@@ -948,8 +946,8 @@ function initIrlApplicationsModule() {
       const isActive = item.id === activeScenarioId;
       return `<button data-id="${item.id}" class="text-left p-4 rounded-xl border transition flex flex-col justify-between ${
         isActive
-          ? 'bg-teal-50 border-[#0d9488] text-[#0f172a] shadow-xs'
-          : 'bg-white border-slate-200 text-[#334155] hover:bg-slate-50'
+          ? 'card-tab-active text-[#0f172a]'
+          : 'card-tab-inactive text-[#334155]'
       }">
         <div>
           <div class="font-mono-tech text-xs ${isActive ? 'text-[#0f766e]' : 'text-[#64748b]'}">${item.code}</div>
@@ -971,25 +969,25 @@ function initIrlApplicationsModule() {
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-6 bg-white border border-amber-200 rounded-xl p-5 space-y-2">
-            <div class="inline-block px-2.5 py-0.5 rounded bg-[#fef3c7] text-[#d97706] text-xs font-medium">
-              ${t('⚠️ ปัญหาในโลกจริง (Real-World Problem)', '⚠️ Real-World Problem')}
+          <div class="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-5 space-y-2">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] text-xs font-medium">
+              ${t('ปัญหาในโลกจริง (Real-World Problem)', 'Real-World Problem')}
             </div>
             <p class="read-card-text text-[#334155] pt-1">${sc.problem}</p>
           </div>
 
-          <div class="lg:col-span-6 bg-white border border-teal-200 rounded-xl p-5 space-y-2">
-            <div class="inline-block px-2.5 py-0.5 rounded bg-teal-50 text-[#0f766e] text-xs font-medium">
-              ${t('✅ ข้อได้เปรียบเหนือวิธีดั้งเดิม (IRL Advantage vs. Legacy Tech)', '✅ IRL Advantage vs. Legacy Tech')}
+          <div class="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-5 space-y-2">
+            <div class="inline-block px-2.5 py-0.5 rounded bg-[#f1f5f9] text-[#0f766e] text-xs font-medium">
+              ${t('ข้อได้เปรียบเหนือวิธีดั้งเดิม (IRL Advantage vs. Legacy Tech)', 'IRL Advantage vs. Legacy Tech')}
             </div>
             <p class="read-card-text text-[#334155] pt-1">${sc.advantage}</p>
           </div>
         </div>
 
-        <div class="bg-white border border-indigo-200 rounded-xl p-5 space-y-3">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-[#4f46e5]">
-              ${t('🛠️ ชุดฮาร์ดแวร์และอัลกอริทึมที่ใช้งานจริง (Deployed Hardware & Algorithm Stack)', '🛠️ Deployed Hardware & Algorithm Stack')}
+            <span class="text-sm font-medium text-[#0f172a]">
+              ${t('ชุดฮาร์ดแวร์และอัลกอริทึมที่ใช้งานจริง (Deployed Hardware & Algorithm Stack)', 'Deployed Hardware & Algorithm Stack')}
             </span>
             <span class="formula-pill-indigo hidden sm:inline-block">Co-Designed Stack</span>
           </div>
@@ -999,15 +997,15 @@ function initIrlApplicationsModule() {
               <p class="text-[#334155]">${sc.stack.electrode}</p>
             </div>
             <div class="bg-[#f8fafc] border border-slate-200 rounded-lg p-3.5">
-              <div class="font-mono-tech text-xs font-medium text-[#0284c7] mb-1">${t('2. Waveform (รูปคลื่นวัด)', '2. Waveform')}</div>
+              <div class="font-mono-tech text-xs font-medium text-[#0f172a] mb-1">${t('2. Waveform (รูปคลื่นวัด)', '2. Waveform')}</div>
               <p class="text-[#334155]">${sc.stack.waveform}</p>
             </div>
             <div class="bg-[#f8fafc] border border-slate-200 rounded-lg p-3.5">
-              <div class="font-mono-tech text-xs font-medium text-[#4f46e5] mb-1">${t('3. CMOS AFE (วงจรส่วนหน้า)', '3. CMOS AFE')}</div>
+              <div class="font-mono-tech text-xs font-medium text-[#0f172a] mb-1">${t('3. CMOS AFE (วงจรส่วนหน้า)', '3. CMOS AFE')}</div>
               <p class="text-[#334155]">${sc.stack.afe}</p>
             </div>
             <div class="bg-[#f8fafc] border border-slate-200 rounded-lg p-3.5">
-              <div class="font-mono-tech text-xs font-medium text-[#d97706] mb-1">${t('4. Decoder (ตัวถอดรหัส AI)', '4. Decoder (AI)')}</div>
+              <div class="font-mono-tech text-xs font-medium text-[#0f172a] mb-1">${t('4. Decoder (ตัวถอดรหัส AI)', '4. Decoder (AI)')}</div>
               <p class="text-[#334155]">${sc.stack.decoder}</p>
             </div>
           </div>
@@ -1039,8 +1037,8 @@ function initNavigationAndScrollUX() {
     navPills.forEach(p => {
       const isMatch = p.getAttribute('href') === `#${id}`;
       p.className = isMatch
-        ? 'nav-pill px-3 py-1 rounded-lg bg-[#0d9488] text-white shadow-xs transition font-medium'
-        : 'nav-pill px-3 py-1 rounded-lg bg-[#f1f5f9] hover:bg-teal-50 text-[#334155] hover:text-[#0f766e] border border-slate-200 transition font-normal';
+        ? 'nav-pill px-3 py-1 rounded-lg pill-active transition font-medium'
+        : 'nav-pill px-3 py-1 rounded-lg pill-inactive transition font-normal';
     });
   }
 
@@ -1184,7 +1182,7 @@ function initExtrasUX() {
       try {
         document.execCommand('copy');
         if (copyToast) {
-          copyToast.textContent = t('✅ คัดลอก BibTeX สำหรับอ้างอิงเรียบร้อยแล้ว', '✅ BibTeX citation copied to clipboard.');
+          copyToast.textContent = t('คัดลอก BibTeX สำหรับอ้างอิงเรียบร้อยแล้ว', 'BibTeX citation copied to clipboard.');
           copyToast.classList.remove('hidden');
           setTimeout(() => copyToast.classList.add('hidden'), 3500);
         }
@@ -1486,12 +1484,12 @@ function initWebSerialModule() {
 
     kpiFs.textContent = `${fsPct.toFixed(1)}% FS`;
     if (clipped) {
-      kpiFs.className = 'font-mono-tech text-lg font-bold text-[#d97706] mt-0.5';
-      kpiFsSub.textContent = t('⚠️ อิ่มตัว! ลด Gain หรือเปิด ABS', '⚠️ CLIPPED! Lower Gain or Enable ABS');
-      kpiFsSub.className = 'text-[11px] font-semibold text-[#d97706] mt-0.5';
-      cardFs.className = 'bg-[#fef3c7]/50 border border-amber-300 rounded-xl p-3.5 transition';
+      kpiFs.className = 'font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5';
+      kpiFsSub.textContent = t('อิ่มตัว! ลด Gain หรือเปิด ABS', 'CLIPPED! Lower Gain or Enable ABS');
+      kpiFsSub.className = 'text-[11px] font-semibold text-[#0f172a] mt-0.5';
+      cardFs.className = 'bg-[#f1f5f9] border border-slate-200 rounded-xl p-3.5 transition';
     } else {
-      kpiFs.className = 'font-mono-tech text-lg font-bold text-[#0284c7] mt-0.5';
+      kpiFs.className = 'font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5';
       kpiFsSub.textContent = t('เชิงเส้นปกติ (ไม่คลิป)', 'Linear (No Clipping)');
       kpiFsSub.className = 'text-[11px] text-[#0f766e] mt-0.5';
       cardFs.className = 'bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 transition';
@@ -1581,25 +1579,25 @@ function initWebSerialModule() {
 
   function updateStatusUI() {
     if (isUsbConnected) {
-      statusBadge.textContent = t('🟢 เชื่อมต่อ USB ฮาร์ดแวร์แล้ว (921600)', '🟢 USB Hardware Streaming (921600)');
-      statusBadge.className = 'px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0f766e] font-mono-tech text-xs font-medium';
-      btnConnect.textContent = t('⏹ ตัดการเชื่อมต่อ USB', '⏹ Disconnect USB');
+      statusBadge.textContent = t('เชื่อมต่อ USB ฮาร์ดแวร์แล้ว (921600)', 'USB Hardware Streaming (921600)');
+      statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#0f766e] font-mono-tech text-xs font-medium';
+      btnConnect.textContent = t('ตัดการเชื่อมต่อ USB', 'Disconnect USB');
     } else if (isLoopback) {
-      statusBadge.textContent = t('🟣 กำลังจำลองฮาร์ดแวร์สด (10 Hz)', '🟣 Virtual Loopback Active (10 Hz)');
-      statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#eef2ff] border border-indigo-200 text-[#4f46e5] font-mono-tech text-xs font-medium';
+      statusBadge.textContent = t('กำลังจำลองฮาร์ดแวร์สด (10 Hz)', 'Virtual Loopback Active (10 Hz)');
+      statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#0f172a] font-mono-tech text-xs font-medium';
       btnLoopback.textContent = t('⏸ หยุดการจำลอง (Pause)', '⏸ Pause Simulation');
-      btnConnect.textContent = t('🔌 เชื่อมต่อพอร์ต USB (WebSerial)', '🔌 Connect USB (WebSerial)');
+      btnConnect.textContent = t('เชื่อมต่อพอร์ต USB (WebSerial)', 'Connect USB (WebSerial)');
     } else {
       statusBadge.textContent = t('⚪ พร้อมเชื่อมต่อ (Standby)', '⚪ Standby (Disconnected)');
       statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-xs font-medium';
       btnLoopback.textContent = t('▶ จำลองสัญญาณฮาร์ดแวร์ (10 Hz)', '▶ Simulate Hardware (10 Hz)');
-      btnConnect.textContent = t('🔌 เชื่อมต่อพอร์ต USB (WebSerial)', '🔌 Connect USB (WebSerial)');
+      btnConnect.textContent = t('เชื่อมต่อพอร์ต USB (WebSerial)', 'Connect USB (WebSerial)');
     }
 
     btnAbs.textContent = absEnabled ? 'ABS: ON (-94% I_BG)' : 'ABS: OFF (0 nA)';
     btnAbs.className = absEnabled
-      ? 'w-full px-3 py-2 rounded-xl bg-teal-50 border border-[#0d9488] text-xs font-mono-tech font-semibold text-[#0f766e] transition'
-      : 'w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-[#0d9488] transition';
+      ? 'w-full px-3 py-2 rounded-xl bg-[#f1f5f9] border border-slate-400 text-xs font-mono-tech font-semibold text-[#0f766e] transition'
+      : 'w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-slate-400 transition';
   }
 
   async function sendUsbCommand(cmd) {
