@@ -44,9 +44,11 @@
       }
     };
   </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="antialiased overflow-x-hidden selection:bg-[#f8fafc]0/20 selection:text-teal-900">
+<body class="antialiased overflow-x-hidden selection:bg-slate-200 selection:text-slate-900">
   <!-- แถบแสดงความคืบหน้าการอ่าน -->
   <div id="reading-progress" aria-hidden="true"></div>
 
@@ -378,7 +380,22 @@
         <span data-i18n="m2.tag" class="text-xs font-bold uppercase tracking-wider text-[#0f172a]">โมดูลที่ 2 · เทคนิคทางเคมีไฟฟ้าและฟิสิกส์ของสัญญาณ</span>
         <h2 data-i18n="m2.title" class="text-xl sm:text-2xl font-bold text-[#0f172a]">เทคนิคเคมีไฟฟ้าและความท้าทาย Phasic–Tonic พร้อมเครื่องจำลองฟิสิกส์ FSCV</h2>
         <p data-i18n-html="m2.intro" class="read-body prose-comfort text-[#334155]">
-          ในเทคนิค <span class="formula-pill">Fast-Scan Cyclic Voltammetry (FSCV)</span> การกวาดศักย์ไฟฟ้ารูปสามเหลี่ยม (<span class="font-mono-tech text-[#0f172a]">-0.4 V → +1.3 V → -0.4 V vs. Ag/AgCl</span>) ที่ความถี่ <span class="font-mono-tech">10 Hz</span> ทำให้โดปามีนเกิดปฏิกิริยาออกซิเดชันเป็น Dopamine-o-quinone (~<span class="font-mono-tech">+0.60 V</span>) และรีดักชันกลับ (~<span class="font-mono-tech">-0.20 V</span>) โดยกระแสพีคฟาราเดอิกแปรผันตาม <span class="formula-pill">i_p ∝ √v</span> (สมการ Randles–Ševčík) ขณะที่กระแสประจุพื้นหลังแปรผันตรงตาม <span class="px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] font-mono-tech text-xs font-semibold">I_BG = C_dl · v</span>
+          ในเทคนิค <span class="formula-pill">Fast-Scan Cyclic Voltammetry (FSCV)</span> การกวาดศักย์ไฟฟ้ารูปสามเหลี่ยม (<span class="font-mono-tech text-[#0f172a]">-0.4 V → +1.3 V → -0.4 V vs. Ag/AgCl</span>) ที่ความถี่ <span class="font-mono-tech">10 Hz</span> ทำให้โดปามีนเกิดปฏิกิริยาออกซิเดชันเป็น Dopamine-o-quinone (~<span class="font-mono-tech">+0.60 V</span>) และรีดักชันกลับ (~<span class="font-mono-tech">-0.20 V</span>) โดยกระแสฟาราเดอิกรวมเกิดจากการดูดซับบนผิวคาร์บอน (<span class="formula-pill">i_ads ∝ v</span>)<a href="#ref-28" class="cite-link">[28]</a> ผสานกับการแพร่ (<span class="formula-pill">i_diff ∝ √v</span>) ขณะที่กระแสประจุพื้นหลังแปรผันตรงตาม <span class="px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] font-mono-tech text-xs font-semibold">I_BG = C_dl · v</span>
+        </p>
+      </div>
+
+      <!-- สมการฟิสิกส์ควบคุม FSCV (KaTeX) -->
+      <div class="eq-card space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span data-i18n="m2.eq.title" class="text-xs font-semibold text-[#0f172a]">สมการฟิสิกส์ควบคุม: การดูดซับ Langmuir ผสมการแพร่ Randles–Ševčík และจลนพลศาสตร์ Butler–Volmer</span>
+          <span class="font-mono-tech text-[11px] text-[#0f766e]">Langmuir + Randles–Ševčík + Nicholson ψ</span>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+          <div class="katex-eq bg-white border border-slate-200 rounded-lg px-3 py-2" data-display="true" data-tex="i_p(v) = \underbrace{\frac{n^2 F^2 A \Gamma_{\mathrm{DA}}}{4RT}\,v}_{\text{Adsorption }(\propto\, v^1)} + \underbrace{(2.69\times 10^5)\,n^{3/2} A D^{1/2} C_{\mathrm{DA}}\,v^{1/2}}_{\text{Diffusion }(\propto\, v^{1/2})}, \quad I_{\mathrm{BG}} = C_{\mathrm{dl}}\frac{\mathrm{d}E}{\mathrm{d}t}"></div>
+          <div class="katex-eq bg-white border border-slate-200 rounded-lg px-3 py-2" data-display="true" data-tex="\psi = \frac{k^0}{\sqrt{\pi D_{\mathrm{DA}} n F v / (RT)}}, \qquad \Delta E_p = E_{p,a} - E_{p,c} \;\xrightarrow{\;k^0 \downarrow\;(\text{Fouling})\;}\; \Delta E_p \uparrow,\; \Gamma_{\mathrm{DA}} \downarrow"></div>
+        </div>
+        <p data-i18n-html="m2.eq.note" class="text-xs text-[#64748b] leading-relaxed">
+          ที่ขั้ว <span class="font-mono-tech">T-650 CFME</span> ประจุบวกของโดปามีนที่ <span class="font-mono-tech">pH 7.4</span> จะดูดซับบนหมู่ฟังก์ชันออกซิเจนที่ผิวคาร์บอน (<span class="font-mono-tech">i<sub>ads</sub> ∝ v<sup>1</sup></span>)<a href="#ref-28" class="cite-link">[28]</a> ร่วมกับการแพร่ในสารละลาย (<span class="font-mono-tech">i<sub>diff</sub> ∝ v<sup>1/2</sup></span>) เมื่อเกิดคราบโปรตีนหรือโพลิเมอร์เกาะผิว (Biofouling) ค่าคงที่อัตราการถ่ายโอนอิเล็กตรอน <span class="font-mono-tech">k<sup>0</sup></span> จะลดลง ทำให้ระยะห่างพีค <span class="font-mono-tech">ΔE<sub>p</sub></span> กว้างขึ้นและพื้นที่ดูดซับลดลง
         </p>
       </div>
 
@@ -393,10 +410,11 @@
 
             <!-- 1-Click FSCV Presets -->
             <div id="fscv-presets" class="flex flex-wrap gap-1.5">
-              <button type="button" data-rate="400" data-cdl="1.0" data-conc="250" data-i18n="m2.pre.std" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Standard CFME</button>
-              <button type="button" data-rate="1000" data-cdl="0.8" data-conc="150" data-i18n="m2.pre.fast" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Fast 5-HT (1000 V/s)</button>
-              <button type="button" data-rate="400" data-cdl="1.0" data-conc="40" data-i18n="m2.pre.pd" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Parkinsonian Low-DA</button>
-              <button type="button" data-rate="400" data-cdl="1.8" data-conc="500" data-i18n="m2.pre.cnt" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-[#f1f5f9] text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">High-Area CNT</button>
+              <button type="button" data-rate="400" data-cdl="1.0" data-conc="250" data-k0="0.035" data-i18n="m2.pre.std" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Standard CFME</button>
+              <button type="button" data-rate="1000" data-cdl="0.8" data-conc="150" data-k0="0.035" data-i18n="m2.pre.fast" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Fast 5-HT (1000 V/s)</button>
+              <button type="button" data-rate="400" data-cdl="1.0" data-conc="40" data-k0="0.035" data-i18n="m2.pre.pd" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Parkinsonian Low-DA</button>
+              <button type="button" data-rate="400" data-cdl="1.8" data-conc="500" data-k0="0.048" data-i18n="m2.pre.cnt" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">High-Area CNT</button>
+              <button type="button" data-rate="400" data-cdl="0.9" data-conc="250" data-k0="0.004" data-i18n="m2.pre.foul" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Biofouled CFME (Low k⁰)</button>
             </div>
 
             <div class="space-y-4 pt-1">
@@ -438,10 +456,23 @@
                   <span>1000 nM</span>
                 </div>
               </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span data-i18n-html="m2.sim.k0" class="text-[#334155]">จลนพลศาสตร์ผิว / การอุดตัน <span class="font-mono-tech">k<sup>0</sup></span></span>
+                  <span id="label-k0" class="font-mono-tech font-bold text-[#0f172a]">0.035 cm/s</span>
+                </div>
+                <input id="input-k0" type="range" min="0.002" max="0.050" step="0.001" value="0.035" class="w-full" />
+                <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
+                  <span data-i18n="m2.sim.k0Foul">0.002 (อุดตัน)</span>
+                  <span data-i18n="m2.sim.k0Std">0.035 (CFME สะอาด)</span>
+                  <span>0.050 cm/s</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- ผลลัพธ์การคำนวณแบบเรียลไทม์ 5 ค่า -->
+          <!-- ผลลัพธ์การคำนวณแบบเรียลไทม์ 7 ค่า -->
           <div class="space-y-3 pt-4 border-t border-slate-200">
             <div class="grid grid-cols-2 gap-2.5">
               <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
@@ -457,8 +488,16 @@
                 <div id="metric-ibg" class="font-mono-tech text-base font-bold text-[#0f172a] mt-0.5">400.0 nA</div>
               </div>
               <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
-                <div data-i18n-html="m2.sim.m4" class="text-[11px] text-[#0f766e] font-medium">กระแสพีค <span class="font-mono-tech">I<sub>redox</sub></span></div>
-                <div id="metric-ip" class="font-mono-tech text-base font-bold text-[#0f172a] mt-0.5">3.25 nA</div>
+                <div data-i18n-html="m2.sim.m4" class="text-[11px] text-[#0f766e] font-medium">กระแสพีคสุทธิ <span class="font-mono-tech">I<sub>redox</sub></span></div>
+                <div id="metric-ip" class="font-mono-tech text-base font-bold text-[#0f172a] mt-0.5">3.52 nA</div>
+              </div>
+              <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
+                <div data-i18n-html="m2.sim.m5" class="text-[11px] text-[#64748b]">ระยะห่างพีครีดอกซ์ <span class="font-mono-tech">ΔE<sub>p</sub></span></div>
+                <div id="metric-dep" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-0.5">767 mV</div>
+              </div>
+              <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
+                <div data-i18n-html="m2.sim.m6" class="text-[11px] text-[#0f766e] font-medium">สัดส่วนดูดซับ <span class="font-mono-tech">i<sub>p</sub> ∝ v<sup>α</sup></span></div>
+                <div id="metric-alpha" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-0.5">α=0.88 (76% Ads)</div>
               </div>
             </div>
 
@@ -624,6 +663,15 @@
         </div>
       </div>
 
+      <!-- สมการฟิสิกส์ควบคุม โมดูล 3 (KaTeX: Debye Length & Enzymatic Cascade) -->
+      <div class="eq-card space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span data-i18n="m3.eq.title" class="text-xs font-semibold text-[#0f172a]">สมการฟิสิกส์ควบคุม: ความยาวคัดกรองดีบาย (Debye Length) ในน้ำหล่อเลี้ยงสมอง และปฏิกิริยาเอนไซม์หลายขั้น</span>
+          <span class="font-mono-tech text-[11px] text-[#0f766e]">Debye Screening λ_D &amp; GluOx Cascade</span>
+        </div>
+        <div class="katex-eq bg-white border border-slate-200 rounded-lg px-3 py-2" data-display="true" data-tex="\lambda_D = \sqrt{\frac{\varepsilon_r \varepsilon_0 k_B T}{2 N_A e^2 I}} \approx 0.7\;\mathrm{nm}\;(1\times\mathrm{PBS},\; I \approx 150\;\mathrm{mM}), \qquad \mathrm{L\text{-}Glu} + \mathrm{O}_2 + \mathrm{H}_2\mathrm{O} \xrightarrow{\mathrm{GluOx}} \alpha\text{-}\mathrm{KG} + \mathrm{NH}_3 + \mathrm{H}_2\mathrm{O}_2 \xrightarrow{+0.7\;\mathrm{V\;Pt/mPD}} \mathrm{O}_2 + 2\mathrm{H}^+ + 2e^-"></div>
+      </div>
+
       <!-- การ์ดตรวจสอบรายละเอียดวัสดุทั้ง 7 ชนิด -->
       <div class="clinical-card p-6 space-y-4">
         <div>
@@ -632,6 +680,39 @@
         </div>
         <div id="material-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
         <div id="material-inspector-box" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5"></div>
+      </div>
+
+      <!-- เมทริกซ์เปรียบเทียบข้ามกระบวนทัศน์และสารสื่อประสาทที่ไม่ไวต่อไฟฟ้าเคมี -->
+      <div class="clinical-card p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span data-i18n="m3.xpar.tag" class="text-xs font-mono-tech font-medium text-[#0f766e]">Cross-Paradigm &amp; Non-Electroactive Neurochemical Sensing</span>
+            <h3 data-i18n="m3.xpar.title" class="text-base sm:text-lg font-bold text-[#0f172a] mt-0.5">การเปรียบเทียบข้ามกระบวนทัศน์และการตรวจวัดสารที่ไม่ไวต่อรีดอกซ์ (Glutamate, GABA, ACh)</h3>
+            <p data-i18n-html="m3.xpar.sub" class="text-xs text-[#64748b] mt-0.5">
+              เปรียบเทียบโวลแทมเมทรีบนขั้วคาร์บอน (<span class="font-mono-tech">FSCV / M-CSWV</span>) กับเซนเซอร์แสงพันธุกรรม (<span class="font-mono-tech">GRAB<sub>DA</sub> / dLight1</span>)<a href="#ref-30" class="cite-link">[30]</a><a href="#ref-31" class="cite-link">[31]</a> ทรานซิสเตอร์แอพทาเมอร์ที่ก้าวข้ามขีดจำกัดดีบาย (<span class="font-mono-tech">Aptamer-FET</span>)<a href="#ref-29" class="cite-link">[29]</a> และขั้วไฟฟ้าเอนไซม์อ้างอิงตัวเอง (<span class="font-mono-tech">Self-Referencing GluOx / GABAse MEA</span>)<a href="#ref-32" class="cite-link">[32]</a>
+            </p>
+          </div>
+          <span class="formula-pill self-start">4 Sensing Paradigms</span>
+        </div>
+
+        <div id="paradigm-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        <div id="paradigm-detail-box" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5"></div>
+
+        <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[860px]">
+            <thead>
+              <tr class="bg-[#f1f5f9] text-[#0f172a] text-xs border-b border-slate-200">
+                <th data-i18n="m3.xtbl.h1" class="py-3 px-4 font-semibold">กระบวนทัศน์ (Paradigm)</th>
+                <th data-i18n="m3.xtbl.h2" class="py-3 px-4 font-semibold">สารเป้าหมายหลัก (Analytes)</th>
+                <th data-i18n="m3.xtbl.h3" class="py-3 px-4 font-semibold">ความละเอียดเวลา / พื้นที่</th>
+                <th data-i18n="m3.xtbl.h4" class="py-3 px-4 font-semibold">ขีดจำกัดตรวจวัด (LoD)</th>
+                <th data-i18n="m3.xtbl.h5" class="py-3 px-4 font-semibold">กลไกฟิสิกส์และข้อจำกัดหลัก</th>
+                <th data-i18n="m3.xtbl.h6" class="py-3 px-4 font-semibold">การแปลผลสู่คลินิกมนุษย์</th>
+              </tr>
+            </thead>
+            <tbody id="paradigm-table-body" class="divide-y divide-slate-200 text-xs text-[#334155] bg-white"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -674,8 +755,12 @@
               <span class="formula-pill-indigo">BW = 5 kHz</span>
             </div>
             <p data-i18n-html="m4.calc.desc" class="text-xs text-[#64748b] leading-relaxed">
-              อ้างอิงสมการวิเคราะห์ <span class="font-mono-tech text-[#0f172a]">i²<sub>n,rms</sub></span> ของ Hall et al. (2022) ที่รวม Shot Noise จากวงจรสะท้อนกระแส (<span class="font-mono-tech">2q(I<sub>CMR</sub> + I<sub>CC</sub>)</span>) เข้ากับสัญญาณรบกวนแรงดันของ Opamp (<span class="font-mono-tech">v²<sub>n,op</sub></span>) ที่เหนี่ยวนำผ่านความจุ <span class="font-mono-tech">C<sub>dl</sub></span>
+              อ้างอิงสมการวิเคราะห์ <span class="font-mono-tech text-[#0f172a]">i²<sub>n,rms</sub></span> ของ Hall et al. (2022)<a href="#ref-1" class="cite-link">[1]</a> ที่รวม Shot Noise จากวงจรสะท้อนกระแส (<span class="font-mono-tech">2q(I<sub>CMR</sub> + I<sub>CC</sub>)</span>) เข้ากับสัญญาณรบกวนแรงดันของ Opamp (<span class="font-mono-tech">v²<sub>n,op</sub></span>) ที่เหนี่ยวนำผ่านความจุ <span class="font-mono-tech">C<sub>dl</sub></span>
             </p>
+            <div class="eq-card space-y-1">
+              <div data-i18n="m4.eq.title" class="text-[11px] font-medium text-[#64748b]">สมการฟิสิกส์ควบคุม: สเปกตรัมสัญญาณรบกวนกระแสขาเข้าและขีดจำกัดความร้อน</div>
+              <div class="katex-eq" data-display="true" data-tex="i_{n,\mathrm{rms}} = \sqrt{\int_{0}^{\mathrm{BW}}\!\left[2q(I_{\mathrm{CMR}}+I_{\mathrm{CC}}) + v_{n,\mathrm{op}}^2(2\pi f C_{\mathrm{dl}})^2\right]\mathrm{d}f}"></div>
+            </div>
 
             <div class="space-y-3 pt-1">
               <div>
@@ -766,6 +851,20 @@
           </div>
         </div>
       </div>
+
+      <!-- วิศวกรรมระบบอิมแพลนต์ไร้สาย: พลังงาน ความร้อน การตัดสิ่งรบกวน และการหุ้มกันซึม -->
+      <div class="clinical-card p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span data-i18n="m4.sys.tag" class="text-xs font-mono-tech font-medium text-[#0f766e]">Implantable SoC System Co-Design Budgets</span>
+            <h3 data-i18n="m4.sys.title" class="text-base font-bold text-[#0f172a] mt-0.5">วิศวกรรมระบบชิปฝังสมองไร้สาย: พลังงาน ขีดจำกัดความร้อน การตัดสิ่งรบกวนกระตุ้น และการหุ้มกันซึมระดับอะตอม</h3>
+            <p data-i18n="m4.sys.sub" class="text-xs text-[#64748b] mt-0.5">คลิกเลือกแต่ละข้อกำหนดเพื่อตรวจสอบขีดจำกัดความร้อน ISO 14708-3 (&lt; 40 mW/cm²) เทเลเมทรีไร้สาย วงจร Blanking และชั้นเคลือบ ALD Al₂O₃/HfO₂</p>
+          </div>
+          <span class="formula-pill self-start">ISO 14708-3 · ΔT &lt; 1.0 °C</span>
+        </div>
+        <div id="implant-sys-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        <div id="implant-sys-detail" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5"></div>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -816,58 +915,94 @@
             <span class="formula-pill-indigo self-start">ANN: 150 Hidden Neurons · LM</span>
           </div>
 
-          <!-- 1-Click DBS Presets -->
-          <div id="dbs-presets" class="flex flex-wrap gap-1.5">
-            <button type="button" data-freq="100" data-pw="1.0" data-i18n="m5.pre.opt" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Optimal (100 Hz · 1.0 ms)</button>
-            <button type="button" data-freq="40" data-pw="0.5" data-i18n="m5.pre.low" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Sub-Threshold (40 Hz · 0.5 ms)</button>
-            <button type="button" data-freq="180" data-pw="1.75" data-i18n="m5.pre.high" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] bg-white text-[#334155] border border-slate-200 hover:bg-[#f8fafc] transition">Over-Stim (180 Hz · 1.75 ms)</button>
+          <!-- สมการฟิสิกส์ควบคุม โมดูล 5 (KaTeX: Shannon Tissue Safety Boundary) -->
+          <div class="eq-card bg-white space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span data-i18n="m5.eq.title" class="text-[11px] font-semibold text-[#0f172a]">สมการฟิสิกส์ควบคุม: ขอบเขตความปลอดภัยการกระตุ้นไฟฟ้าแบบสมดุลประจุของ Shannon (k &lt; 1.85)</span>
+              <span class="font-mono-tech text-[11px] text-[#0f766e]">Shannon (IEEE TBME 1992)</span>
+            </div>
+            <div class="katex-eq" data-display="true" data-tex="Q_{\mathrm{phase}} = I_{\mathrm{stim}}\cdot t_{\mathrm{pw}}, \qquad D = \frac{Q_{\mathrm{phase}}}{A_{\mathrm{site}}}, \qquad k = \log_{10}\!\left(\frac{D}{\mu\mathrm{C/cm^2}}\right) + \log_{10}\!\left(\frac{Q_{\mathrm{phase}}}{\mu\mathrm{C}}\right) < 1.85"></div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 1-Click DBS Presets & Contact Area Selector -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div id="dbs-presets" class="flex flex-wrap gap-1.5">
+              <button type="button" data-freq="100" data-pw="0.50" data-curr="150" data-i18n="m5.pre.opt" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Optimal Safe (100 Hz · 0.5 ms · 150 µA)</button>
+              <button type="button" data-freq="40" data-pw="0.30" data-curr="80" data-i18n="m5.pre.low" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Sub-Threshold (40 Hz · 0.3 ms · 80 µA)</button>
+              <button type="button" data-freq="180" data-pw="1.75" data-curr="450" data-i18n="m5.pre.high" class="dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Over-Stim / High-k (180 Hz · 1.75 ms · 450 µA)</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="dbs-area-select" data-i18n="m5.exp.areaLbl" class="text-xs font-medium text-[#334155] shrink-0">พื้นที่ขั้วกระตุ้น:</label>
+              <select id="dbs-area-select" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none">
+                <option value="0.002" selected>0.002 cm² (Micro-DBS Ø125 µm)</option>
+                <option value="0.060">0.060 cm² (Clinical Macro Ø1.27 mm)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
               <div class="flex justify-between text-xs font-medium mb-1">
-                <span data-i18n-html="m5.exp.freq" class="text-[#334155]">ความถี่การกระตุ้น <span class="font-mono-tech">Stimulation Frequency</span></span>
+                <span data-i18n-html="m5.exp.freq" class="text-[#334155]">ความถี่การกระตุ้น <span class="font-mono-tech">Frequency</span></span>
                 <span id="dbs-freq-label" class="font-mono-tech font-bold text-[#0f172a]">100 Hz</span>
               </div>
               <input id="dbs-freq-slider" type="range" min="20" max="200" step="5" value="100" class="w-full" />
               <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
                 <span>20 Hz</span>
-                <span data-i18n="m5.exp.freqMid">100 Hz (จุดเหมาะสมทางสรีรวิทยา)</span>
+                <span data-i18n="m5.exp.freqMid">100 Hz (เหมาะสม)</span>
                 <span>200 Hz</span>
               </div>
             </div>
 
             <div>
               <div class="flex justify-between text-xs font-medium mb-1">
-                <span data-i18n-html="m5.exp.pw" class="text-[#334155]">ความกว้างพัลส์กระตุ้น <span class="font-mono-tech">Pulse Width</span></span>
-                <span id="dbs-pw-label" class="font-mono-tech font-bold text-[#0f172a]">1.00 ms</span>
+                <span data-i18n-html="m5.exp.pw" class="text-[#334155]">ความกว้างพัลส์ <span class="font-mono-tech">Pulse Width</span></span>
+                <span id="dbs-pw-label" class="font-mono-tech font-bold text-[#0f172a]">0.50 ms</span>
               </div>
-              <input id="dbs-pw-slider" type="range" min="0.1" max="2.0" step="0.05" value="1.0" class="w-full" />
+              <input id="dbs-pw-slider" type="range" min="0.10" max="2.00" step="0.05" value="0.50" class="w-full" />
               <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
                 <span>0.10 ms</span>
-                <span>1.00 ms</span>
+                <span>0.50 ms</span>
                 <span>2.00 ms</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span data-i18n-html="m5.exp.curr" class="text-[#334155]">กระแสกระตุ้น <span class="font-mono-tech">I<sub>stim</sub></span></span>
+                <span id="dbs-curr-label" class="font-mono-tech font-bold text-[#0f172a]">150 µA</span>
+              </div>
+              <input id="dbs-curr-slider" type="range" min="50" max="800" step="25" value="150" class="w-full" />
+              <div class="flex justify-between font-mono-tech text-[10px] text-[#64748b] mt-0.5">
+                <span>50 µA</span>
+                <span>150 µA</span>
+                <span>800 µA</span>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="bg-white border border-slate-200 rounded-xl p-3.5">
               <div data-i18n-html="m5.exp.o1" class="text-[11px] text-[#64748b]">การหลั่งโดปามีนที่กระตุ้นได้ (<span class="font-mono-tech">Δ[DA]<sub>evoked</sub></span>)</div>
-              <div id="dbs-out-da" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">245 nM</div>
+              <div id="dbs-out-da" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">226 nM</div>
               <div data-i18n="m5.exp.o1s" class="text-[10px] text-[#64748b] mt-0.5">จุดสูงสุดทางสรีรวิทยาที่ ~100 Hz</div>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3.5">
               <div data-i18n="m5.exp.o2" class="text-[11px] text-[#64748b]">อัตราการฟื้นคืนระดับ Tonic Striatum</div>
-              <div id="dbs-out-tonic" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">97.2%</div>
+              <div id="dbs-out-tonic" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">94.8%</div>
               <div data-i18n="m5.exp.o2s" class="text-[10px] text-[#64748b] mt-0.5">เทียบค่าสมดุลปกติ</div>
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3.5">
-              <div data-i18n="m5.exp.o3" class="text-[11px] text-[#64748b]">ประจุต่อเฟส (Charge Density Index)</div>
-              <div id="dbs-out-charge" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">1.00×</div>
-              <div data-i18n="m5.exp.o3s" class="text-[10px] text-[#64748b] mt-0.5">สัดส่วนตามความกว้างพัลส์</div>
+              <div data-i18n="m5.exp.o3" class="text-[11px] text-[#64748b]">ประจุต่อเฟส &amp; ความหนาแน่นประจุ</div>
+              <div id="dbs-out-charge" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-1">75 nC · 37.5 µC/cm²</div>
+              <div data-i18n="m5.exp.o3s" class="text-[10px] text-[#64748b] mt-0.5">Q = I_stim · t_pw, D = Q / A</div>
             </div>
-            <div class="bg-[#f1f5f9] border border-slate-200 rounded-xl p-3.5">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <div data-i18n="m5.exp.o5" class="text-[11px] text-[#0f766e] font-medium">ดัชนีความปลอดภัย Shannon (k &lt; 1.85)</div>
+              <div id="dbs-out-shannon" class="font-mono-tech text-sm font-bold text-[#0f766e] mt-1">k = 0.45 · SAFE</div>
+              <div id="dbs-out-blank" class="font-mono-tech text-[10px] text-[#64748b] mt-0.5">Blank: 2.5 ms (Free: 7.5 ms)</div>
+            </div>
+            <div class="bg-[#f1f5f9] border border-slate-200 rounded-xl p-3.5 col-span-2 lg:col-span-1">
               <div data-i18n="m5.exp.o4" class="text-[11px] text-[#475569]">สถานะประสิทธิภาพพลังงาน (Energy Efficiency)</div>
               <div id="dbs-out-eff" class="font-mono-tech text-sm font-bold text-[#0f172a] mt-1">เหมาะสมสูงสุด (Optimal)</div>
               <div data-i18n="m5.exp.o4s" class="text-[10px] text-[#475569] mt-0.5">หลีกเลี่ยงภาวะกระตุ้นเกินความจำเป็น</div>
@@ -1022,34 +1157,34 @@
 
           <details open class="report-accordion">
             <summary>
-              <h3 data-i18n="m7.s2.h" class="text-sm sm:text-base font-medium text-[#0f172a]">2. เทคนิคทางเคมีไฟฟ้าและความท้าทาย Phasic–Tonic (Electrochemical Modalities)</h3>
+              <h3 data-i18n="m7.s2.h" class="text-sm sm:text-base font-medium text-[#0f172a]">2. เทคนิคทางเคมีไฟฟ้า จลนพลศาสตร์การดูดซับ และความท้าทาย Phasic–Tonic</h3>
               <span class="acc-chevron">▼</span>
             </summary>
-            <p data-i18n="m7.s2.p">เทคนิค Fast-Scan Cyclic Voltammetry (FSCV) กวาดรูปคลื่นศักย์ไฟฟ้าสามเหลี่ยมจาก -0.4 V ถึง +1.3 V vs. Ag/AgCl ด้วยอัตราเร็วมาตรฐาน 400 V/s (ช่วงกวาด 8.5 ms ที่ความถี่ซ้ำ 10 Hz หรือ Duty Cycle 8.5%) ทำให้โดปามีนเกิดออกซิเดชันเป็น Dopamine-o-quinone ที่ ~+0.60 V และรีดักชันกลับที่ ~-0.20 V ตามสมการ Randles–Ševčík (i_p = (2.69×10⁵) n^(3/2) A D^(1/2) C v^(1/2)) อย่างไรก็ตาม ความจุชั้นคู่ไฟฟ้าของขั้วทำงาน (C_dl ≈ 1 nF) ทำให้เกิดกระแสประจุพื้นหลัง I_BG = C_dl·v สูงถึง 400 nA จึงต้องใช้การหักลบพื้นหลัง (Background Subtraction) ซึ่งทำให้สูญเสียข้อมูลระดับพื้นฐานต่อเนื่อง (Tonic Baseline) นักวิจัยจึงพัฒนาเทคนิค M-CSWV (ความละเอียด 10 วินาที วัดค่าฐานโดปามีนใน rat NAcc ได้ 134 ± 32 nM), FSCAV, Rapid-Pulse Voltammetry ร่วมกับ PLSR (RPV-PLSR), Steered FSCV (ลด LoD ลง 39 เท่าเหลือ 0.17 nM) และอนุพันธ์อันดับสอง SDBR เพื่อวัดทั้งสัญญาณฉับพลัน (Phasic) และค่าฐาน (Tonic)</p>
+            <p data-i18n="m7.s2.p">เทคนิค Fast-Scan Cyclic Voltammetry (FSCV) กวาดรูปคลื่นศักย์ไฟฟ้าสามเหลี่ยมจาก -0.4 V ถึง +1.3 V vs. Ag/AgCl ด้วยอัตราเร็วมาตรฐาน 400 V/s (ช่วงกวาด 8.5 ms ที่ความถี่ซ้ำ 10 Hz หรือ Duty Cycle 8.5%) บนขั้ว T-650 CFME ประจุบวกของโดปามีนที่ pH 7.4 จะดูดซับล่วงหน้าบนหมู่ฟังก์ชันออกซิเจนตามไอโซเทอร์ม Langmuir (Bath &amp; Wightman, Anal. Chem. 2000; กระแสดูดซับ i_ads ∝ v¹) ผสานกับกระแสการแพร่ตามสมการ Randles–Ševčík (i_diff ∝ v^(1/2)) ให้เลขชี้กำลังสเกลสมมูล α ≈ 0.80–0.90 ขณะที่การเกิดคราบโปรตีนหรือโพลิเมอร์เกาะผิว (Biofouling) ลดค่าคงที่อัตราถ่ายโอนอิเล็กตรอน k⁰ ตามจลนพลศาสตร์ Butler–Volmer / Nicholson ทำให้ระยะห่างพีค ΔE_p กว้างขึ้นและพื้นที่ดูดซับลดลง อนึ่ง ความจุชั้นคู่ไฟฟ้า (C_dl ≈ 1 nF) สร้างกระแสประจุพื้นหลัง I_BG = C_dl·v สูงถึง 400 nA จึงต้องหักลบพื้นหลังและพัฒนาเทคนิค M-CSWV (ความละเอียด 10 วินาที วัดค่าฐานโดปามีนใน rat NAcc ได้ 134 ± 32 nM), FSCAV, RPV-PLSR, Steered FSCV (LoD 0.17 nM) และ SDBR เพื่อวัดทั้งสัญญาณฉับพลัน (Phasic) และค่าฐาน (Tonic)</p>
           </details>
 
           <details open class="report-accordion">
             <summary>
-              <h3 data-i18n="m7.s3.h" class="text-sm sm:text-base font-medium text-[#0f172a]">3. วัสดุขั้วไฟฟ้าขั้นสูงและกลศาสตร์แบบยืดหยุ่น (Nanomaterials &amp; Flexible Mechanics)</h3>
+              <h3 data-i18n="m7.s3.h" class="text-sm sm:text-base font-medium text-[#0f172a]">3. วัสดุนาโน กลศาสตร์ยืดหยุ่น และการตรวจวัดข้ามกระบวนทัศน์ (Optical, Aptamer-FET, Enzymatic)</h3>
               <span class="acc-chevron">▼</span>
             </summary>
-            <p data-i18n="m7.s3.p">ขั้วไฟฟ้าเส้นใยคาร์บอนเปลือยมีความเปราะหักง่าย เกิดการอุดตันบนพื้นผิว (Biofouling) จากเซโรโทนิน (5-HT) และโปรตีน รวมถึงถูกกัดกร่อนเมื่อกวาดศักย์เกิน +1.3 V การดัดแปรผิวด้วยวัสดุนาโนช่วยยกระดับประสิทธิภาพอย่างก้าวกระโดด เช่น คอมโพสิต PEDOT-CNT ร่วมกับ SWV ลดขีดจำกัดการตรวจวัด (LoD) ของโดปามีนเหลือ 2.03 ± 0.09 nM เส้นใย PEI-CNT ให้ค่า LoD 5.0 nM และหัวตรวจ µIP-CFM ให้ค่า LoD 5.7 nM พร้อมเสถียรภาพในสมองยาวนานกว่า 1 ปี การเคลือบ PEDOT:Nafion เพิ่มความไวเป็น 46 ± 13 nA/µM และคัดแยกสารรบกวน Ascorbic Acid ได้สูงถึง 1540 ± 150 เท่า ขณะที่ชั้นเพชร B-NCD (หนา 1 µm เกรน 50 nm) ช่วยป้องกันการกัดกร่อน ด้านกลศาสตร์ การเปลี่ยนฐานรองจากซิลิคอน (&gt;100 GPa) เป็นพอลิเมอร์ยืดหยุ่น (PDMS 1.9 MPa, SEBS NeuroString, Polyimide, Parylene-C) ร่วมกับตัวช่วยสอดใส่ที่ละลายน้ำได้ (Pullulan) หรือเส้นใย fGCFs ช่วยลดความไม่เข้ากันเชิงกลกับเนื้อเยื่อสมอง (&lt;30 kPa) และลดการเกิดแผลเป็นเกลีย</p>
+            <p data-i18n="m7.s3.p">การดัดแปรผิวเส้นใยคาร์บอนด้วยวัสดุนาโนช่วยลดขีดจำกัดการตรวจวัดและต้านการอุดตัน เช่น PEDOT-CNT ร่วมกับ SWV (LoD 2.03 ± 0.09 nM), PEI-CNT (5.0 nM), µIP-CFM (5.7 nM เสถียรกว่า 1 ปี), PEDOT:Nafion (46 ± 13 nA/µM คัดแยก Ascorbic Acid 1540 เท่า) และเพชร B-NCD ร่วมกับฐานรองพอลิเมอร์ยืดหยุ่น (PDMS 1.9 MPa, SEBS NeuroString, Polyimide) ที่ลดความต่าง Young's Modulus กับเนื้อเยื่อสมอง (&lt;30 kPa) เมื่อเปรียบเทียบข้ามกระบวนทัศน์ เซนเซอร์แสงพันธุกรรม (GRAB_DA และ dLight1) ให้ความจำเพาะระดับซินแนปส์และปลอดสิ่งรบกวนไฟฟ้าแต่ติดข้อจำกัดไวรัสพาหะ AAV ในมนุษย์ ส่วน Stem-Loop Aptamer-FET (Nakatsuka et al., Science 2018) อาศัยการพับตัวของสาย DNA ภายในความยาวคัดกรองดีบาย (λ_D ≈ 0.7 nm ใน 1× PBS) ทำค่า LoD ระดับเฟมโตโมลาร์ ขณะที่สารไม่ไวต่อรีดอกซ์อย่าง L-Glutamate, GABA และ Acetylcholine ต้องอาศัยขั้วไฟฟ้าเอนไซม์อ้างอิงตัวเอง (Self-Referencing GluOx/GABAse Pt-MEA เคลือบ mPD/Nafion; Burmeister &amp; Gerhardt 2001) เพื่อแปลงเป็น H₂O₂ ที่วัดได้ที่ +0.7 V</p>
           </details>
 
           <details open class="report-accordion">
             <summary>
-              <h3 data-i18n="m7.s4.h" class="text-sm sm:text-base font-medium text-[#0f172a]">4. สถาปัตยกรรมวงจร CMOS Potentiostat และตัวขยายสัญญาณส่วนหน้า (Low-Noise CMOS AFEs)</h3>
+              <h3 data-i18n="m7.s4.h" class="text-sm sm:text-base font-medium text-[#0f172a]">4. สถาปัตยกรรมวงจร CMOS Potentiostat และงบประมาณระบบชิปฝังสมองไร้สาย</h3>
               <span class="acc-chevron">▼</span>
             </summary>
-            <p data-i18n="m7.s4.p">การออกแบบวงจร CMOS Potentiostat ต้องจัดการสมดุลระหว่างสัญญาณรบกวน พิสัยไดนามิก กำลังงาน และพื้นที่ซิลิคอน วงจรของ Hall et al. (IEEE TBioCAS 2022) บนเทคโนโลยี 0.18 µm CMOS ใช้สถาปัตยกรรม 2-Electrode Pseudo-Differential Class-AB Common-Mode Rejection (CMR) ร่วมกับ Regulated Current Conveyor และตัวแปลง 1st-Order I-ΔΣ ADC (ใช้เทคนิค DEM และ Chopping) สามารถหักล้างกระแสพื้นหลังได้สูงสุด 290 nA_pp ทำสัญญาณรบกวนขาเข้าได้ 26.5 pArms (วงจรเปิด) และ 39.2 pArms (ต่อโหลดขั้วไฟฟ้า 1 nF) ที่แบนด์วิดท์ 5 kHz คิดเป็น Effective Dynamic Range 83 dB ด้วยกำลังงานเฉลี่ยเพียง 3.74 µW เมื่อทำงานแบบ Duty-Cycled ส่วนอาร์เรย์ 128-Ch Programmable R-TIA ใช้ตัวต้านทาน n-well ความหนาแน่นสูงบรรจุได้ 128 ช่องในพื้นที่ 2.25 mm² (0.0176 mm²/ช่อง, สัญญาณรบกวน 220 pArms)</p>
+            <p data-i18n="m7.s4.p">วงจรของ Hall et al. (IEEE TBioCAS 2022) บนเทคโนโลยี 0.18 µm CMOS ใช้สถาปัตยกรรม 2-Electrode Pseudo-Differential Class-AB CMR ร่วมกับ Regulated Current Conveyor และตัวแปลง 1st-Order I-ΔΣ ADC หักล้างกระแสพื้นหลังได้ 290 nA_pp ทำสัญญาณรบกวนขาเข้า 26.5 pArms (วงจรเปิด) และ 39.2 pArms (โหลด 1 nF, BW 5 kHz) คิดเป็น Effective Dynamic Range 83 dB ที่กำลังงานเฉลี่ย 3.74 µW ส่วนอาร์เรย์ 128-Ch R-TIA บรรจุ 128 ช่องในพื้นที่ 2.25 mm² (220 pArms) ในระดับระบบฝังในสมอง ชิปต้องทำงานภายใต้ขีดจำกัดความร้อน ISO 14708-3 (ΔT &lt; 1.0 °C หรือฟลักซ์ความร้อน &lt; 40 mW/cm²) รับพลังงานไร้สายผ่านสนามเหนี่ยวนำ 13.56 MHz หรือคลื่นอัลตราซาวนด์ 1.8 MHz สำหรับสมองส่วนลึก ใช้สวิตช์ Blanking ตัดอินพุต TIA ช่วงสั้น 2–5 ms ขณะส่งพัลส์กระตุ้น และหุ้มกันซึมระยะยาวด้วยฟิล์มบางระดับอะตอม ALD Al₂O₃/HfO₂ ควบคู่กับ Parylene-C</p>
           </details>
 
           <details open class="report-accordion">
             <summary>
-              <h3 data-i18n="m7.s5.h" class="text-sm sm:text-base font-medium text-[#0f172a]">5. Chemometrics การประยุกต์ใช้ทางคลินิก และระบบ Closed-Loop DBS</h3>
+              <h3 data-i18n="m7.s5.h" class="text-sm sm:text-base font-medium text-[#0f172a]">5. Chemometrics การประยุกต์ใช้ทางคลินิก ระบบ Closed-Loop DBS และเกณฑ์ความปลอดภัย Shannon</h3>
               <span class="acc-chevron">▼</span>
             </summary>
-            <p data-i18n="m7.s5.p">การวิเคราะห์องค์ประกอบหลัก (PCR พร้อม Malinowski's F-test), PLSR, Elastic Net และโครงข่ายประสาทเทียมเชิงลึก (1D-CNN, LSTM และ Physics-Informed Neural Networks: PINNs) ช่วยแยกความเข้มข้นของโดปามีนและเซโรโทนินออกจากสัญญาณ pH และการเลื่อนของขั้วอ้างอิงได้อย่างแม่นยำ ในการศึกษาทางคลินิก การกระตุ้น STN-DBS ช่วยเพิ่มระดับ Tonic Dopamine ในโรคพาร์กินสัน ส่วนในงานวิจัยการเสพติด โคเคนเพิ่มทั้ง Phasic DA (2.4 เท่า) และ Tonic DA (1.9 เท่า) ขณะที่เฟนทานิลและออกซิโคโดนปรับเปลี่ยนระดับ Tonic เป็นหลัก สำหรับการผ่าตัดในมนุษย์ขณะตื่นของ Kishida, Montague และ Lee พบว่าโดปามีนระดับต่ำกว่าวินาทีใน Striatum เข้ารหัสทั้ง Actual และ Counterfactual Reward Prediction Errors สุดท้าย ระบบ Closed-Loop DBS เชื่อมต่อวงจรตรวจวัดเข้ากับตัวกรอง Butterworth 100 Hz และโครงข่ายประสาทเทียม ANN (150 Hidden Neurons, Levenberg–Marquardt) เพื่อปรับความถี่ (~100 Hz) และความกว้างพัลส์ (0.1–2.0 ms) แบบอัตโนมัติ</p>
+            <p data-i18n="m7.s5.p">การวิเคราะห์ PCR (Malinowski's F-test), PLSR, Elastic Net และโครงข่ายประสาทเทียมเชิงลึก (1D-CNN, LSTM, PINNs) แยกโดปามีนและเซโรโทนินออกจากสัญญาณ pH และการเลื่อนของขั้วอ้างอิงได้อย่างแม่นยำ ในคลินิก STN-DBS เพิ่มระดับ Tonic Dopamine ในโรคพาร์กินสัน โคเคนเพิ่มทั้ง Phasic DA (2.4 เท่า) และ Tonic DA (1.9 เท่า) ส่วนเฟนทานิลและออกซิโคโดนปรับระดับ Tonic เป็นหลัก และงานผ่าตัดในมนุษย์ขณะตื่นของ Kishida, Montague และ Lee ยืนยันว่าโดปามีนระดับเสี้ยววินาทีใน Striatum เข้ารหัสทั้ง Actual และ Counterfactual Reward Prediction Errors ระบบ Closed-Loop DBS เชื่อมต่อการวัด 10 Hz FSCV เข้ากับตัวกรอง Butterworth 100 Hz และโครงข่าย ANN (150 Hidden Neurons, Levenberg–Marquardt) เพื่อปรับความถี่ (~100 Hz) ความกว้างพัลส์ และกระแสกระตุ้นแบบอัตโนมัติ โดยต้องควบคุมประจุต่อเฟส Q และความหนาแน่นประจุ D ให้อยู่ภายใต้ขอบเขตความปลอดภัยของเนื้อเยื่อตามเกณฑ์ Shannon (k = log₁₀(D) + log₁₀(Q) &lt; 1.85; IEEE TBME 1992)</p>
           </details>
 
           <details open class="report-accordion">
@@ -1065,12 +1200,12 @@
               <h3 data-i18n="m7.meth.h" class="text-sm sm:text-base font-medium text-[#0f172a]">7. ระเบียบวิธี ขอบเขต และข้อจำกัดของแบบจำลอง (Methodology, Scope &amp; Limitations)</h3>
               <span class="acc-chevron">▼</span>
             </summary>
-            <p data-i18n="m7.meth.p">ข้อมูลตัวเลขในหน้าเว็บนี้สังเคราะห์จากเอกสารวิจัยที่ผ่านการตรวจสอบโดยผู้ทรงคุณวุฒิ (Peer-Reviewed Literature) ระหว่างปี 2005–2026 สำหรับเครื่องจำลองเชิงโต้ตอบทั้ง 3 ส่วน (FSCV Physics Simulator ในโมดูล 2, ตัวคำนวณสัญญาณรบกวน Hall et al. ในโมดูล 4 และตัวสำรวจพารามิเตอร์ DBS ANN ในโมดูล 5) ใช้สมการทางฟิสิกส์เชิงวิเคราะห์และแบบจำลองเชิงปรากฏการณ์วิทยาที่ปรับเทียบค่าพารามิเตอร์จากงานวิจัยอ้างอิงเพื่อวัตถุประสงค์ทางการศึกษาและเปรียบเทียบเชิงวิศวกรรมเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยหรือกำหนดพารามิเตอร์ทางการแพทย์ในผู้ป่วยจริง</p>
+            <p data-i18n="m7.meth.p">ข้อมูลตัวเลขในหน้าเว็บนี้สังเคราะห์จากเอกสารวิจัยปฐมภูมิที่ผ่านการตรวจสอบโดยผู้ทรงคุณวุฒิ (Peer-Reviewed Literature, 1992–2026) จำนวน 33 รายการ สำหรับเครื่องจำลองเชิงโต้ตอบทั้ง 3 ส่วน (FSCV Langmuir + Butler–Volmer Simulator ในโมดูล 2, ตัวคำนวณสัญญาณรบกวน Hall et al. ในโมดูล 4 และตัวสำรวจพารามิเตอร์ DBS ANN + Shannon Safety ในโมดูล 5) ใช้สมการทางฟิสิกส์เชิงวิเคราะห์และแบบจำลองเชิงปรากฏการณ์วิทยาที่ปรับเทียบค่าพารามิเตอร์จากงานวิจัยอ้างอิงเพื่อวัตถุประสงค์ทางการศึกษาและเปรียบเทียบเชิงวิศวกรรมเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยหรือกำหนดพารามิเตอร์ทางการแพทย์ในผู้ป่วยจริง</p>
           </details>
 
           <details open class="report-accordion">
             <summary>
-              <h3 data-i18n="m7.ref.h" class="text-sm sm:text-base font-medium text-[#0f172a]">8. เอกสารอ้างอิงและงานวิจัยปฐมภูมิ (Primary References &amp; Literature — 27 Citations)</h3>
+              <h3 data-i18n="m7.ref.h" class="text-sm sm:text-base font-medium text-[#0f172a]">8. เอกสารอ้างอิงและงานวิจัยปฐมภูมิ (Primary References &amp; Literature — 33 Citations)</h3>
               <span class="acc-chevron">▼</span>
             </summary>
             <div class="mt-3 pt-3 border-t border-slate-200 space-y-4 text-xs sm:text-sm">
@@ -1121,6 +1256,17 @@
                   <li id="ref-27"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6710388/" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Neurochemical Closed-Loop Neuromodulation &amp; Adaptive DBS Review — PMC6710388</a></li>
                 </ol>
               </div>
+              <div>
+                <div class="font-medium text-[#0f172a] mb-1.5">Adsorption Kinetics, Cross-Paradigm Biosensors (Optical / Aptamer-FET / Enzymatic) &amp; Stimulation Safety</div>
+                <ol start="28" class="list-decimal pl-5 space-y-1">
+                  <li id="ref-28"><a href="https://doi.org/10.1021/ac000849y" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Bath, Michael, Trafton, Joseph, Runnels &amp; Wightman (Analytical Chemistry, 2000) — Subsecond Adsorption and Desorption of Dopamine at Carbon-Fiber Microelectrodes</a></li>
+                  <li id="ref-29"><a href="https://doi.org/10.1126/science.aao6750" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Nakatsuka, Yang, Weiss, Stojanović &amp; Andrews et al. (Science, 2018) — Aptamer–Field-Effect Transistors Overcome Debye Length Limitations for Small-Molecule Sensing</a></li>
+                  <li id="ref-30"><a href="https://doi.org/10.1016/j.cell.2018.06.042" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Sun, Zeng, Jing, Li et al. (Cell, 2018) — Genetically Encoded Fluorescent Sensor GRAB_DA Enables Rapid and Specific Dopamine Detection</a></li>
+                  <li id="ref-31"><a href="https://doi.org/10.1126/science.aat4422" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Patriarchi, Cho, Merten, Tian et al. (Science, 2018) — Ultrafast Neuronal Imaging of Dopamine Dynamics with Designed dLight1 Sensors</a></li>
+                  <li id="ref-32"><a href="https://doi.org/10.1021/ac0010429" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Burmeister &amp; Gerhardt (Analytical Chemistry, 2001) — Self-Referencing Ceramic-Based Multisite Microelectrodes for L-Glutamate &amp; Non-Electroactive Analytes</a></li>
+                  <li id="ref-33"><a href="https://doi.org/10.1109/10.126616" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Shannon, R. V. (IEEE Transactions on Biomedical Engineering, 1992) — A Model of Safe Levels for Electrical Stimulation (k &lt; 1.85 Boundary)</a></li>
+                </ol>
+              </div>
             </div>
           </details>
         </article>
@@ -1140,7 +1286,7 @@
                 โมดูลที่ 8 · ฮาร์ดแวร์ต้นแบบ NeuroStat-USB v1.0 &amp; WebSerial Studio (~$77)
               </span>
               <span id="ws-status-badge" class="px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-xs font-medium">
-                ⚪ Standby (Disconnected)
+                ○ Standby (Disconnected)
               </span>
             </div>
             <h2 data-i18n="m8.title" class="text-xl sm:text-2xl font-bold text-[#0f172a] leading-snug">

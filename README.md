@@ -1,9 +1,9 @@
 # Implantable Neurochemical Biosensors & CMOS AFE Dashboard
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0d9488?style=for-the-badge&logo=github)](https://qauzrck.github.io/Implantable-Neurochemical-Biosensors-MEAs/)
-[![Language](https://img.shields.io/badge/Bilingual-Thai_%2F_English-0284c7?style=for-the-badge)](https://qauzrck.github.io/Implantable-Neurochemical-Biosensors-MEAs/?lang=en)
-[![Stack](https://img.shields.io/badge/Stack-HTML5_·_Tailwind_·_Chart.js-4f46e5?style=for-the-badge)](#project-structure)
-[![License: MIT](https://img.shields.io/badge/License-MIT-d97706?style=for-the-badge)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0f766e?style=for-the-badge&logo=github)](https://qauzrck.github.io/Implantable-Neurochemical-Biosensors-MEAs/)
+[![Language](https://img.shields.io/badge/Bilingual-Thai_%2F_English-0f172a?style=for-the-badge)](https://qauzrck.github.io/Implantable-Neurochemical-Biosensors-MEAs/?lang=en)
+[![Stack](https://img.shields.io/badge/Stack-HTML5_·_Tailwind_·_Chart.js_·_KaTeX-334155?style=for-the-badge)](#project-structure)
+[![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=for-the-badge)](LICENSE)
 
 An interactive, bilingual (**Thai / English**) biomedical & electrical engineering synthesis dashboard exploring **implantable electrochemical biosensors**, **low-noise CMOS potentiostats**, **chemometric/AI decoders**, and **closed-loop Deep Brain Stimulation (DBS)** for real-time neurotransmitter monitoring.
 
@@ -31,20 +31,20 @@ An interactive, bilingual (**Thai / English**) biomedical & electrical engineeri
 | :--- | :--- | :--- |
 | **0. Start Here (Intro)** | Plain-language guide with visual analogies | 4-question beginner overview & 4-step visual story (`assets/how-it-works-steps.jpg`) |
 | **1. Overview & Bottlenecks** | System co-design & translational barriers | Interactive SVG signal-chain diagram & 4-pillar bottleneck explorer |
-| **2. FSCV Physics** | Phasic vs. Tonic electrochemistry | Real-time **FSCV Physics Simulator** (`Scan Rate`, `C_dl`, `[DA]`), 1-click presets, & 7-modality filterable table |
-| **3. Electrode Materials** | Nanomaterials & compliant mechanics | `LoD` vs. `Sensitivity` benchmark chart, Young's modulus log comparison, & 7-material inspector |
-| **4. CMOS AFE** | Low-noise potentiostat architectures | Log-scale Noise vs. Area bubble plot, **Hall et al. Noise Calculator**, topology selector, & 6-chip table |
-| **5. Clinical & DBS** | Chemometrics, disease models & closed-loop DBS | 4 clinical domain tabs, 5-stage DBS pipeline, & **Stimulus Parameter Explorer** |
+| **2. FSCV Physics** | Mixed adsorption/diffusion & Phasic–Tonic | **Langmuir + Randles–Ševčík + Butler–Volmer Fouling (`k⁰`) Simulator**, KaTeX equations, & 7-modality table |
+| **3. Electrode Materials** | Nanomaterials & cross-paradigm sensing | `LoD`/`Sensitivity` chart, Young's modulus log bars, 7-material inspector, & **`FSCV` vs. `GRAB_DA`/`dLight1` vs. `Aptamer-FET` vs. `GluOx` Matrix** |
+| **4. CMOS AFE** | Low-noise potentiostats & implant budgets | Noise vs. Area plot, **Hall et al. PSD Noise Calculator**, 6-chip table, & **Wireless / ISO 14708-3 Thermal / Blanking / ALD Hermeticity Budgets** |
+| **5. Clinical & DBS** | Chemometrics, disease models & safe DBS | 4 clinical domain tabs, 5-stage DBS pipeline, & **ANN Stimulus + Shannon Charge-Safety (`k < 1.85`) & Blanking Explorer** |
 | **6. Real-World (IRL)** | Clinical & industrial translation | 6-scenario IRL deployment explorer & legacy vs. modern readiness table |
-| **7. Research Report** | Complete technical synthesis | Collapsible accordion report with **Expand/Collapse All**, **Copy**, and **Print / PDF** export |
+| **7. Research Report** | Complete technical synthesis (33 Citations) | Collapsible accordion report with **Expand/Collapse All**, **BibTeX**, **Copy**, and **Print / PDF** export |
 | **8. USB FSCV Hardware** | **NeuroStat-USB v1.0** (`~$77` 4-layer PCB) | **Live Chrome/Edge WebSerial Studio**, `10 Hz` Virtual Loopback, `DAC-B` Analog Background Sub, & rolling **FSCV False-Color Plot** |
 
 ---
 
 ## Features & UX
 
-- **Bilingual Thai / English Switcher (`🇹🇭 ไทย` / `🇺🇸 EN`)** with `localStorage` persistence and `?lang=en` / `?lang=th` URL support.
-- **Light / Dark Mode Toggle (`🌙` / `☀️`)** that dynamically updates card surfaces, typography, SVG diagrams, and all 5 Chart.js visualizations.
+- **Bilingual Thai / English Switcher (`TH ไทย` / `EN`)** with `localStorage` persistence and `?lang=en` / `?lang=th` URL support.
+- **Light / Dark Mode Toggle** that dynamically updates card surfaces, KaTeX governing physics equations, SVG diagrams, and all Chart.js visualizations in a calm monochrome + single deep-teal editorial palette.
 - **Comfort Reading & Navigation**: Slim `Prompt` + `Inter` + `JetBrains Mono` typography, reading progress bar, Scroll-Spy active navigation pills, and Back-to-Top button.
 
 ---
@@ -132,6 +132,14 @@ Or using **VS Code Live Server** (`Right-click index.html` → `Open with Live S
 - **Oxycodone N-MCSWV & MAVEN** — [Tonic & Phasic Serotonin in Rat NAcc — PMC13110376](https://pmc.ncbi.nlm.nih.gov/articles/PMC13110376/)
 - **Grahn et al. (2014)** — [Closed-Loop DBS via Dopamine FSCV & Levenberg–Marquardt ANN — PMC4070176](https://pmc.ncbi.nlm.nih.gov/articles/PMC4070176/)
 - **Adaptive Neuromodulation Review** — [Neurochemical Closed-Loop Neuromodulation — PMC6710388](https://pmc.ncbi.nlm.nih.gov/articles/PMC6710388/)
+
+### Adsorption Kinetics, Cross-Paradigm Biosensors (Optical / Aptamer-FET / Enzymatic) & Stimulation Safety
+- **Bath, Michael & Wightman et al. (Analytical Chemistry, 2000)** — [Subsecond Adsorption and Desorption of Dopamine at Carbon-Fiber Microelectrodes](https://doi.org/10.1021/ac000849y)
+- **Nakatsuka, Yang, Weiss, Stojanović & Andrews et al. (Science, 2018)** — [Aptamer–Field-Effect Transistors Overcome Debye Length Limitations for Small-Molecule Sensing](https://doi.org/10.1126/science.aao6750)
+- **Sun, Zeng, Jing & Li et al. (Cell, 2018)** — [Genetically Encoded Fluorescent Sensor GRAB_DA Enables Rapid and Specific Dopamine Detection](https://doi.org/10.1016/j.cell.2018.06.042)
+- **Patriarchi, Cho, Merten & Tian et al. (Science, 2018)** — [Ultrafast Neuronal Imaging of Dopamine Dynamics with Designed dLight1 Sensors](https://doi.org/10.1126/science.aat4422)
+- **Burmeister & Gerhardt (Analytical Chemistry, 2001)** — [Self-Referencing Ceramic-Based Multisite Microelectrodes for L-Glutamate & Non-Electroactive Analytes](https://doi.org/10.1021/ac0010429)
+- **Shannon, R. V. (IEEE Transactions on Biomedical Engineering, 1992)** — [A Model of Safe Levels for Electrical Stimulation (`k < 1.85`)](https://doi.org/10.1109/10.126616)
 
 ---
 

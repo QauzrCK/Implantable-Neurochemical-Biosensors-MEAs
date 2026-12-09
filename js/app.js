@@ -2,6 +2,18 @@
 // Main Application Logic: Modules 1–7, Chart.js, Scroll-Spy & UX Controls
 // =========================================================================
 
+function renderAllKatex() {
+  if (!window.katex) return;
+  document.querySelectorAll('.katex-eq[data-tex]').forEach(el => {
+    const tex = el.getAttribute('data-tex');
+    if (!tex) return;
+    window.katex.render(tex, el, {
+      displayMode: el.getAttribute('data-display') === 'true',
+      throwOnError: false
+    });
+  });
+}
+
 function applyChartTheme(chart, c) {
   if (!chart) return;
   if (chart.options.plugins?.legend?.labels) {
@@ -82,15 +94,35 @@ function initBottlenecksModule() {
 let fscvRawChart = null;
 let fscvSubChart = null;
 
-function computeFscvWaveforms(scanRate, cdl, conc) {
-  const steps = 120;
+function computeFscvWaveforms(scanRate, cdl, conc, k0 = 0.035) {
+  const steps = 140;
   const sweepLabels = [];
   const bgSeries = [];
   const totalSeries = [];
   const cvLoopPoints = [];
 
-  const peakOx = 13.0 * (conc / 1000.0) * Math.sqrt(scanRate / 400.0);
-  const peakRed = -0.62 * peakOx;
+  // Mixed Langmuir Adsorption (∝ v^1) + Randles-Sevcik Diffusion (∝ v^0.5) [Bath & Wightman, Anal. Chem. 2000]
+  const cleanliness = Math.pow(Math.min(1.15, k0 / 0.035), 0.55);
+  const langmuirNorm = (conc / (2800.0 + conc)) / (1000.0 / 3800.0);
+  const iAdsRaw = 9.8 * langmuirNorm * (scanRate / 400.0) * cleanliness;
+  const iDiffRaw = 3.7 * (conc / 1000.0) * Math.sqrt(scanRate / 400.0);
+
+  // Quasi-reversible Butler-Volmer / Nicholson dimensionless parameter ψ = k^0 / sqrt(π D n F v / RT)
+  const psi = Math.max(1e-4, k0) / (0.03755 * Math.sqrt(scanRate));
+  const deltaEpV = 0.0295 + 0.118 * Math.log(1.0 + 24.0 / psi);
+  const eFormal = 0.21;
+  const epa = eFormal + 0.50 * deltaEpV;
+  const epc = eFormal - 0.50 * deltaEpV;
+
+  // Kinetic peak broadening & amplitude attenuation under biofouling (low k^0)
+  const widenFactor = 1.0 + 0.55 * Math.max(0, deltaEpV - 0.767);
+  const sigmaOx = 0.145 * widenFactor;
+  const sigmaRed = 0.165 * widenFactor;
+
+  const peakOx = (iAdsRaw + iDiffRaw) / Math.pow(widenFactor, 0.75);
+  const peakRed = -(0.62 / Math.pow(widenFactor, 0.25)) * peakOx;
+  const adsFraction = (iAdsRaw + iDiffRaw) > 0 ? iAdsRaw / (iAdsRaw + iDiffRaw) : 0.5;
+  const alphaExp = 0.5 + 0.5 * adsFraction;
   const ibgNominal = cdl * scanRate;
 
   for (let i = 0; i <= steps; i++) {
@@ -108,9 +140,9 @@ function computeFscvWaveforms(scanRate, cdl, conc) {
 
     let iFaradaic = 0;
     if (direction === 1) {
-      iFaradaic = peakOx * Math.exp(-Math.pow((potential - 0.60) / 0.16, 2));
+      iFaradaic = peakOx * Math.exp(-Math.pow((potential - epa) / sigmaOx, 2));
     } else {
-      iFaradaic = peakRed * Math.exp(-Math.pow((potential - (-0.20)) / 0.18, 2));
+      iFaradaic = peakRed * Math.exp(-Math.pow((potential - epc) / sigmaRed, 2));
     }
 
     const rcTurn = direction === 1
@@ -126,13 +158,26 @@ function computeFscvWaveforms(scanRate, cdl, conc) {
     });
   }
 
-  return { sweepLabels, bgSeries, totalSeries, cvLoopPoints, peakOx, ibgNominal };
+  return {
+    sweepLabels,
+    bgSeries,
+    totalSeries,
+    cvLoopPoints,
+    peakOx,
+    ibgNominal,
+    deltaEpMv: deltaEpV * 1000.0,
+    epa,
+    epc,
+    adsFraction,
+    alphaExp
+  };
 }
 
 function initFscvSimulatorModule() {
   const sliderRate = document.getElementById('input-scan-rate');
   const sliderCdl = document.getElementById('input-cdl');
   const sliderConc = document.getElementById('input-conc');
+  const sliderK0 = document.getElementById('input-k0');
   const c = getChartThemeColors();
 
   const ctxRaw = document.getElementById('fscvRawChart').getContext('2d');
@@ -144,8 +189,8 @@ function initFscvSimulatorModule() {
         {
           label: '',
           data: [],
-          borderColor: '#0284c7',
-          backgroundColor: 'rgba(2, 132, 199, 0.10)',
+          borderColor: c.inkTrace,
+          backgroundColor: c.inkFill,
           borderWidth: 2.2,
           pointRadius: 0,
           fill: true,
@@ -154,7 +199,7 @@ function initFscvSimulatorModule() {
         {
           label: '',
           data: [],
-          borderColor: '#d97706',
+          borderColor: c.mutedTrace,
           borderDash: [5, 4],
           borderWidth: 1.8,
           pointRadius: 0,
@@ -206,8 +251,8 @@ function initFscvSimulatorModule() {
       datasets: [{
         label: '',
         data: [],
-        borderColor: '#0d9488',
-        backgroundColor: 'rgba(13, 148, 136, 0.14)',
+        borderColor: c.tealTrace,
+        backgroundColor: c.tealFill,
         borderWidth: 2.5,
         showLine: true,
         pointRadius: 0,
@@ -259,12 +304,16 @@ function initFscvSimulatorModule() {
     const rate = Number(sliderRate.value);
     const cdl = Number(sliderCdl.value);
     const conc = Number(sliderConc.value);
+    const k0 = sliderK0 ? Number(sliderK0.value) : 0.035;
 
     document.getElementById('label-scan-rate').textContent = `${rate} V/s`;
     document.getElementById('label-cdl').textContent = `${cdl.toFixed(1)} nF`;
     document.getElementById('label-conc').textContent = `${conc} nM`;
+    if (sliderK0) {
+      document.getElementById('label-k0').textContent = `${k0.toFixed(3)} cm/s`;
+    }
 
-    const res = computeFscvWaveforms(rate, cdl, conc);
+    const res = computeFscvWaveforms(rate, cdl, conc, k0);
     const sbr = res.ibgNominal > 0 ? (res.peakOx / res.ibgNominal) * 100 : 0;
     const activeSweepMs = (3.4 / rate) * 1000;
     const dutyCyclePct = (activeSweepMs / 100.0) * 100;
@@ -274,6 +323,15 @@ function initFscvSimulatorModule() {
     document.getElementById('metric-ibg').textContent = `${res.ibgNominal.toFixed(1)} nA`;
     document.getElementById('metric-ip').textContent = `${res.peakOx.toFixed(2)} nA`;
     document.getElementById('metric-sbr').textContent = `${sbr.toFixed(2)}%`;
+
+    const depEl = document.getElementById('metric-dep');
+    if (depEl) {
+      depEl.textContent = `${Math.round(res.deltaEpMv)} mV (+${res.epa.toFixed(2)}/${res.epc.toFixed(2)}V)`;
+    }
+    const alphaEl = document.getElementById('metric-alpha');
+    if (alphaEl) {
+      alphaEl.textContent = `α=${res.alphaExp.toFixed(2)} (${Math.round(res.adsFraction * 100)}% Ads)`;
+    }
 
     fscvRawChart.data.labels = res.sweepLabels;
     fscvRawChart.data.datasets[0].data = res.totalSeries;
@@ -285,7 +343,7 @@ function initFscvSimulatorModule() {
     fscvRawChart.update();
 
     fscvSubChart.data.datasets[0].data = res.cvLoopPoints;
-    fscvSubChart.data.datasets[0].label = t('CV หลังหักพื้นหลัง (Dopamine Redox Loop)', 'Background-Subtracted CV (Dopamine Redox Loop)');
+    fscvSubChart.data.datasets[0].label = t('CV หลังหักพื้นหลัง (Langmuir Ads + Diffusion + k⁰)', 'Background-Subtracted CV (Langmuir Ads + Diffusion + k⁰)');
     fscvSubChart.options.scales.x.title.text = t('ศักย์ไฟฟ้าเทียบกับ Ag/AgCl (V)', 'Potential vs. Ag/AgCl (V)');
     fscvSubChart.options.scales.y.title.text = t('กระแสฟาราเดอิกสุทธิ I_redox (nA)', 'Net Faradaic Current I_redox (nA)');
     fscvSubChart.update();
@@ -294,6 +352,7 @@ function initFscvSimulatorModule() {
   sliderRate.addEventListener('input', updateSimulator);
   sliderCdl.addEventListener('input', updateSimulator);
   sliderConc.addEventListener('input', updateSimulator);
+  if (sliderK0) sliderK0.addEventListener('input', updateSimulator);
 
   const fscvPresetBtns = document.querySelectorAll('.fscv-preset-btn');
   fscvPresetBtns.forEach(btn => {
@@ -301,10 +360,13 @@ function initFscvSimulatorModule() {
       sliderRate.value = btn.getAttribute('data-rate');
       sliderCdl.value = btn.getAttribute('data-cdl');
       sliderConc.value = btn.getAttribute('data-conc');
+      if (sliderK0 && btn.hasAttribute('data-k0')) {
+        sliderK0.value = btn.getAttribute('data-k0');
+      }
       fscvPresetBtns.forEach(b => {
         b.className = b === btn
           ? 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition'
-          : 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive hover:bg-[#f1f5f9] transition';
+          : 'fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition';
       });
       updateSimulator();
     });
@@ -313,6 +375,11 @@ function initFscvSimulatorModule() {
   updateSimulator();
   i18nRefreshHooks.push(updateSimulator);
   themeRefreshHooks.push(tc => {
+    fscvRawChart.data.datasets[0].borderColor = tc.inkTrace;
+    fscvRawChart.data.datasets[0].backgroundColor = tc.inkFill;
+    fscvRawChart.data.datasets[1].borderColor = tc.mutedTrace;
+    fscvSubChart.data.datasets[0].borderColor = tc.tealTrace;
+    fscvSubChart.data.datasets[0].backgroundColor = tc.tealFill;
     applyChartTheme(fscvRawChart, tc);
     applyChartTheme(fscvSubChart, tc);
   });
@@ -833,29 +900,64 @@ function initClinicalAndDbsModule() {
 
   const freqSlider = document.getElementById('dbs-freq-slider');
   const pwSlider = document.getElementById('dbs-pw-slider');
+  const currSlider = document.getElementById('dbs-curr-slider');
+  const areaSelect = document.getElementById('dbs-area-select');
 
   function updateDbsExplorer() {
     const freq = Number(freqSlider.value);
     const pw = Number(pwSlider.value);
+    const currUa = currSlider ? Number(currSlider.value) : 150;
+    const areaCm2 = areaSelect ? Number(areaSelect.value) : 0.002;
 
     document.getElementById('dbs-freq-label').textContent = `${freq} Hz`;
     document.getElementById('dbs-pw-label').textContent = `${pw.toFixed(2)} ms`;
+    if (currSlider) {
+      document.getElementById('dbs-curr-label').textContent = `${currUa} µA`;
+    }
 
     const freqFactor = Math.exp(-Math.pow((freq - 100) / 65, 2));
-    const pwFactor = Math.min(1.25, 0.35 + 0.65 * Math.sqrt(pw / 1.0));
-    const evokedDa = Math.round(245 * freqFactor * pwFactor);
-    const tonicRestore = Math.min(99.5, Math.max(42.0, 97.2 * freqFactor * Math.min(1.03, pwFactor))).toFixed(1);
-    const chargeIndex = (pw / 1.0).toFixed(2);
+    const pwFactor = Math.min(1.28, 0.35 + 0.65 * Math.sqrt(pw / 0.50));
+    const currFactor = Math.min(1.30, 0.40 + 0.60 * Math.sqrt(currUa / 150.0));
+    const evokedDa = Math.round(235 * freqFactor * pwFactor * currFactor);
+    const tonicRestore = Math.min(99.5, Math.max(40.0, 96.8 * freqFactor * Math.min(1.03, pwFactor * currFactor))).toFixed(1);
+
+    // Shannon (1992) Charge Safety Model: Q [µC/phase] = I[µA] * pw[ms] * 1e-3; D [µC/cm²] = Q / A[cm²]; k = log10(D) + log10(Q)
+    const qUc = currUa * pw * 1e-3;
+    const qNc = qUc * 1000.0;
+    const dUcCm2 = qUc / areaCm2;
+    const kVal = Math.log10(Math.max(1e-9, dUcCm2)) + Math.log10(Math.max(1e-9, qUc));
 
     document.getElementById('dbs-out-da').textContent = `${evokedDa} nM`;
     document.getElementById('dbs-out-tonic').textContent = `${tonicRestore}%`;
-    document.getElementById('dbs-out-charge').textContent = `${chargeIndex}×`;
+    document.getElementById('dbs-out-charge').textContent = `${qNc.toFixed(0)} nC · ${dUcCm2.toFixed(1)} µC/cm²`;
+
+    const shannonEl = document.getElementById('dbs-out-shannon');
+    if (shannonEl) {
+      const isSafe = kVal < 1.85;
+      shannonEl.textContent = isSafe
+        ? `k = ${kVal.toFixed(2)} · ${t('ปลอดภัย (SAFE)', 'SAFE (<1.85)')}`
+        : `k = ${kVal.toFixed(2)} · ${t('เกินพิกัด (>1.85)', 'EXCEEDS 1.85')}`;
+      shannonEl.className = isSafe
+        ? 'font-mono-tech text-sm font-bold text-[#0f766e] mt-1'
+        : 'font-mono-tech text-sm font-bold text-[#0f172a] mt-1';
+    }
+
+    const blankEl = document.getElementById('dbs-out-blank');
+    if (blankEl) {
+      const periodMs = 1000.0 / freq;
+      const blankMs = 2.0 * pw + 1.5;
+      const freeMs = Math.max(0, periodMs - blankMs);
+      blankEl.textContent = `Blank: ${blankMs.toFixed(1)} ms (Free: ${freeMs.toFixed(1)} ms)`;
+    }
 
     const effEl = document.getElementById('dbs-out-eff');
-    if (freq >= 85 && freq <= 120 && pw >= 0.6 && pw <= 1.3) {
+    if (kVal >= 1.85) {
+      effEl.textContent = t('เสี่ยงทำลายเนื้อเยื่อ (k ≥ 1.85)', 'Tissue Damage Risk (k ≥ 1.85)');
+      effEl.className = 'font-mono-tech text-sm font-medium text-[#0f172a] mt-1';
+    } else if (freq >= 85 && freq <= 125 && pw >= 0.3 && pw <= 1.1 && currUa <= 250) {
       effEl.textContent = t('เหมาะสมสูงสุด (Optimal)', 'Optimal Efficiency');
       effEl.className = 'font-mono-tech text-sm font-medium text-[#0f766e] mt-1';
-    } else if (freq > 145 || pw > 1.5) {
+    } else if (freq > 145 || pw > 1.3 || currUa > 300) {
       effEl.textContent = t('ใช้พลังงานสูง (Over-Stimulation)', 'High Power (Over-Stimulation)');
       effEl.className = 'font-mono-tech text-sm font-medium text-[#0f172a] mt-1';
     } else {
@@ -866,12 +968,17 @@ function initClinicalAndDbsModule() {
 
   freqSlider.addEventListener('input', updateDbsExplorer);
   pwSlider.addEventListener('input', updateDbsExplorer);
+  if (currSlider) currSlider.addEventListener('input', updateDbsExplorer);
+  if (areaSelect) areaSelect.addEventListener('change', updateDbsExplorer);
 
   const dbsPresetBtns = document.querySelectorAll('.dbs-preset-btn');
   dbsPresetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       freqSlider.value = btn.getAttribute('data-freq');
       pwSlider.value = btn.getAttribute('data-pw');
+      if (currSlider && btn.hasAttribute('data-curr')) {
+        currSlider.value = btn.getAttribute('data-curr');
+      }
       dbsPresetBtns.forEach(b => {
         b.className = b === btn
           ? 'dbs-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition'
@@ -928,6 +1035,139 @@ function initClinicalAndDbsModule() {
     }
     document.body.removeChild(tempArea);
   });
+}
+
+function initImplantSystemsModule() {
+  const gridEl = document.getElementById('implant-sys-grid');
+  const detailEl = document.getElementById('implant-sys-detail');
+  if (!gridEl || !detailEl) return;
+
+  let activeId = implantSystemSpecsThai[0].id;
+
+  function render() {
+    const list = currentLang === 'en' ? implantSystemSpecsEn : implantSystemSpecsThai;
+    gridEl.innerHTML = list.map(item => {
+      const isActive = item.id === activeId;
+      return `<button type="button" data-id="${item.id}" class="text-left p-3.5 rounded-xl border transition flex flex-col justify-between ${
+        isActive ? 'card-tab-active text-[#0f172a]' : 'card-tab-inactive text-[#334155]'
+      }">
+        <div>
+          <div class="font-mono-tech text-[11px] ${isActive ? 'text-[#0f766e]' : 'text-[#64748b]'}">${item.code}</div>
+          <div class="text-xs sm:text-sm font-medium mt-1 text-[#0f172a] leading-snug">${item.title}</div>
+        </div>
+        <div class="font-mono-tech text-[11px] text-[#0f766e] mt-2">${item.metric}</div>
+      </button>`;
+    }).join('');
+
+    const cur = list.find(x => x.id === activeId) || list[0];
+    const citeHtml = s => s.replace(/\[(\d+)\]/g, '<a href="#ref-$1" class="cite-link">[$1]</a>');
+    detailEl.innerHTML = `
+      <div class="space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
+          <div>
+            <span class="font-mono-tech text-xs text-[#0f766e]">${cur.code}</span>
+            <h4 class="text-base font-medium text-[#0f172a] mt-0.5">${cur.title}</h4>
+          </div>
+          <span class="formula-pill self-start">${cur.metric}</span>
+        </div>
+        <p class="read-body text-[#334155]">${citeHtml(cur.detail)}</p>
+      </div>
+    `;
+
+    gridEl.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeId = btn.getAttribute('data-id');
+        render();
+      });
+    });
+  }
+
+  render();
+  i18nRefreshHooks.push(render);
+}
+
+function initSensingParadigmsModule() {
+  const gridEl = document.getElementById('paradigm-cards-grid');
+  const detailEl = document.getElementById('paradigm-detail-box');
+  const tbodyEl = document.getElementById('paradigm-table-body');
+  if (!gridEl || !detailEl || !tbodyEl) return;
+
+  let activeId = sensingParadigmsThai[0].id;
+
+  function render() {
+    const list = currentLang === 'en' ? sensingParadigmsEn : sensingParadigmsThai;
+    gridEl.innerHTML = list.map(p => {
+      const isActive = p.id === activeId;
+      return `<button type="button" data-id="${p.id}" class="text-left p-3.5 rounded-xl border transition flex flex-col justify-between ${
+        isActive ? 'card-tab-active text-[#0f172a]' : 'card-tab-inactive text-[#334155]'
+      }">
+        <div>
+          <div class="font-mono-tech text-[11px] ${isActive ? 'text-[#0f766e]' : 'text-[#64748b]'}">${p.code}</div>
+          <div class="text-xs sm:text-sm font-medium mt-1 text-[#0f172a] leading-snug">${p.name}</div>
+        </div>
+        <div class="font-mono-tech text-[11px] text-[#0f766e] mt-2">LoD: ${p.lod}</div>
+      </button>`;
+    }).join('');
+
+    const cur = list.find(x => x.id === activeId) || list[0];
+    const citeHtml = s => s.replace(/\[(\d+(?:,\s*\d+)*)\]/g, (_, nums) =>
+      nums.split(',').map(n => `<a href="#ref-${n.trim()}" class="cite-link">[${n.trim()}]</a>`).join('')
+    );
+
+    detailEl.innerHTML = `
+      <div class="space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <div>
+            <span class="font-mono-tech text-xs text-[#0f766e]">${cur.code}</span>
+            <h4 class="text-base font-medium text-[#0f172a] mt-0.5">${cur.name}</h4>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="formula-pill">${cur.resolution}</span>
+            <span class="formula-pill">LoD: ${cur.lod}</span>
+          </div>
+        </div>
+        <div class="text-xs text-[#334155]">
+          <strong class="text-[#0f172a]">${t('สารสื่อประสาทเป้าหมาย:', 'Target Neurotransmitters:')}</strong>
+          <span class="font-mono-tech ml-1">${cur.analytes}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="inline-block px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f766e] text-[11px] font-medium mb-2">${t('กลไกการแปรสัญญาณฟิสิกส์', 'Transduction Mechanism')}</div>
+            <p class="read-card-text text-[#334155]">${citeHtml(cur.mechanism)}</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="inline-block px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] text-[11px] font-medium mb-2">${t('ข้อจำกัดทางวิศวกรรม', 'Key Physical Bottleneck')}</div>
+            <p class="read-card-text text-[#334155]">${citeHtml(cur.limitation)}</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4">
+            <div class="inline-block px-2 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] text-[11px] font-medium mb-2">${t('ความพร้อมใช้งานในมนุษย์', 'Human Clinical Translation')}</div>
+            <p class="read-card-text text-[#334155]">${citeHtml(cur.clinical)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    tbodyEl.innerHTML = list.map(p => `
+      <tr class="hover:bg-slate-50 transition">
+        <td class="py-3.5 px-4 font-medium text-[#0f172a]">${p.name}</td>
+        <td class="py-3.5 px-4 font-mono-tech text-[#334155]">${p.analytes}</td>
+        <td class="py-3.5 px-4 font-mono-tech text-[#0f172a]">${p.resolution}</td>
+        <td class="py-3.5 px-4 font-mono-tech text-[#0f766e] font-medium">${p.lod}</td>
+        <td class="py-3.5 px-4 text-[#334155]">${citeHtml(p.mechanism)}</td>
+        <td class="py-3.5 px-4 text-[#334155]">${citeHtml(p.clinical)}</td>
+      </tr>
+    `).join('');
+
+    gridEl.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeId = btn.getAttribute('data-id');
+        render();
+      });
+    });
+  }
+
+  render();
+  i18nRefreshHooks.push(render);
 }
 
 // =========================================================================
@@ -1096,6 +1336,10 @@ const glossaryTerms = [
   { term: 'RPE', full: 'Reward Prediction Error', th: 'สัญญาณความแตกต่างระหว่างรางวัลที่คาดหวังกับรางวัลที่ได้รับจริง ซึ่งเข้ารหัสโดยโดปามีนใน Striatum', en: 'Difference between expected and actual/counterfactual reward encoded by subsecond striatal dopamine.' },
   { term: 'PCR / PLSR', full: 'Principal Component Regression / Partial Least Squares Regression', th: 'อัลกอริทึมสถิติหลายตัวแปรสำหรับแยกสัญญาณโดปามีนออกจาก pH และการเลื่อนของขั้วไฟฟ้า', en: 'Multivariate chemometric methods used to deconvolve dopamine from pH shifts and electrode drift.' },
   { term: 'PINNs', full: 'Physics-Informed Neural Networks', th: 'โครงข่ายประสาทเทียมที่ผสานสมการฟิสิกส์การแพร่และปฏิกิริยารีดอกซ์เพื่อความแม่นยำสูง', en: 'Deep neural networks embedding diffusion and redox physics constraints for robust concentration decoding.' },
+  { term: 'GRAB_DA / dLight1', full: 'Genetically Encoded Fluorescent Dopamine Indicators', th: 'เซนเซอร์โปรตีนเรืองแสงที่ดัดแปลงจากตัวรับ GPCR สำหรับถ่ายภาพพลวัตโดปามีนระดับซินแนปส์ด้วยแสง', en: 'Engineered GPCR-cpEGFP optical biosensors resolving sub-second synaptic dopamine dynamics via fluorescence.' },
+  { term: 'Aptamer-FET (λ_D)', full: 'Stem-Loop Aptamer Field-Effect Transistor', th: 'ทรานซิสเตอร์ที่พับสาย DNA ภายในระยะคัดกรองดีบาย (λ_D ≈ 0.7 nm) เพื่อวัดสารระดับเฟมโตโมลาร์ในน้ำเกลือสมอง', en: 'Nanoscale FET using stem-loop DNA conformational rearrangement within the 0.7 nm Debye length for femtomolar sensing in CSF.' },
+  { term: 'Self-Referencing GluOx', full: 'Enzyme + Sentinel Microelectrode Array', th: 'ขั้วไฟฟ้าคู่เอนไซม์และขั้วอ้างอิงไร้เอนไซม์สำหรับวัดสารที่ไม่เกิดรีดอกซ์โดยตรง เช่น L-Glutamate และ GABA', en: 'Paired enzyme-coated and enzyme-free Pt micro-sites converting non-electroactive Glutamate/GABA into H₂O₂ with real-time interferent subtraction.' },
+  { term: 'Shannon Index (k)', full: 'Shannon Charge-Density Stimulation Safety Model', th: 'เกณฑ์ความปลอดภัยการกระตุ้นเนื้อเยื่อประสาท k = log₁₀(D) + log₁₀(Q) < 1.85 เพื่อป้องกันการทำลายเซลล์สมอง', en: 'Empirical neural stimulation tissue-damage boundary k = log₁₀(D) + log₁₀(Q) < 1.85 relating charge per phase (µC) and charge density (µC/cm²).' },
   { term: 'WebSerial / NeuroStat-USB', full: 'USB-CDC Browser Potentiostat Interface', th: 'มาตรฐานเชื่อมต่อไมโครคอนโทรลเลอร์ผ่าน USB เข้ากับ Chrome/Edge โดยตรงเพื่อรับข้อมูลโวลแทมโมแกรม 10 Hz แบบเรียลไทม์', en: 'Browser hardware API streaming live 10 Hz FSCV voltammograms directly from ESP32-S3 over USB-C.' }
 ];
 
@@ -1588,7 +1832,7 @@ function initWebSerialModule() {
       btnLoopback.textContent = t('⏸ หยุดการจำลอง (Pause)', '⏸ Pause Simulation');
       btnConnect.textContent = t('เชื่อมต่อพอร์ต USB (WebSerial)', 'Connect USB (WebSerial)');
     } else {
-      statusBadge.textContent = t('⚪ พร้อมเชื่อมต่อ (Standby)', '⚪ Standby (Disconnected)');
+      statusBadge.textContent = t('○ พร้อมเชื่อมต่อ (Standby)', '○ Standby (Disconnected)');
       statusBadge.className = 'px-2.5 py-1 rounded-full bg-[#f1f5f9] border border-slate-200 text-[#475569] font-mono-tech text-xs font-medium';
       btnLoopback.textContent = t('▶ จำลองสัญญาณฮาร์ดแวร์ (10 Hz)', '▶ Simulate Hardware (10 Hz)');
       btnConnect.textContent = t('เชื่อมต่อพอร์ต USB (WebSerial)', 'Connect USB (WebSerial)');
@@ -1818,11 +2062,14 @@ function initWebSerialModule() {
 // =========================================================================
 window.addEventListener('DOMContentLoaded', () => {
   setTheme(currentTheme);
+  renderAllKatex();
   initBottlenecksModule();
   initFscvSimulatorModule();
   initModalitiesTable();
   initMaterialsModule();
+  initSensingParadigmsModule();
   initCmosModule();
+  initImplantSystemsModule();
   initClinicalAndDbsModule();
   initIrlApplicationsModule();
   initWebSerialModule();

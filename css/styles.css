@@ -318,6 +318,24 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   text-decoration: underline;
 }
 
+/* Academic KaTeX Equation Blocks */
+.eq-card {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+}
+.katex-eq {
+  color: var(--text-heading);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  font-size: 0.92rem;
+}
+.katex-eq .katex-display {
+  margin: 0.35rem 0;
+}
+
 /* Clean Print / PDF Export */
 @media print {
   header, #reading-progress, #back-to-top, #btn-copy-research, #btn-toggle-report, #btn-print-report, #btn-copy-bibtex {

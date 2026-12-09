@@ -815,3 +815,165 @@ const irlScenariosEn = [
     advantage: 'Creates next-gen BCIs that understand both movement intent and emotional state, making neuroprosthetics more natural and adaptive.'
   }
 ];
+
+// =========================================================================
+// Module 3 Expansion: Cross-Paradigm & Non-Electroactive Neurochemical Matrix
+// =========================================================================
+const sensingParadigmsThai = [
+  {
+    id: 'voltammetry',
+    code: 'PARADIGM 01 · Direct Redox Voltammetry',
+    name: 'FSCV / M-CSWV (CFME & PEDOT-CNT)',
+    analytes: 'Dopamine (DA), Serotonin (5-HT), Norepinephrine (NE), Adenosine, H₂O₂',
+    resolution: '100 ms (Phasic) / 10 s (Tonic) · Ø 7 µm',
+    lod: '0.17–5.0 nM',
+    mechanism: 'ออกซิเดชัน–รีดักชันโดยตรงบนผิวคาร์บอน/นาโนคาร์บอน (การดูดซับ Langmuir ผสานการแพร่)[28] ไม่ต้องตัดต่อยีน แต่ต้องหักลบกระแสพื้นหลัง I_BG ≈ 400 nA และแยกสัญญาณซ้อนทับด้วย PCR/PLSR/PINNs',
+    limitation: 'มองไม่เห็นสารที่ไม่เกิดรีดอกซ์ในช่วงศักย์น้ำ (-0.4 ถึง +1.3 V) เช่น Glutamate, GABA และ Acetylcholine',
+    clinical: 'ผ่านเกณฑ์ IRB ใช้จริงในห้องผ่าตัดสมองมนุษย์ขณะตื่น (Awake DBS Surgery)[21, 22] โดยไม่ต้องใช้ไวรัสพาหะ'
+  },
+  {
+    id: 'optical-gefi',
+    code: 'PARADIGM 02 · Genetically Encoded Optical',
+    name: 'GRAB_DA / dLight1 / iGluSnFR (GEFI)',
+    analytes: 'DA, 5-HT, NE, ACh, L-Glutamate, GABA, ATP, Neuropeptides',
+    resolution: '10–50 ms · Sub-µm (2-Photon) / Ø 200 µm (Fiber)',
+    lod: '5–50 nM (ปรับตาม Kd ของตัวรับ)',
+    mechanism: 'วิศวกรรมโปรตีนเรืองแสง cpEGFP เข้ากับตัวรับ GPCR ของมนุษย์ (D1/D2 ใน dLight1[31] และ GRAB_DA[30]) หรือโปรตีนจับกลูตาเมต (iGluSnFR) ให้ความจำเพาะระดับซินแนปส์เดี่ยวและไม่ถูกรบกวนด้วยพัลส์ไฟฟ้า DBS',
+    limitation: 'เกิดการฟอกจางด้วยแสง (Photobleaching) ต้องสอดสายไฟเบอร์ออปติกขนาด Ø 200–400 µm และอาจเกิดการแย่งจับสารสื่อประสาท (Receptor Buffering)',
+    clinical: 'มาตรฐานทองคำในสัตว์ทดลอง แต่ติดข้อจำกัดด้านความปลอดภัยของการส่งยีนด้วยไวรัส AAV ในสมองมนุษย์'
+  },
+  {
+    id: 'aptamer-fet',
+    code: 'PARADIGM 03 · Debye-Free Electronic Affinity',
+    name: 'Stem-Loop Aptamer-FET (In₂O₃ / Graphene)',
+    analytes: 'DA, 5-HT, NE, Cortisol, Glucose, Non-Electroactive Peptides',
+    resolution: '100 ms – 1 s · Nanoscale FET Channel',
+    lod: '10 fM – 10 pM (ใน 1× PBS ความเข้มข้นไอออนสูง)',
+    mechanism: 'ก้าวข้ามขีดจำกัดความยาวดีบาย (λ_D ≈ 0.7 nm ในน้ำหล่อเลี้ยงสมอง I ≈ 150 mM) โดยสาย DNA Aptamer รูปก้านบ่วงจะพับตัวนำแกนฟอสโฟไดเอสเทอร์ประจุลบเข้าออกภายในระยะ <1 nm จากผิวสารกึ่งตัวนำ In₂O₃[29]',
+    limitation: 'สายโอลิโกนิวคลีโอไทด์เสี่ยงต่อการถูกย่อยสลายด้วยเอนไซม์ Nuclease ในเนื้อเยื่อสมองเมื่อฝังระยะยาวหลายเดือน',
+    clinical: 'ศักยภาพสูงสำหรับโพรบยืดหยุ่นไร้ไวรัสที่ตรวจจับสารไม่ไวต่อไฟฟ้าเคมีได้ในระดับเฟมโตโมลาร์'
+  },
+  {
+    id: 'enzymatic-mea',
+    code: 'PARADIGM 04 · Non-Electroactive Enzymatic MEA',
+    name: 'Self-Referencing GluOx / GABAse / ChOx Pt-MEA',
+    analytes: 'L-Glutamate, GABA, Acetylcholine (ACh), Choline, Lactate',
+    resolution: '50–500 ms · 15×80 µm Pt Micro-Sites',
+    lod: '50–200 nM (วัดได้ทั้ง Phasic & Basal)',
+    mechanism: 'ตรึงเอนไซม์ออกซิเดส (เช่น Glutamate Oxidase หรือ GABAse+GluOx) เพื่อเปลี่ยนสารที่ไม่เกิดรีดอกซ์ให้เป็น H₂O₂ แล้ววัดกระแสแอมเพอโรเมทรีที่ +0.7 V บนขั้ว Pt ที่เคลือบชั้นคัดขนาด mPD/Nafion คู่กับขั้วอ้างอิงไร้เอนไซม์ (Sentinel Site) เพื่อลบสัญญาณรบกวนแบบเรียลไทม์[32]',
+    limitation: 'ความไวลดลงตามการเสื่อมสภาพของโปรตีนเอนไซม์ในร่างกาย (อายุใช้งาน ~2–8 สัปดาห์) และพึ่งพาความดันย่อยของออกซิเจน (O₂) ในเนื้อเยื่อ',
+    clinical: 'ใช้วิจัยโรคลมชัก (Epilepsy Excitotoxicity) และการบาดเจ็บทางสมองเพื่อวัดสมดุลกระตุ้น/ยับยั้ง (E/I Balance: Glu vs. GABA)'
+  }
+];
+
+const sensingParadigmsEn = [
+  {
+    id: 'voltammetry',
+    code: 'PARADIGM 01 · Direct Redox Voltammetry',
+    name: 'FSCV / M-CSWV (CFME & PEDOT-CNT)',
+    analytes: 'Dopamine (DA), Serotonin (5-HT), Norepinephrine (NE), Adenosine, H₂O₂',
+    resolution: '100 ms (Phasic) / 10 s (Tonic) · Ø 7 µm',
+    lod: '0.17–5.0 nM',
+    mechanism: 'Direct catechol/indole redox on carbon/nanocarbon surfaces (mixed Langmuir adsorption + diffusion)[28] with zero genetic modification; requires C_dl·v background subtraction and PCR/PLSR/PINN deconvolution.',
+    limitation: 'Blind to non-electroactive neurotransmitters (L-Glutamate, GABA, Acetylcholine) within the physiological water window (-0.4 to +1.3 V).',
+    clinical: 'Active IRB use in awake human DBS neurosurgery (Kishida et al.[21], WINCS Harmoni[22]); zero viral transduction barrier.'
+  },
+  {
+    id: 'optical-gefi',
+    code: 'PARADIGM 02 · Genetically Encoded Optical',
+    name: 'GRAB_DA / dLight1 / iGluSnFR (GEFI)',
+    analytes: 'DA, 5-HT, NE, ACh, L-Glutamate, GABA, ATP, Neuropeptides',
+    resolution: '10–50 ms · Sub-µm (2-Photon) / Ø 200 µm (Fiber)',
+    lod: '5–50 nM (GPCR Kd-tuned)',
+    mechanism: 'Couples circularly permuted GFP (cpEGFP) to engineered human GPCRs (dLight1[31], GRAB_DA[30]) or periplasmic binding proteins (iGluSnFR), yielding molecular specificity and immunity to electrical DBS artifacts.',
+    limitation: 'Photobleaching, large optical fiber footprint (Ø 200–400 µm for fiber photometry), and potential endogenous neurotransmitter buffering.',
+    clinical: 'Preclinical neuroscience gold standard; blocked from human clinical translation by AAV viral gene-delivery regulations.'
+  },
+  {
+    id: 'aptamer-fet',
+    code: 'PARADIGM 03 · Debye-Free Electronic Affinity',
+    name: 'Stem-Loop Aptamer-FET (In₂O₃ / Graphene)',
+    analytes: 'DA, 5-HT, NE, Cortisol, Glucose, Non-Electroactive Peptides',
+    resolution: '100 ms – 1 s · Nanoscale FET Channel',
+    lod: '10 fM – 10 pM (in 1× PBS, I ≈ 150 mM)',
+    mechanism: 'Overcomes the λ_D ≈ 0.7 nm physiological Debye screening limit via target-induced stem-loop folding that moves negatively charged DNA phosphodiester backbones within <1 nm of the In₂O₃ semiconductor channel[29].',
+    limitation: 'Susceptible to chronic oligonucleotide degradation by endogenous nucleases in CSF without chemical backbone stabilization.',
+    clinical: 'High translational potential for non-viral, ultra-low-power electronic sensing of arbitrary non-electroactive biomarkers.'
+  },
+  {
+    id: 'enzymatic-mea',
+    code: 'PARADIGM 04 · Non-Electroactive Enzymatic MEA',
+    name: 'Self-Referencing GluOx / GABAse / ChOx Pt-MEA',
+    analytes: 'L-Glutamate, GABA, Acetylcholine (ACh), Choline, Lactate',
+    resolution: '50–500 ms · 15×80 µm Pt Micro-Sites',
+    lod: '50–200 nM (Phasic & Basal)',
+    mechanism: 'Immobilized oxidases (GluOx, GABAse+GluOx, AChE+ChOx) convert non-electroactive transmitters into H₂O₂ oxidized at +0.7 V on mPD/Nafion-coated Pt microarrays, paired with an adjacent enzyme-free sentinel site for real-time interferent subtraction[32].',
+    limitation: 'Gradual enzymatic denaturation over 2–8 weeks in vivo and sensitivity to local tissue O₂ fluctuations.',
+    clinical: 'Used in preclinical and acute neurosurgical monitoring of excitatory/inhibitory (Glutamate/GABA) balance in epilepsy and TBI.'
+  }
+];
+
+// =========================================================================
+// Module 4 Expansion: Implantable SoC System Engineering Budgets
+// =========================================================================
+const implantSystemSpecsThai = [
+  {
+    id: 'wireless-telemetry',
+    code: 'SYS-01 · Wireless Power & Telemetry',
+    title: 'การส่งพลังงานไร้สายและเทเลเมทรีความเร็วสูง',
+    metric: '13.56 MHz RF / 1.8 MHz US',
+    detail: 'ลิงก์เหนี่ยวนำสนามใกล้ความถี่ 13.56 MHz (ISM Band) จ่ายไฟ 1–15 mW ผ่านกะโหลกศีรษะพร้อมส่งข้อมูล LSK/UWB 1–4 Mbps สำหรับสตรีมโวลแทมโมแกรมดิบ (หรือบีบอัดเหลือ <2 kbps ด้วย PCA/ANN บนชิป) ขณะที่คลื่นอัลตราซาวนด์พายโซอิเล็กทริก (1.8 MHz) และวัสดุ Magnetoelectric รองรับอิมแพลนต์ระดับ <1 mm³ ในสมองส่วนลึก >3 cm'
+  },
+  {
+    id: 'thermal-limit',
+    code: 'SYS-02 · Cortical Thermal Budget',
+    title: 'ขีดจำกัดการระบายความร้อนในเนื้อเยื่อสมอง (ISO 14708-3)',
+    metric: 'ΔT < 1.0 °C (< 40 mW/cm²)',
+    detail: 'มาตรฐานความปลอดภัยอิมแพลนต์ระบบประสาท (ISO 14708-3) จำกัดอุณหภูมิสมองเพิ่มขึ้นไม่เกิน 1.0 °C หรือความหนาแน่นฟลักซ์ความร้อน < 40 mW/cm² (0.40 mW/mm²) การทำงานแบบ Duty-Cycled 8.5% ของวงจร Hall et al.[1] ใช้กำลังงานเฉลี่ยเพียง 3.74 µW/ช่อง (0.0146 mW/mm²) มีส่วนเผื่อความปลอดภัยทางความร้อนสูงกว่า 27 เท่า'
+  },
+  {
+    id: 'artifact-blanking',
+    code: 'SYS-03 · Stimulation-Artifact Blanking',
+    title: 'วงจรตัดสัญญาณรบกวนขณะกระตุ้นไฟฟ้า (Blanking Window)',
+    metric: '2.0–5.0 ms HV Blanking',
+    detail: 'พัลส์กระตุ้น DBS แบบสมดุลประจุ (100–300 µA, ±3–5 V) สร้างแรงดันกวนสูงกว่ากระแสรีดอกซ์ 10⁵–10⁶ เท่า ซึ่งทำให้อินพุต TIA อิ่มตัวและเร่งการกัดกร่อนขั้ว CFME วงจรจึงต้องใช้สวิตช์ Blanking ซิงโครไนซ์ตัดโหนดอินพุตช่วงสั้นๆ 2–5 ms รอบพัลส์กระตุ้น แล้วสอดคลื่นกวาด FSCV (8.5 ms) ลงในช่องว่างระหว่างพัลส์'
+  },
+  {
+    id: 'hermetic-packaging',
+    code: 'SYS-04 · Chronic Thin-Film Hermeticity',
+    title: 'ชั้นเคลือบกันซึมระดับอะตอมสำหรับฝังระยะยาว (ALD + Parylene-C)',
+    metric: 'ALD Al₂O₃/HfO₂ + Parylene-C',
+    detail: 'การหุ้มด้วย Parylene-C ชั้นเดียวจะเกิดการซึมของไอออนน้ำเกลือ CSF ที่ 37 °C ภายในไม่กี่เดือน การเคลือบสลับชั้นระดับอะตอม (Atomic Layer Deposition: ALD Al₂O₃/HfO₂ หนา 30–50 nm) ทับด้วย Parylene-C (5–10 µm) ช่วยป้องกันการรั่วไหลของความชื้น (<10⁻⁶ g·m⁻²·day⁻¹) และรักษาความยืดหยุ่นเชิงกลได้นานหลายปี'
+  }
+];
+
+const implantSystemSpecsEn = [
+  {
+    id: 'wireless-telemetry',
+    code: 'SYS-01 · Wireless Power & Telemetry',
+    title: 'Wireless Power Transfer & Sub-mW Telemetry',
+    metric: '13.56 MHz RF / 1.8 MHz US',
+    detail: 'Near-field 13.56 MHz inductive links deliver 1–15 mW transcranially with 1–4 Mbps LSK/OOK backscattering for raw 10 Hz FSCV frames (reduced to <2 kbps via on-chip PCA/ANN compression), while 1.8 MHz piezoelectric ultrasound and magnetoelectric (ME) transducers power <1 mm³ subcortical motes at >3 cm depth.'
+  },
+  {
+    id: 'thermal-limit',
+    code: 'SYS-02 · Cortical Thermal Budget',
+    title: 'Cortical Thermal Dissipation Limit (ISO 14708-3)',
+    metric: 'ΔT < 1.0 °C (< 40 mW/cm²)',
+    detail: 'ISO 14708-3 active neuroimplant safety strictly caps chronic brain parenchyma heating below ΔT = 1.0 °C, corresponding to a surface heat flux < 40 mW/cm² (0.40 mW/mm²). Duty-cycled 8.5% FSCV readout in Hall et al.[1] dissipates 3.74 µW/ch (0.0146 mW/mm²), preserving a >27× thermal safety margin.'
+  },
+  {
+    id: 'artifact-blanking',
+    code: 'SYS-03 · Stimulation-Artifact Blanking',
+    title: 'Stimulation-Artifact Blanking & HV Input Protection',
+    metric: '2.0–5.0 ms HV Blanking',
+    detail: 'Biphasic DBS pulses (100–300 µA, ±3–5 V compliance) generate transients 10⁵–10⁶× larger than picoampere Faradaic signals, saturating TIAs and risking CFME over-oxidation (>+1.4 V). Stimulus-synchronized HV blanking switches isolate the TIA summing node for 2–5 ms per pulse and interleave sweeps cleanly between pulses.'
+  },
+  {
+    id: 'hermetic-packaging',
+    code: 'SYS-04 · Chronic Thin-Film Hermeticity',
+    title: 'Conformal Thin-Film Hermeticity (ALD + Parylene-C)',
+    metric: 'ALD Al₂O₃/HfO₂ + Parylene-C',
+    detail: 'Single-layer Parylene-C delaminates under chronic 37 °C CSF saline immersion. Conformal Atomic Layer Deposition (30–50 nm ALD Al₂O₃/HfO₂ nanolaminate—where HfO₂ resists hydrolysis and Al₂O₃ blocks moisture <10⁻⁶ g·m⁻²·day⁻¹) capped with 5–10 µm Parylene-C enables multi-year flexible CMOS survival.'
+  }
+];
