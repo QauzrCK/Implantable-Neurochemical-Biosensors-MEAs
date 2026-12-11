@@ -31,13 +31,13 @@ An interactive, bilingual (**Thai / English**) biomedical & electrical engineeri
 | :--- | :--- | :--- |
 | **0. Start Here (Intro)** | Plain-language guide with visual analogies | 4-question beginner overview & 4-step visual story (`assets/how-it-works-steps.jpg`) |
 | **1. Overview & Bottlenecks** | System co-design & translational barriers | Interactive SVG signal-chain diagram & 4-pillar bottleneck explorer |
-| **2. FSCV Physics** | Mixed adsorption/diffusion & Phasic–Tonic | **Langmuir + Randles–Ševčík + Butler–Volmer Fouling (`k⁰`) Simulator**, KaTeX equations, & 7-modality table |
-| **3. Electrode Materials** | Nanomaterials & cross-paradigm sensing | `LoD`/`Sensitivity` chart, Young's modulus log bars, 7-material inspector, & **`FSCV` vs. `GRAB_DA`/`dLight1` vs. `Aptamer-FET` vs. `GluOx` Matrix** |
-| **4. CMOS AFE** | Low-noise potentiostats & implant budgets | Noise vs. Area plot, **Hall et al. PSD Noise Calculator**, 6-chip table, & **Wireless / ISO 14708-3 Thermal / Blanking / ALD Hermeticity Budgets** |
-| **5. Clinical & DBS** | Chemometrics, disease models & safe DBS | 4 clinical domain tabs, 5-stage DBS pipeline, & **ANN Stimulus + Shannon Charge-Safety (`k < 1.85`) & Blanking Explorer** |
+| **2. FSCV Physics** | Mixed adsorption/diffusion & Phasic–Tonic | **V2 Surface-ODE + Butler–Volmer + `iR_u` Simulator (4 Waveforms)**, **PCR Deconvolution & Keithley `Q`-Stat Lab**, KaTeX equations, & 7-modality table |
+| **3. Electrode Materials** | Nanomaterials & cross-paradigm sensing | `LoD`/`Sensitivity` chart, **LoD vs. Temporal Pareto**, **Chronic Degradation Sim**, **Transduction Physics Sandbox**, & **5-Paradigm Matrix (incl. E-AB SWV)** |
+| **4. CMOS AFE** | Low-noise potentiostats & implant budgets | Noise vs. Area plot, **Hall et al. Noise Calculator**, **Log-Log Input-Referred PSD & ENOB/FoM Lab**, 6-chip table, & **ISO 14708-3 Implant Budgets** |
+| **5. Clinical & DBS** | Chemometrics, disease models & safe DBS | 4 clinical domain tabs, 5-stage DBS pipeline, **30 s 2-State ODE Race (Open-Loop vs. PI vs. MPC)**, & **Log-Log Shannon (`k<1.85`) + Cogan `Q_inj` + `V_comp` Safety Map** |
 | **6. Real-World (IRL)** | Clinical & industrial translation | 6-scenario IRL deployment explorer & legacy vs. modern readiness table |
-| **7. Research Report** | Complete technical synthesis (33 Citations) | Collapsible accordion report with **Expand/Collapse All**, **BibTeX**, **Copy**, and **Print / PDF** export |
-| **8. USB FSCV Hardware** | **NeuroStat-USB v1.0** (`~$77` 4-layer PCB) | **Live Chrome/Edge WebSerial Studio**, `10 Hz` Virtual Loopback, `DAC-B` Analog Background Sub, & rolling **FSCV False-Color Plot** |
+| **7. Research Report** | Complete technical synthesis (**35 Citations**) | Collapsible report, **Searchable 35-Ref Evidence Matrix & `.bib` Exporter**, inline hover popovers, **300-DPI PNG Export**, **Permalink**, & **Print / PDF** |
+| **8. USB FSCV Hardware** | **NeuroStat-USB v1.0** (`~$77` 4-layer PCB) | **Live Chrome/Edge WebSerial Studio**, `10 Hz` Loopback with **1.5 kHz LPF / 60 Hz Hum / +40 mV Drift**, **4-Analyte PCR + Keithley `Q`-Alarm**, & **False-Color Plot** |
 
 ---
 
@@ -59,7 +59,10 @@ Implantable-Neurochemical-Biosensors-MEAs/
 ├── js/
 │   ├── data.js                 # Bilingual (TH/EN) datasets for Modules 1–6
 │   ├── i18n.js                 # TH/EN translation engine, theme switcher, Chart.js theming
-│   └── app.js                  # Interactive simulators, Chart.js charts, Scroll-Spy & UX controls
+│   ├── electrochem_lab.js      # V2 FSCV Surface-ODE + iR_u, PCR/Q-Stat Lab, Mod 3 Pareto/Deg/Sandbox & E-AB
+│   ├── cmos_dbs_lab.js         # Log-Log CMOS PSD/ENOB/FoM Lab, 30 s DBS ODE Race & Shannon/Cogan Safety Map
+│   ├── refs_export.js          # 35-Ref Evidence Matrix, .bib Exporter, Citation Popovers, 300-DPI PNG & Permalink
+│   └── app.js                  # Interactive simulators, Chart.js charts, WebSerial Studio, Scroll-Spy & UX controls
 ├── assets/
 │   ├── biochip-overview.jpg    # Hair-scale biochip & microelectrode illustration
 │   └── how-it-works-steps.jpg  # 4-step closed-loop neurochemical workflow illustration
@@ -140,6 +143,8 @@ Or using **VS Code Live Server** (`Right-click index.html` → `Open with Live S
 - **Patriarchi, Cho, Merten & Tian et al. (Science, 2018)** — [Ultrafast Neuronal Imaging of Dopamine Dynamics with Designed dLight1 Sensors](https://doi.org/10.1126/science.aat4422)
 - **Burmeister & Gerhardt (Analytical Chemistry, 2001)** — [Self-Referencing Ceramic-Based Multisite Microelectrodes for L-Glutamate & Non-Electroactive Analytes](https://doi.org/10.1021/ac0010429)
 - **Shannon, R. V. (IEEE Transactions on Biomedical Engineering, 1992)** — [A Model of Safe Levels for Electrical Stimulation (`k < 1.85`)](https://doi.org/10.1109/10.126616)
+- **Cogan, S. F. (Annual Review of Biomedical Engineering, 2008)** — [Neural Stimulation and Recording Electrodes (`Q_inj` Charge-Injection Limits)](https://doi.org/10.1146/annurev.bioeng.10.061807.160518)
+- **Arroyo-Curras, N., Somerson, J., Vieira, P. A., Ploense, K. L., Kippin, T. E. & Plaxco, K. W. (PNAS, 2017)** — [Real-Time Measurement of Small Molecules Directly in Awake, Ambulatory Animals (E-AB SWV)](https://doi.org/10.1073/pnas.1613458114)
 
 ---
 

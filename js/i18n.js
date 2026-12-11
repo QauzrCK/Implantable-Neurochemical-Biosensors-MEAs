@@ -35,7 +35,7 @@ const I18N_EN = {
   'm0.intro': 'Your brain communicates using tiny chemical messengers (like Dopamine for movement and motivation, or Serotonin for mood). This research pairs a probe 10× thinner than a human hair with a tiny microchip to listen to those chemicals live, second by second.',
   'm0.jumpBtn': 'Explore Deep Technical Details ↓',
   'm0.img1cap': 'Scale comparison: the carbon sensor (7 µm) is ~10× thinner than a human hair and connects to a tiny silicon chip.',
-  'm0.q1.t': '1. What totally is this?',
+  'm0.q1.t': '1. What is this system?',
   'm0.q1.p': 'It is a “real-time brain chemistry meter.” Normally, doctors have to extract fluid from the brain and wait 10–20 minutes for a lab test. This system uses a hair-thin probe to measure dopamine and serotonin changes every 0.1 seconds.',
   'm0.q2.t': '2. Is this a biochip or just random research?',
   'm0.q2.p': 'Yes—it is a real implantable biochip system made of two parts: (1) a soft, hair-thin carbon sensor that avoids damaging brain tissue, and (2) an ultra-low-power silicon microchip (CMOS) that reads the tiny signals. Versions of it are already tested in animals and awake human brain surgeries.',
@@ -81,6 +81,11 @@ const I18N_EN = {
   'm2.eq.title': 'Governing Physics: Mixed Langmuir Adsorption, Randles–Ševčík Diffusion & Butler–Volmer Kinetics',
   'm2.eq.note': 'At <span class="font-mono-tech">pH 7.4</span>, protonated dopamine pre-adsorbs onto oxide-functionalized <span class="font-mono-tech">T-650 CFME</span> sites (<span class="font-mono-tech">i<sub>ads</sub> ∝ v<sup>1</sup></span>)<a href="#ref-28" class="cite-link">[28]</a> alongside solution diffusion (<span class="font-mono-tech">i<sub>diff</sub> ∝ v<sup>1/2</sup></span>). Protein or serotonin biofouling depresses the heterogeneous rate constant <span class="font-mono-tech">k<sup>0</sup></span>, widening <span class="font-mono-tech">ΔE<sub>p</sub></span> and blocking active adsorption sites.',
   'm2.sim.title': 'FSCV Parameter Controls',
+  'm2.sim.wf': 'Potential Waveform Protocol',
+  'm2.wf.std': 'Standard DA Triangle (-0.4 → +1.3 V)',
+  'm2.wf.ext': 'Extended DA Triangle (-0.4 → +1.45 V)',
+  'm2.wf.ht': 'Jackson 5-HT N-Shape (+0.2 → +1.0 → -0.1 V)',
+  'm2.wf.steered': 'Steered FSCV (-0.6 → +1.3 V Pre-Adsorption)',
   'm2.pre.std': 'Standard CFME',
   'm2.pre.fast': 'Fast 5-HT (1000 V/s)',
   'm2.pre.pd': 'Parkinsonian Low-DA',
@@ -93,6 +98,10 @@ const I18N_EN = {
   'm2.sim.k0': 'Surface Kinetics / Fouling <span class="font-mono-tech">k<sup>0</sup></span>',
   'm2.sim.k0Foul': '0.002 (Fouled)',
   'm2.sim.k0Std': '0.035 (Clean CFME)',
+  'm2.adv.title': 'Advanced Physics Parameters (R_u, E_hold, f_rep)',
+  'm2.adv.ru': 'Uncompensated Tissue Resistance <span class="font-mono-tech">R<sub>u</sub></span>',
+  'm2.adv.ehold': 'Holding Adsorption Potential <span class="font-mono-tech">E<sub>hold</sub></span>',
+  'm2.adv.frep': 'Repetition Frequency <span class="font-mono-tech">f<sub>rep</sub></span>',
   'm2.sim.m1': 'Active Sweep Window',
   'm2.sim.m2': 'Duty Cycle (100 ms period)',
   'm2.sim.m3': 'Background <span class="font-mono-tech">I<sub>BG</sub></span>',
@@ -100,6 +109,7 @@ const I18N_EN = {
   'm2.sim.m5': 'Peak Separation <span class="font-mono-tech">ΔE<sub>p</sub></span>',
   'm2.sim.m6': 'Scaling <span class="font-mono-tech">i<sub>p</sub> ∝ v<sup>α</sup></span>',
   'm2.sim.sbr': 'Signal-to-Background Ratio (<span class="font-mono-tech">I<sub>redox</sub> / I<sub>BG</sub></span>):',
+  'm2.sim.ir': 'Ohmic Voltage Drop (<span class="font-mono-tech">iR<sub>u</sub></span> Drop):',
   'm2.c1.tag': 'Chart 1 · Total vs. Background Current',
   'm2.c1.title': 'Total Current <span class="font-mono-tech">I<sub>total</sub></span> vs. Background <span class="font-mono-tech">I<sub>BG</sub></span>',
   'm2.c1.desc': 'Illustrates how the large capacitive charging background dominates the redox current across the triangular sweep.',
@@ -135,6 +145,7 @@ const I18N_EN = {
   'm3.xpar.tag': 'Cross-Paradigm & Non-Electroactive Neurochemical Sensing',
   'm3.xpar.title': 'Cross-Paradigm Benchmark & Non-Electroactive Sensing (Glutamate, GABA, ACh)',
   'm3.xpar.sub': 'Benchmarking carbon voltammetry (<span class="font-mono-tech">FSCV / M-CSWV</span>) against genetically encoded optical sensors (<span class="font-mono-tech">GRAB<sub>DA</sub> / dLight1</span>)<a href="#ref-30" class="cite-link">[30]</a><a href="#ref-31" class="cite-link">[31]</a>, Debye-free stem-loop <span class="font-mono-tech">Aptamer-FETs</span><a href="#ref-29" class="cite-link">[29]</a>, and self-referencing enzymatic <span class="font-mono-tech">GluOx / GABAse Pt-MEAs</span><a href="#ref-32" class="cite-link">[32]</a>.',
+  'm3.xpar.badge': '5 Sensing Paradigms',
   'm3.xtbl.h1': 'Sensing Paradigm',
   'm3.xtbl.h2': 'Target Analytes',
   'm3.xtbl.h3': 'Temporal / Spatial Res.',
@@ -248,8 +259,8 @@ const I18N_EN = {
   'm7.s6.h': '6. Real-World (IRL) Clinical & Industrial Translation',
   'm7.s6.p': 'Microscale electrodes and picoampere-noise CMOS potentiostats are actively deployed across six real-world domains: (1) Awake human DBS surgery for real-time striatal dopamine mapping within 15–60 min IRB windows; (2) Adaptive closed-loop DBS (Neurochemostat / WINCS Harmoni / MAVEN) acting as a neurochemical thermostat to extend battery life and reduce dyskinesia and speech side effects; (3) Psychiatric & addiction drug R&D using 128-channel arrays and MAVEN to quantify Escitalopram (+42% 5-HT), cocaine, fentanyl, and oxycodone responses within minutes; (4) Soft NeuroString bioelectronics (SEBS/Polyimide <30 kPa) measuring real-time serotonin in the peristaltic gut–brain axis for IBS and depression; (5) MRI-compatible WINCS + BOLD fMRI linking nanomolar dopamine release to whole-brain network connectivity; and (6) Next-gen dual-mode neurochemical BCIs (PEDOT/CNT + PSB) recording motor spikes alongside emotional/motivational neurochemistry.',
   'm7.meth.h': '7. Methodology, Scope & Limitations',
-  'm7.meth.p': 'Quantitative metrics across this dashboard are synthesized from 33 primary peer-reviewed references (1992–2026). The interactive physics tools—the Langmuir + Butler–Volmer FSCV Simulator (Module 2), the Hall et al. Noise Calculator (Module 4), and the DBS ANN + Shannon Safety Explorer (Module 5)—use analytical equations and calibrated phenomenological models for educational and engineering co-design only; they are not clinical diagnostic or stimulation-prescribing devices.',
-  'm7.ref.h': '8. Primary References & Literature (33 Citations)',
+  'm7.meth.p': 'Quantitative metrics across this dashboard are synthesized from 35 primary peer-reviewed references (1992–2026). The interactive physics tools—the Langmuir + Butler–Volmer FSCV Simulator & PCR Lab (Module 2), the Pareto/Degradation/Transduction Suite (Module 3), the Hall et al. PSD Noise Lab (Module 4), and the Closed-Loop DBS ODE Race & Shannon/Cogan Safety Map (Module 5)—use analytical equations and calibrated phenomenological models for educational and engineering co-design only; they are not clinical diagnostic or stimulation-prescribing devices.',
+  'm7.ref.h': '8. Primary References & Literature (35 Citations)',
   'm8.badge': 'Module 8 · NeuroStat-USB v1.0 Benchtop Hardware & WebSerial Studio (~$77)',
   'm8.title': '4-Layer 3-Electrode USB FSCV Potentiostat & Real-Time WebSerial Voltammogram Studio',
   'm8.intro': 'Connect the <span class="formula-pill">ESP32-S3 + DAC8563 + LMP7721 + ADS8860</span> PCB directly to Chrome/Edge over USB-C (zero drivers required), or click <strong>Simulate Hardware (10 Hz)</strong> to test background subtraction (<span class="font-mono-tech">I_BG</span>), hardware <span class="font-mono-tech">DAC-B</span> analog cancellation, and live FSCV false-color plots right now.',
@@ -261,11 +272,15 @@ const I18N_EN = {
   'm8.lblRate': 'Potential Scan Rate',
   'm8.lblAbs': 'Hardware Analog Sub (DAC-B ABS)',
   'm8.lblCell': 'Benchtop Test Cell Preset (Phase 1 RC Dummy → Phase 2 Wet-Lab Beaker)',
+  'm8.cell.rc': 'Phase 1 · RC Dummy Cell (1.0 nF C0G + 10 MΩ · Chemical-Free)',
+  'm8.cell.cfme': 'Phase 2A · 7 µm CFME in PBS 7.4 (Ready for Dopamine Bolus)',
+  'm8.cell.spce': 'Phase 2B · Screen-Printed SPCE + 50 µM Ferricyanide (Use GAIN 0: 100 kΩ)',
   'm8.lblBolus': 'Transient Analyte Bolus Injector (Simulated / MCU Loopback)',
+  'm8.btnMix': '4-Analyte Mix',
   'm8.k1': 'Sweep Counter & Frame Rate',
   'm8.k2': 'ADS8860 Full-Scale Headroom',
-  'm8.k3': 'Net Oxidation Peak (ΔI_ox)',
-  'm8.k4': 'Subtracted Baseline Noise',
+  'm8.k3': 'Net Peak & PCR vs. Naive [DA]',
+  'm8.k4': 'Baseline Noise & Keithley Q-Stat',
   'm8.p1.tag': 'CH1 · TIA OSCILLOSCOPE',
   'm8.p1.title': 'Total Current (I_total) vs. Captured Background (I_BG)',
   'm8.p2.tag': 'CH2 · SUBTRACTED CV (ΔI)',
@@ -273,6 +288,7 @@ const I18N_EN = {
   'm8.p3.tag': 'CH3 · FSCV FALSE-COLOR PLOT',
   'm8.p3.title': '3D False-Color Plot (Time × Sweep Potential × ΔI)',
   'm8.logTitle': 'USB WebSerial Command Console & Stream Log (921600 baud JSON Protocol)',
+  'm8.cmdPlaceholder': 'Type MCU command: STATUS, GAIN 2, RATE 400, ABS ON, BOLUS 500...',
   'm8.btnSend': 'Send',
   'm8.hw.title': '4-Layer PCB Architecture, Verified SPICE Metrics & Priced JLCPCB BOM (~$77 Assembled)',
   'm8.hw.sub': 'Ratiometric REF5040 (4.096 V → 62.5 µV/LSB) yields exact integer 64 LSB/10 µs = 400.000 V/s sweeps with an exposed-gold 2.048 V guard ring around LMP7721.',
@@ -280,8 +296,8 @@ const I18N_EN = {
   'm8.tbl.h1': 'TIA Gain Range',
   'm8.tbl.h2': 'R_F || C_F (C0G)',
   'm8.tbl.h3': 'Linear Current Span',
-  'm8.tbl.h4': 'Phase Margin (@ 1 nF)',
-  'm8.tbl.h5': 'Input Noise (5 kHz BW)',
+  'm8.tbl.h4': 'f_-3dB & Phase Margin (@ 1 nF)',
+  'm8.tbl.h5': 'Input Noise (5 kHz / 1.5 kHz LPF)',
   'm8.tbl.h6': 'Target Benchtop Application',
   'm8.tbl.r0': 'Screen-Printed Carbon Electrode (SPCE) in PBS + Ferricyanide / Vitamin C beaker',
   'm8.tbl.r1': '7 µm CFME at fast 400–1000 V/s scan rates or high-area PEDOT-CNT coatings',
@@ -292,8 +308,10 @@ const I18N_EN = {
   'm8.f3': '3-electrode potentiostat SPICE netlist with behavioral dopamine cell & DAC-B ABS',
   'm8.f4': 'Deterministic 10 µs ISR C++ firmware with built-in virtual loopback mode',
   'gl.title': 'Glossary & Abbreviations',
+  'gl.placeholder': 'Search term (e.g., FSCV, CMOS, RPE, LoD)...',
 
-  'footer.title': 'Electrochemical Biosensors & CMOS Potentiostats for Neurotransmitter Monitoring'
+  'footer.title': 'Electrochemical Biosensors & CMOS Potentiostats for Neurotransmitter Monitoring',
+  'footer.edition': 'Editorial Precision Edition'
 };
 
 function t(thText, enText) {
@@ -350,6 +368,12 @@ function setLanguage(lang) {
     const key = el.getAttribute('data-i18n-html');
     if (!(key in TH_CACHE)) TH_CACHE[key] = el.innerHTML;
     el.innerHTML = currentLang === 'en' ? (I18N_EN[key] || TH_CACHE[key]) : TH_CACHE[key];
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (!(key in TH_CACHE)) TH_CACHE[key] = el.getAttribute('placeholder') || '';
+    el.setAttribute('placeholder', currentLang === 'en' ? (I18N_EN[key] || TH_CACHE[key]) : TH_CACHE[key]);
   });
 
   i18nRefreshHooks.forEach(fn => fn());

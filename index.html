@@ -152,7 +152,7 @@
 
           <div class="lg:col-span-7 grid grid-cols-1 gap-4">
             <div class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-5 space-y-1.5">
-              <div data-i18n="m0.q1.t" class="text-sm font-medium text-[#0f766e]">1. สรุปแล้วนี่คืออะไร? (What totally is this?)</div>
+              <div data-i18n="m0.q1.t" class="text-sm font-medium text-[#0f766e]">1. สรุปแล้วนี่คืออะไร? (What is this system?)</div>
               <p data-i18n="m0.q1.p" class="read-card-text text-[#334155]">
                 มันคือ “เครื่องวัดสารเคมีในสมองแบบเรียลไทม์” ปกติหมอต้องเจาะดูดน้ำในสมองไปตรวจในแล็บซึ่งรอนาน 10–20 นาที แต่งานวิจัยนี้ใช้ขั้วไฟฟ้าขนาดจิ๋ววัดการเปลี่ยนแปลงของโดปามีนและเซโรโทนินได้ทันทีทุกๆ 0.1 วินาที
               </p>
@@ -408,13 +408,24 @@
               <span class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-[#f8fafc] text-[#0f766e] border border-slate-200 font-semibold">Interactive</span>
             </div>
 
+            <!-- Waveform Selector -->
+            <div>
+              <label for="input-waveform" data-i18n="m2.sim.wf" class="block text-xs font-medium text-[#334155] mb-1">รูปคลื่นกวาดศักย์ไฟฟ้า (Waveform Protocol)</label>
+              <select id="input-waveform" class="w-full px-3 py-1.5 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs font-mono-tech text-[#0f172a] focus:outline-none focus:border-slate-500">
+                <option value="da_std" data-i18n="m2.wf.std" selected>Standard DA Triangle (-0.4 → +1.3 V)</option>
+                <option value="da_ext" data-i18n="m2.wf.ext">Extended DA Triangle (-0.4 → +1.45 V)</option>
+                <option value="ht_jackson" data-i18n="m2.wf.ht">Jackson 5-HT N-Shape (+0.2 → +1.0 → -0.1 V)</option>
+                <option value="steered" data-i18n="m2.wf.steered">Steered FSCV (-0.6 → +1.3 V Pre-Adsorption)</option>
+              </select>
+            </div>
+
             <!-- 1-Click FSCV Presets -->
             <div id="fscv-presets" class="flex flex-wrap gap-1.5">
-              <button type="button" data-rate="400" data-cdl="1.0" data-conc="250" data-k0="0.035" data-i18n="m2.pre.std" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Standard CFME</button>
-              <button type="button" data-rate="1000" data-cdl="0.8" data-conc="150" data-k0="0.035" data-i18n="m2.pre.fast" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Fast 5-HT (1000 V/s)</button>
-              <button type="button" data-rate="400" data-cdl="1.0" data-conc="40" data-k0="0.035" data-i18n="m2.pre.pd" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Parkinsonian Low-DA</button>
-              <button type="button" data-rate="400" data-cdl="1.8" data-conc="500" data-k0="0.048" data-i18n="m2.pre.cnt" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">High-Area CNT</button>
-              <button type="button" data-rate="400" data-cdl="0.9" data-conc="250" data-k0="0.004" data-i18n="m2.pre.foul" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Biofouled CFME (Low k⁰)</button>
+              <button type="button" data-rate="400" data-cdl="1.0" data-conc="250" data-k0="0.035" data-wf="da_std" data-i18n="m2.pre.std" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium pill-active transition">Standard CFME</button>
+              <button type="button" data-rate="1000" data-cdl="0.8" data-conc="150" data-k0="0.035" data-wf="ht_jackson" data-i18n="m2.pre.fast" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Fast 5-HT (1000 V/s)</button>
+              <button type="button" data-rate="400" data-cdl="1.0" data-conc="40" data-k0="0.035" data-wf="da_std" data-i18n="m2.pre.pd" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Parkinsonian Low-DA</button>
+              <button type="button" data-rate="400" data-cdl="1.8" data-conc="500" data-k0="0.048" data-wf="steered" data-i18n="m2.pre.cnt" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">High-Area CNT</button>
+              <button type="button" data-rate="400" data-cdl="0.9" data-conc="250" data-k0="0.004" data-wf="da_std" data-i18n="m2.pre.foul" class="fscv-preset-btn px-2.5 py-1 rounded-lg text-[11px] pill-inactive transition">Biofouled CFME (Low k⁰)</button>
             </div>
 
             <div class="space-y-4 pt-1">
@@ -469,6 +480,37 @@
                   <span>0.050 cm/s</span>
                 </div>
               </div>
+
+              <!-- Collapsible Ph.D. Physics Drawer (R_u, E_hold, f_rep) -->
+              <details class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3">
+                <summary class="cursor-pointer flex items-center justify-between text-xs font-medium text-[#0f172a] select-none">
+                  <span data-i18n="m2.adv.title">พารามิเตอร์ฟิสิกส์ขั้นสูง (R_u, E_hold, f_rep)</span>
+                  <span class="font-mono-tech text-[10px] text-[#0f766e]">Ph.D. Physics ▼</span>
+                </summary>
+                <div class="space-y-3 pt-3 mt-2 border-t border-slate-200">
+                  <div>
+                    <div class="flex justify-between text-[11px] font-medium mb-0.5">
+                      <span data-i18n-html="m2.adv.ru" class="text-[#334155]">ความต้านทานเนื้อเยื่อ <span class="font-mono-tech">R<sub>u</sub></span></span>
+                      <span id="label-ru" class="font-mono-tech font-bold text-[#0f172a]">50 kΩ</span>
+                    </div>
+                    <input id="input-ru" type="range" min="10" max="300" step="10" value="50" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-medium mb-0.5">
+                      <span data-i18n-html="m2.adv.ehold" class="text-[#334155]">ศักย์พักดูดซับ <span class="font-mono-tech">E<sub>hold</sub></span></span>
+                      <span id="label-ehold" class="font-mono-tech font-bold text-[#0f172a]">-0.40 V</span>
+                    </div>
+                    <input id="input-ehold" type="range" min="-0.60" max="0.20" step="0.05" value="-0.40" class="w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-medium mb-0.5">
+                      <span data-i18n-html="m2.adv.frep" class="text-[#334155]">ความถี่กวาดซ้ำ <span class="font-mono-tech">f<sub>rep</sub></span></span>
+                      <span id="label-frep" class="font-mono-tech font-bold text-[#0f172a]">10 Hz</span>
+                    </div>
+                    <input id="input-frep" type="range" min="10" max="90" step="5" value="10" class="w-full" />
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
 
@@ -505,6 +547,11 @@
               <span data-i18n-html="m2.sim.sbr" class="text-[#334155] font-medium">อัตราส่วนสัญญาณต่อพื้นหลัง (<span class="font-mono-tech">I<sub>redox</sub> / I<sub>BG</sub></span>):</span>
               <span id="metric-sbr" class="font-mono-tech text-sm font-bold text-[#0f172a]">0.81%</span>
             </div>
+
+            <div class="flex items-center justify-between bg-[#f8fafc] border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
+              <span data-i18n-html="m2.sim.ir" class="text-[#334155] font-medium">แรงดันตกคร่อมโอห์มิก (<span class="font-mono-tech">iR<sub>u</sub></span> Drop):</span>
+              <span id="metric-ir-drop" class="font-mono-tech text-xs font-bold text-[#0f766e]">24.8 mV</span>
+            </div>
           </div>
         </div>
 
@@ -533,6 +580,9 @@
           </div>
         </div>
       </div>
+
+      <!-- PCR Multi-Analyte Deconvolution & Keithley Q-Statistic Lab -->
+      <div id="pcr-deconv-lab"></div>
 
       <!-- ตารางกรอง 7 เทคนิคทางเคมีไฟฟ้า -->
       <div class="clinical-card p-6 space-y-4">
@@ -692,10 +742,10 @@
               เปรียบเทียบโวลแทมเมทรีบนขั้วคาร์บอน (<span class="font-mono-tech">FSCV / M-CSWV</span>) กับเซนเซอร์แสงพันธุกรรม (<span class="font-mono-tech">GRAB<sub>DA</sub> / dLight1</span>)<a href="#ref-30" class="cite-link">[30]</a><a href="#ref-31" class="cite-link">[31]</a> ทรานซิสเตอร์แอพทาเมอร์ที่ก้าวข้ามขีดจำกัดดีบาย (<span class="font-mono-tech">Aptamer-FET</span>)<a href="#ref-29" class="cite-link">[29]</a> และขั้วไฟฟ้าเอนไซม์อ้างอิงตัวเอง (<span class="font-mono-tech">Self-Referencing GluOx / GABAse MEA</span>)<a href="#ref-32" class="cite-link">[32]</a>
             </p>
           </div>
-          <span class="formula-pill self-start">4 Sensing Paradigms</span>
+          <span class="formula-pill self-start" data-i18n="m3.xpar.badge">5 Sensing Paradigms</span>
         </div>
 
-        <div id="paradigm-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        <div id="paradigm-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
         <div id="paradigm-detail-box" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-5"></div>
 
         <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
@@ -714,6 +764,11 @@
           </table>
         </div>
       </div>
+
+      <!-- Module 3 Physics Upgrades: Pareto Scatter, Chronic Degradation & Transduction Sandbox -->
+      <div id="mod3-pareto-lab"></div>
+      <div id="mod3-degradation-lab"></div>
+      <div id="mod3-transduction-sandbox"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -815,6 +870,9 @@
           </div>
         </div>
       </div>
+
+      <!-- Module 4: Log-Log CMOS Input-Referred Current Noise PSD & ENOB/FoM Lab -->
+      <div id="cmos-psd-lab-container"></div>
 
       <!-- ตัวเลือกเปรียบเทียบโทโพโลยีวงจร 3 แบบ + ตารางเปรียบเทียบ CMOS 6 รุ่น -->
       <div class="clinical-card p-6 space-y-5">
@@ -1009,6 +1067,12 @@
             </div>
           </div>
         </div>
+
+        <!-- Module 5: 2D Log-Log Shannon + Cogan Q_inj + V_comp Safety Envelope -->
+        <div id="dbs-safety-envelope-container"></div>
+
+        <!-- Module 5: 30 s Closed-Loop DBS 2-State ODE Race (Open-Loop vs PI vs MPC) -->
+        <div id="dbs-ode-race-container"></div>
       </div>
     </section>
 
@@ -1200,12 +1264,12 @@
               <h3 data-i18n="m7.meth.h" class="text-sm sm:text-base font-medium text-[#0f172a]">7. ระเบียบวิธี ขอบเขต และข้อจำกัดของแบบจำลอง (Methodology, Scope &amp; Limitations)</h3>
               <span class="acc-chevron">▼</span>
             </summary>
-            <p data-i18n="m7.meth.p">ข้อมูลตัวเลขในหน้าเว็บนี้สังเคราะห์จากเอกสารวิจัยปฐมภูมิที่ผ่านการตรวจสอบโดยผู้ทรงคุณวุฒิ (Peer-Reviewed Literature, 1992–2026) จำนวน 33 รายการ สำหรับเครื่องจำลองเชิงโต้ตอบทั้ง 3 ส่วน (FSCV Langmuir + Butler–Volmer Simulator ในโมดูล 2, ตัวคำนวณสัญญาณรบกวน Hall et al. ในโมดูล 4 และตัวสำรวจพารามิเตอร์ DBS ANN + Shannon Safety ในโมดูล 5) ใช้สมการทางฟิสิกส์เชิงวิเคราะห์และแบบจำลองเชิงปรากฏการณ์วิทยาที่ปรับเทียบค่าพารามิเตอร์จากงานวิจัยอ้างอิงเพื่อวัตถุประสงค์ทางการศึกษาและเปรียบเทียบเชิงวิศวกรรมเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยหรือกำหนดพารามิเตอร์ทางการแพทย์ในผู้ป่วยจริง</p>
+            <p data-i18n="m7.meth.p">ข้อมูลตัวเลขในหน้าเว็บนี้สังเคราะห์จากเอกสารวิจัยปฐมภูมิที่ผ่านการตรวจสอบโดยผู้ทรงคุณวุฒิ (Peer-Reviewed Literature, 1992–2026) จำนวน 35 รายการ สำหรับเครื่องจำลองเชิงโต้ตอบทั้ง 3 ส่วน (FSCV Langmuir + Butler–Volmer Simulator ในโมดูล 2, ตัวคำนวณสัญญาณรบกวน Hall et al. ในโมดูล 4 และตัวสำรวจพารามิเตอร์ DBS ANN + Shannon Safety ในโมดูล 5) ใช้สมการทางฟิสิกส์เชิงวิเคราะห์และแบบจำลองเชิงปรากฏการณ์วิทยาที่ปรับเทียบค่าพารามิเตอร์จากงานวิจัยอ้างอิงเพื่อวัตถุประสงค์ทางการศึกษาและเปรียบเทียบเชิงวิศวกรรมเท่านั้น ไม่ใช่เครื่องมือวินิจฉัยหรือกำหนดพารามิเตอร์ทางการแพทย์ในผู้ป่วยจริง</p>
           </details>
 
           <details open class="report-accordion">
             <summary>
-              <h3 data-i18n="m7.ref.h" class="text-sm sm:text-base font-medium text-[#0f172a]">8. เอกสารอ้างอิงและงานวิจัยปฐมภูมิ (Primary References &amp; Literature — 33 Citations)</h3>
+              <h3 data-i18n="m7.ref.h" class="text-sm sm:text-base font-medium text-[#0f172a]">8. เอกสารอ้างอิงและงานวิจัยปฐมภูมิ (Primary References &amp; Literature — 35 Citations)</h3>
               <span class="acc-chevron">▼</span>
             </summary>
             <div class="mt-3 pt-3 border-t border-slate-200 space-y-4 text-xs sm:text-sm">
@@ -1265,11 +1329,16 @@
                   <li id="ref-31"><a href="https://doi.org/10.1126/science.aat4422" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Patriarchi, Cho, Merten, Tian et al. (Science, 2018) — Ultrafast Neuronal Imaging of Dopamine Dynamics with Designed dLight1 Sensors</a></li>
                   <li id="ref-32"><a href="https://doi.org/10.1021/ac0010429" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Burmeister &amp; Gerhardt (Analytical Chemistry, 2001) — Self-Referencing Ceramic-Based Multisite Microelectrodes for L-Glutamate &amp; Non-Electroactive Analytes</a></li>
                   <li id="ref-33"><a href="https://doi.org/10.1109/10.126616" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Shannon, R. V. (IEEE Transactions on Biomedical Engineering, 1992) — A Model of Safe Levels for Electrical Stimulation (k &lt; 1.85 Boundary)</a></li>
+                  <li id="ref-34"><a href="https://doi.org/10.1146/annurev.bioeng.10.061807.160518" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Cogan, S. F. (Annual Review of Biomedical Engineering, 2008) — Neural Stimulation and Recording Electrodes (Charge-Injection Limits Q_inj)</a></li>
+                  <li id="ref-35"><a href="https://doi.org/10.1073/pnas.1613458114" target="_blank" rel="noopener noreferrer" class="text-[#0f766e] hover:underline">Arroyo-Curras, N., Somerson, J., Vieira, P. A., Ploense, K. L., Kippin, T. E. &amp; Plaxco, K. W. (PNAS, 2017) — Real-Time Measurement of Small Molecules Directly in Awake, Ambulatory Animals (E-AB SWV)</a></li>
                 </ol>
               </div>
             </div>
           </details>
         </article>
+
+        <!-- Interactive Searchable 35-Ref Evidence Matrix & BibTeX Exporter -->
+        <div id="evidence-matrix-root"></div>
       </div>
     </section>
 
@@ -1358,9 +1427,9 @@
                 โหมดเซลล์ทดสอบจำลอง (Phase 1 RC Dummy Cell → Phase 2 Wet-Lab Beaker)
               </label>
               <select id="ws-select-cell" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#0f172a] focus:outline-none focus:border-slate-500">
-                <option value="rc_dummy">Phase 1 · RC Dummy Cell (1.0 nF C0G + 10 MΩ · ไร้สารเคมี)</option>
-                <option value="cfme_pbs" selected>Phase 2A · ขั้ว 7 µm CFME ในสารละลาย PBS 7.4 (พร้อมฉีดโดปามีนทดสอบ)</option>
-                <option value="spce_fe">Phase 2B · ขั้วพิมพ์สกรีน SPCE + 50 µM Ferricyanide (ใช้คู่กับ GAIN 0: 100 kΩ)</option>
+                <option value="rc_dummy" data-i18n="m8.cell.rc">Phase 1 · RC Dummy Cell (1.0 nF C0G + 10 MΩ · ไร้สารเคมี)</option>
+                <option value="cfme_pbs" data-i18n="m8.cell.cfme" selected>Phase 2A · ขั้ว 7 µm CFME ในสารละลาย PBS 7.4 (พร้อมฉีดโดปามีนทดสอบ)</option>
+                <option value="spce_fe" data-i18n="m8.cell.spce">Phase 2B · ขั้วพิมพ์สกรีน SPCE + 50 µM Ferricyanide (ใช้คู่กับ GAIN 0: 100 kΩ)</option>
               </select>
             </div>
 
@@ -1369,18 +1438,33 @@
                 <span data-i18n="m8.lblBolus" class="text-xs font-medium text-[#0f172a]">จำลองการหยดสารตัวอย่างแบบพัลส์ (Transient Bolus Injection)</span>
                 <span id="ws-bolus-readout" class="font-mono-tech text-[11px] text-[#0f766e]">[Analyte]: 0 nM</span>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-bolus-da="250" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f766e] border border-slate-200 text-xs font-medium transition">
-                  +250 nM Dopamine
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-bolus-da="250" class="ws-bolus-btn px-2.5 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f766e] border border-slate-200 text-xs font-medium transition">
+                  +250 nM DA
                 </button>
-                <button type="button" data-bolus-da="500" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f766e] border border-slate-200 text-xs font-medium transition">
-                  +500 nM Dopamine
+                <button type="button" data-bolus-da="500" class="ws-bolus-btn px-2.5 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f766e] border border-slate-200 text-xs font-medium transition">
+                  +500 nM DA
                 </button>
-                <button type="button" data-bolus-da="1000" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 text-xs font-medium transition">
-                  +1.0 µM Dopamine
+                <button type="button" data-bolus-aa="200" class="ws-bolus-btn px-2.5 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 text-xs font-medium transition">
+                  +200 µM AA
                 </button>
-                <button type="button" data-bolus-aa="200" class="ws-bolus-btn px-3 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 text-xs font-medium transition">
-                  +200 µM Vitamin C (AA)
+                <button type="button" data-bolus-ht="120" class="ws-bolus-btn px-2.5 py-1.5 rounded-lg bg-[#f8fafc] hover:bg-[#f1f5f9] text-[#0f172a] border border-slate-200 text-xs font-medium transition">
+                  +120 nM 5-HT
+                </button>
+                <button type="button" data-bolus-mix="1" data-i18n="m8.btnMix" class="ws-bolus-btn px-2.5 py-1.5 rounded-lg bg-[#f1f5f9] hover:bg-slate-200 text-[#0f766e] border border-slate-300 text-xs font-medium transition">
+                  4-Analyte Mix
+                </button>
+              </div>
+              <!-- DSP & Stress-Test Toggles: 1.5 kHz Digital LPF, 50/60 Hz Hum, +40 mV Ag/AgCl Drift -->
+              <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-slate-200">
+                <button id="btn-ws-lpf" type="button" class="px-2.5 py-1 rounded-lg bg-[#f1f5f9] border border-slate-400 text-[11px] font-mono-tech font-medium text-[#0f766e] transition">
+                  1.5 kHz LPF: ON
+                </button>
+                <button id="btn-ws-hum" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono-tech text-[#334155] hover:border-slate-400 transition">
+                  50/60 Hz Hum: OFF
+                </button>
+                <button id="btn-ws-drift" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono-tech text-[#334155] hover:border-slate-400 transition">
+                  +40 mV Ag/AgCl Drift: OFF
                 </button>
               </div>
             </div>
@@ -1400,14 +1484,14 @@
             <div id="ws-kpi-fs-sub" class="text-[11px] text-[#0f766e] mt-0.5">Linear (No Clipping)</div>
           </div>
           <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
-            <div data-i18n="m8.k3" class="text-[11px] font-medium text-[#64748b]">กระแสพีคออกซิเดชันสุทธิ (ΔI_ox)</div>
+            <div data-i18n="m8.k3" class="text-[11px] font-medium text-[#64748b]">กระแสพีคสุทธิ &amp; PCR vs. Naive [DA]</div>
             <div id="ws-kpi-iox" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">0.00 nA</div>
-            <div id="ws-kpi-est-da" class="font-mono-tech text-[11px] text-[#475569] mt-0.5">Est. [DA] ≈ 0 nM</div>
+            <div id="ws-kpi-est-da" class="font-mono-tech text-[11px] text-[#0f766e] mt-0.5">PCR: 0 nM · Naive: 0 nM</div>
           </div>
-          <div class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5">
-            <div data-i18n="m8.k4" class="text-[11px] font-medium text-[#64748b]">สัญญาณรบกวนฐานหลังหักลบ</div>
+          <div id="ws-card-qstat" class="bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 transition">
+            <div data-i18n="m8.k4" class="text-[11px] font-medium text-[#64748b]">สัญญาณรบกวนฐาน &amp; Keithley Q-Stat</div>
             <div id="ws-kpi-noise" class="font-mono-tech text-lg font-bold text-[#0f172a] mt-0.5">-- pA_rms</div>
-            <div class="text-[11px] text-[#64748b] mt-0.5">VREF = 4.096 V Ratiometric</div>
+            <div id="ws-kpi-qstat" class="font-mono-tech text-[11px] text-[#0f766e] mt-0.5">Q = 0.00 (VALID &lt; 0.80)</div>
           </div>
         </div>
 
@@ -1466,7 +1550,7 @@
           </summary>
           <div class="mt-3 pt-3 border-t border-slate-200 space-y-2">
             <div class="flex gap-2">
-              <input id="ws-cmd-input" type="text" placeholder="Type MCU command: STATUS, GAIN 2, RATE 400, ABS ON, BOLUS 500..." class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono-tech text-xs text-[#0f172a] focus:outline-none focus:border-slate-500" />
+              <input id="ws-cmd-input" type="text" data-i18n-placeholder="m8.cmdPlaceholder" placeholder="พิมพ์คำสั่ง MCU: STATUS, GAIN 2, RATE 400, ABS ON, BOLUS 500..." class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono-tech text-xs text-[#0f172a] focus:outline-none focus:border-slate-500" />
               <button id="btn-ws-send" type="button" data-i18n="m8.btnSend" class="px-3.5 py-1.5 rounded-lg pill-active font-mono-tech text-xs font-medium hover:bg-[#0f766e] transition">Send</button>
             </div>
             <pre id="ws-serial-log" class="h-28 overflow-y-auto custom-scrollbar rounded-lg bg-[#0b1120] text-teal-300 p-3 font-mono-tech text-[11px] leading-relaxed">[NeuroStat-USB Studio] Ready. Click "Simulate Hardware (10 Hz)" or plug in an ESP32-S3 via USB-C.</pre>
@@ -1494,42 +1578,42 @@
                 <th data-i18n="m8.tbl.h1" class="py-3 px-4 font-semibold">ช่วงอัตราขยาย TIA</th>
                 <th data-i18n="m8.tbl.h2" class="py-3 px-4 font-semibold">R_F || C_F (C0G)</th>
                 <th data-i18n="m8.tbl.h3" class="py-3 px-4 font-semibold">พิสัยกระแสเชิงเส้น</th>
-                <th data-i18n="m8.tbl.h4" class="py-3 px-4 font-semibold">Phase Margin (@ 1 nF)</th>
-                <th data-i18n="m8.tbl.h5" class="py-3 px-4 font-semibold">สัญญาณรบกวนรวม (5 kHz)</th>
+                <th data-i18n="m8.tbl.h4" class="py-3 px-4 font-semibold">f_-3dB &amp; Phase Margin (@ 1 nF)</th>
+                <th data-i18n="m8.tbl.h5" class="py-3 px-4 font-semibold">สัญญาณรบกวน (5 kHz / 1.5 kHz LPF)</th>
                 <th data-i18n="m8.tbl.h6" class="py-3 px-4 font-semibold">การประยุกต์ใช้งาน</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 text-xs text-[#334155] bg-white font-mono-tech">
               <tr class="hover:bg-slate-50 transition">
                 <td class="py-3 px-4 font-bold text-[#0f172a]">GAIN 0</td>
-                <td class="py-3 px-4">100 kΩ || 150 pF</td>
-                <td class="py-3 px-4">±20.48 µA (625 pA/LSB)</td>
-                <td class="py-3 px-4 text-[#0f766e]">72.1° (Unconditional)</td>
-                <td class="py-3 px-4">255.1 pA_rms (@ 25 nF)</td>
+                <td class="py-3 px-4">100 kΩ || 100 pF</td>
+                <td class="py-3 px-4">±20.48 µA (625.0 pA/LSB)</td>
+                <td class="py-3 px-4 text-[#0f766e]">15.92 kHz · PM 89.5°</td>
+                <td class="py-3 px-4">106.9 / 93.6 pA_rms</td>
                 <td data-i18n="m8.tbl.r0" class="py-3 px-4 font-sans">ขั้วพิมพ์สกรีน SPCE ในบีกเกอร์ PBS + Ferricyanide / Vitamin C</td>
               </tr>
               <tr class="hover:bg-slate-50 transition">
                 <td class="py-3 px-4 font-bold text-[#0f172a]">GAIN 1</td>
-                <td class="py-3 px-4">1.00 MΩ || 15 pF</td>
+                <td class="py-3 px-4">1.00 MΩ || 10 pF</td>
                 <td class="py-3 px-4">±2,048 nA (62.5 pA/LSB)</td>
-                <td class="py-3 px-4 text-[#0f766e]">78.4°</td>
-                <td class="py-3 px-4">13.6 pA_rms</td>
+                <td class="py-3 px-4 text-[#0f766e]">15.92 kHz · PM 84.6°</td>
+                <td class="py-3 px-4">47.6 / 18.7 pA_rms</td>
                 <td data-i18n="m8.tbl.r1" class="py-3 px-4 font-sans">ขั้ว 7 µm CFME ที่อัตราเร็วสูง 400–1000 V/s หรือเคลือบ PEDOT-CNT</td>
               </tr>
               <tr class="hover:bg-slate-50 transition bg-[#f8fafc]">
                 <td class="py-3 px-4 font-bold text-[#0f766e]">GAIN 2 ★</td>
-                <td class="py-3 px-4">4.02 MΩ || 3.9 pF</td>
+                <td class="py-3 px-4">4.02 MΩ || 3.3 pF</td>
                 <td class="py-3 px-4">±509.5 nA (15.5 pA/LSB)</td>
-                <td class="py-3 px-4 text-[#0f766e]">68.5°</td>
-                <td class="py-3 px-4 font-semibold text-[#0f766e]">11.1 pA_rms (55.4 dB SNR)</td>
+                <td class="py-3 px-4 text-[#0f766e]">12.00 kHz · PM 78.1°</td>
+                <td class="py-3 px-4 font-semibold text-[#0f766e]">38.9 / 13.7 pA_rms</td>
                 <td data-i18n="m8.tbl.r2" class="py-3 px-4 font-sans">จุดเหมาะสมที่สุดสำหรับ 7 µm CFME @ 400 V/s (I_BG 400 nA ใช้พิสัย 81.6%)</td>
               </tr>
               <tr class="hover:bg-slate-50 transition">
                 <td class="py-3 px-4 font-bold text-[#0f172a]">GAIN 3 + ABS</td>
                 <td class="py-3 px-4">10.0 MΩ || 2.2 pF</td>
                 <td class="py-3 px-4">±204.8 nA (6.25 pA/LSB)</td>
-                <td class="py-3 px-4 text-[#0f766e]">66.1°</td>
-                <td class="py-3 px-4 font-semibold text-[#0f172a]">11.2 pA_rms (55.2 dB SNR)</td>
+                <td class="py-3 px-4 text-[#0f766e]">7.23 kHz · PM 79.2°</td>
+                <td class="py-3 px-4 font-semibold text-[#0f172a]">28.7 / 11.0 pA_rms</td>
                 <td data-i18n="m8.tbl.r3" class="py-3 px-4 font-sans">ความไวสูงสุด คู่กับวงจรหักล้างพื้นหลังแอนะล็อก DAC-B ผ่านตัวต้านทาน 2.00 MΩ</td>
               </tr>
             </tbody>
@@ -1572,7 +1656,7 @@
         <button id="btn-close-glossary" type="button" class="w-8 h-8 rounded-lg bg-[#f1f5f9] hover:bg-slate-200 text-[#334155] flex items-center justify-center text-sm transition" aria-label="Close">✕</button>
       </div>
       <div class="px-6 py-3 border-b border-slate-200">
-        <input id="glossary-search" type="search" placeholder="Search term (e.g., FSCV, CMOS, RPE, LoD)..." class="w-full px-3.5 py-2 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-slate-500" />
+        <input id="glossary-search" type="search" data-i18n-placeholder="gl.placeholder" placeholder="ค้นหาคำศัพท์ (เช่น FSCV, CMOS, RPE, LoD)..." class="w-full px-3.5 py-2 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs sm:text-sm text-[#0f172a] focus:outline-none focus:border-slate-500" />
       </div>
       <div id="glossary-list" class="p-6 overflow-y-auto custom-scrollbar space-y-2.5 text-xs sm:text-sm"></div>
     </div>
@@ -1581,7 +1665,7 @@
   <footer class="border-t border-slate-200 bg-white py-6 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748b]">
       <span data-i18n="footer.title">ระบบสำรวจไบโอเซนเซอร์ทางเคมีไฟฟ้าและวงจร CMOS สำหรับการตรวจวัดสารสื่อประสาทในสมอง</span>
-      <span class="font-mono-tech text-[#0f766e] font-medium">Light Clinical &amp; Laboratory Precision Edition</span>
+      <span data-i18n="footer.edition" class="font-mono-tech text-[#0f766e] font-medium">Editorial Precision Edition</span>
     </div>
   </footer>
 
@@ -1592,6 +1676,9 @@
 
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/electrochem_lab.js"></script>
+  <script src="js/cmos_dbs_lab.js"></script>
+  <script src="js/refs_export.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

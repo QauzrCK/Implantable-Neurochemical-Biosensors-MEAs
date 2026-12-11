@@ -27,7 +27,7 @@ Before locking the schematic, three candidate architectures were evaluated for J
 | Architecture Option | Est. BOM (1 board) | Input Noise (`5 kHz`, `1 nF`) | Step Glitch Immunity | Build Effort | Verdict |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **A. MCU Internal 12-bit DAC/ADC** (`STM32G4` bare) | ~$22 | ~3,500 pA<sub>rms</sub> | Poor (`805 µV` DAC step → `80 nA` spikes on `1 nF`) | Easy | ❌ Insufficient dynamic range for `<10 nA` DA atop `400 nA` $I_{\text{BG}}$ |
-| **B. Precision Ratiometric 16-bit SPI + 4-Range TIA + ABS (`ESP32-S3` + `DAC8563` + `LMP7721` + `ADS8860`)** | **~$68** | **~18–45 pA<sub>rms</sub>** (`10 MΩ` / `4.02 MΩ`) | **Excellent** (`62.5 µV` ratiometric integer steps + `25 kHz` Bessel reconstruction) | **Moderate (JLCPCB 4-Layer SMT)** | ✅ **RECOMMENDED SWEET SPOT** |
+| **B. Precision Ratiometric 16-bit SPI + 4-Range TIA + ABS (`ESP32-S3` + `DAC8563` + `LMP7721` + `ADS8860`)** | **~$68** | **~38.6 pA<sub>rms</sub>** (`5 kHz` analog) / **~11.2 pA<sub>rms</sub>** (`1.5 kHz` digital LPF) | **Excellent** (`62.5 µV` ratiometric integer steps + `25 kHz` Bessel reconstruction) | **Moderate (JLCPCB 4-Layer SMT)** | ✅ **RECOMMENDED SWEET SPOT** |
 | **C. Bipolar `±12 V` Discrete Integrator / Lock-In Benchtop** | ~$195 | ~15 pA<sub>rms</sub> | Excellent | High (split switching rails, large enclosure) | ⚠️ Overkill cost/size for single-channel USB FSCV |
 
 ---
@@ -64,21 +64,22 @@ During the anodic sweep ($dE_{\text{cell}}/dt > 0$, dopamine oxidizing $\text{DA
 
 $$V_{\text{TIA}} = V_{\text{VGND}} + \left(I_{\text{cell}} - I_{\text{ABS}}\right) R_F$$
 
-Each feedback resistor $R_F$ is paired with a `C0G/NP0` feedback capacitor $C_F$ chosen for both **`~10.5 kHz` closed-loop signal bandwidth** (preserving the `8.5 ms` CV shape without peak attenuation) and **$>65^\circ$ phase margin** with up to `C_dl = 2 nF` (`GBP = 17 MHz` for `LMP7721`):
+Each feedback resistor $R_F$ is paired with a `C0G/NP0` feedback capacitor $C_F$ (switched via `TMUX1104`, $R_{\text{on}} = 2.0\text{ }\Omega$, $C_{\text{off}} = 5.5\text{ pF}$, $C_{\text{on}} = 12\text{ pF}$) chosen for both **`7.2–15.9 kHz` closed-loop signal bandwidth** (preserving the `8.5 ms` CV shape without peak attenuation) and **$>75^\circ$ phase margin** with `C_dl = 1.0 nF` + `29 pF` cable/switch/op-amp input parasitics (`GBP = 17 MHz` for `LMP7721`):
 
-$$C_{F,\text{crit}} = \sqrt{\frac{C_{\text{in}} + C_{\text{dl}}}{2\pi \cdot R_F \cdot f_{\text{GBP}}}}$$
+$$C_{F,\text{crit}} = \sqrt{\frac{C_{\text{in}} + C_{\text{cable}} + C_{\text{sw}} + C_{\text{dl}}}{2\pi \cdot R_F \cdot f_{\text{GBP}}}}$$
 
-| Gain Index | $R_F$ (`0.1%`) | $C_F$ (`C0G`) | $f_{-3\text{dB}}$ | Linear Span (`±2.048 V`) | ADC LSB (`16-bit`) | Resistor Thermal Noise (`5 kHz` eq. BW) | Target Electrode / Experiment |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`GAIN 0`** | `100 kΩ` | `150 pF` | `10.6 kHz` | `±20.48 µA` | `625.0 pA` | `36.0 pA_rms` | Macro SPCE (`2–4 mm` carbon screen-printed) in Ferricyanide / Ascorbate |
-| **`GAIN 1`** | `1.00 MΩ` | `15 pF` | `10.6 kHz` | `±2,048 nA` | `62.5 pA` | `11.4 pA_rms` | Standard `7 µm` CFME (`400–1000 V/s`) or high-area `PEDOT-CNT` |
-| **`GAIN 2`** | `4.02 MΩ` | `3.9 pF` | `10.1 kHz` | `±509.5 nA` | `15.5 pA` | `5.7 pA_rms` | **Sweet-spot `7 µm` CFME @ `400 V/s`** (`400 nA` $I_{\text{BG}}$ uses `78%` ADC FS!) |
-| **`GAIN 3`** | `10.0 MΩ` | `2.2 pF` | `7.23 kHz` | `±204.8 nA` | `6.25 pA` | `3.6 pA_rms` | Low-noise `100–200 V/s` FSCV, SWV, or **`400 V/s` with `DAC-B` Analog Background Sub (`ABS`)** |
+| Gain Index | $R_F$ (`0.1%`) | $C_F$ (`C0G`) | $f_{-3\text{dB}}$ | Phase Margin (`1 nF`) | Linear Span (`±2.048 V`) | ADC LSB (`16-bit`) | Total Noise (`5 kHz` Analog BW) | Total Noise (`1.5 kHz` Digital LPF) | Target Electrode / Experiment |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`GAIN 0`** | `100 kΩ` | `100 pF` | `15.92 kHz` | `89.5°` | `±20.48 µA` | `625.0 pA` | `106.9 pA_rms` | `93.6 pA_rms` | Macro SPCE (`2–4 mm` carbon screen-printed) in Ferricyanide / Ascorbate |
+| **`GAIN 1`** | `1.00 MΩ` | `10 pF` | `15.92 kHz` | `84.6°` | `±2,048 nA` | `62.5 pA` | `47.6 pA_rms` | `18.7 pA_rms` (`11.3` 2nd-ord) | Standard `7 µm` CFME (`400–1000 V/s`) or high-area `PEDOT-CNT` |
+| **`GAIN 2`** | `4.02 MΩ` | `3.3 pF` | `12.00 kHz` | `78.1°` | `±509.5 nA` | `15.5 pA` | **`38.6 pA_rms`** | **`13.7 pA_rms`** (`5.4` 2nd-ord) | **Sweet-spot `7 µm` CFME @ `400 V/s`** (`400 nA` $I_{\text{BG}}$ uses `78.5%` ADC FS) |
+| **`GAIN 3 + ABS`** | `10.0 MΩ` | `2.2 pF` | `7.23 kHz` | `79.2°` | `±204.8 nA` | `6.25 pA` | **`28.7 pA_rms`** | **`11.2 pA_rms`** (`5.7` 2nd-ord) | Low-noise `100–200 V/s` FSCV, SWV, or **`400 V/s` with `DAC-B` Analog Background Sub (`ABS`)** |
 
-> **Total Input-Referred Current Noise (`GAIN 2 = 4.02 MΩ`, `C_dl = 1 nF`, `BW = 5 kHz`):**  
-> Combining thermal resistor noise ($5.7\text{ pA}_{\text{rms}}$), `LMP7721` current noise ($0.01\text{ pA}/\sqrt{\text{Hz}} \to 0.9\text{ pA}_{\text{rms}}$), and op-amp voltage noise coupled across $C_{\text{dl}} = 1\text{ nF}$ ($i_{n,v} = e_n \cdot 2\pi B C_{\text{dl}} / \sqrt{3}$, where $e_n \approx 7\text{ nV}/\sqrt{\text{Hz}}$):  
-> $$i_{n,\text{total}} = \sqrt{i_{n,R}^2 + i_{n,i}^2 + \frac{(2\pi C_{\text{dl}} e_n)^2 B^3}{3}} \approx \mathbf{19.4\text{ pA}_{\text{rms}}\text{ (open)} \;\to\; 38.6\text{ pA}_{\text{rms}}\text{ (1 nF load)}}$$  
-> Giving an **LoD ($3\sigma$) of `~115 pA`** (`~8.8 nM` dopamine on bare CFME at `13 nA/µM`, or **`~2.5 nM` on `PEDOT:Nafion`** at `46 nA/µM`)!
+> **Canonical Total Input-Referred Current Noise Budget (`C_dl = 1.0 nF` CFME + `29 pF` cable/switch/op-amp parasitics):**  
+> Integrating the full physical PSD across the cascaded TIA closed-loop pole ($f_{-3\text{dB}}$) and analog/digital low-pass filter—including $R_F$ thermal noise ($4k_BT/R_F$, plus $R_{\text{ABS}} = 2.00\text{ M}\Omega$ thermal noise when ABS is active), `LMP7721` current noise ($i_n = 10\text{ fA}/\sqrt{\text{Hz}}$), **both** `LMP7721` ($e_n = 7\text{ nV}/\sqrt{\text{Hz}}$, $f_c = 30\text{ Hz}$) and `OPA2320` Control Amp + `2 kΩ` reconstruction-filter voltage noise ($e_{n,\text{eff}} \approx 11.4\text{ nV}/\sqrt{\text{Hz}}$) coupled across $C_{\text{dl}}$ as $S_{i,v}(f) = S_v(f)\cdot(2\pi f C_{\text{tot}})^2$, and `4×` oversampled `ADS8860` 16-bit quantization noise:
+> $$i_{n,\text{total}} = \sqrt{\int_{1\text{ Hz}}^{500\text{ kHz}} \left[\frac{4k_BT}{R_{F,\text{eq}}} + i_n^2 + S_{v,\text{eff}}(f)\!\left(\frac{1}{R_F^2} + (2\pi f C_{\text{tot}})^2\right)\right] |H_{\text{TIA}}(f)|^2 |H_{\text{LPF}}(f)|^2 \, df + \sigma_{q,\text{OSR4}}^2}$$
+> - **Analog `5 kHz` BW (1st-order):** **`~38.6 pA_rms`** on `GAIN 2 (4.02 MΩ || 3.3 pF)` (`28.7 pA_rms` on `GAIN 3 + ABS`), giving an unfiltered analog **LoD ($3\sigma$) of `~116 pA`** (`~8.9 nM` DA on bare CFME at `13 nA/µM`, or `~2.5 nM` on `PEDOT:Nafion`).
+> - **Digital `1.5 kHz` LPF (1st-order post-ADC):** Drops noise to **`~11.2 pA_rms`** on `GAIN 3 + ABS` (`~13.7 pA_rms` on `GAIN 2`, or `~5.4–5.7 pA_rms` with a 2nd-order zero-phase Butterworth LPF)—a **~3.4× SNR boost** (`LoD ~34 pA` / `~2.6 nM` bare CFME) because the $f^2$-peaked $e_n \cdot 2\pi f C_{\text{dl}}$ term falls as $B^{3/2}$, while preserving `>99%` of the `8.5 ms` dopamine oxidation peak shape!
 
 ---
 
@@ -139,7 +140,7 @@ Follow these 4 vertical milestones in strict order—never connect biological/we
 
 | # | Failure Mode | Early Warning Symptom | Root Cause | Built-In Hardware/Firmware Mitigation |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **TIA Ringing / `100–500 kHz` Oscillation** | Huge rail-to-rail fuzzy band or clipped ADC codes when electrode touches solution | High $C_{\text{dl}}$ + cable capacitance ($>50\text{ pF}$) eroding op-amp loop phase margin | Matched `C0G` $C_F$ across every $R_F$ (`1.5–150 pF`), `47 Ω + 47 pF` compensation on Control Amp, and `< 15 cm` `WE` lead |
+| **1** | **TIA Ringing / `100–500 kHz` Oscillation** | Huge rail-to-rail fuzzy band or clipped ADC codes when electrode touches solution | High $C_{\text{dl}}$ + cable + `TMUX1104` switch capacitance ($>50\text{ pF}$) eroding op-amp loop phase margin | Matched `C0G` $C_F$ across every $R_F$ (`2.2–100 pF`), `47 Ω + 47 pF` compensation on Control Amp, and `< 15 cm` `WE` lead |
 | **2** | **`50 / 60 Hz` Mains Hum (`±10 nA` Ripples)** | Diagonal stripes across the FSCV Color Plot at `50 Hz` (`10 Hz` alias = DC/slow beat!) | Unshielded beaker acting as capacitive antenna to room lighting / laptop charger | Place beaker inside grounded Faraday tin tied to `AGND` banana jack; run laptop on battery or add `ADuM3160` USB isolator |
 | **3** | **Surface Leakage Drift on `10 MΩ` Range** | Slow baseline offset (`> 5 nA`) changing with humidity or fingerprints | Flux residue across `LMP7721` `Pin 8` (`WE`) | Driven **`V_VGND` copper guard ring** on Top & Bottom layers with **exposed solder-mask keepout** + ultrasonic IPA cleaning after assembly |
 | **4** | **CFME Over-Oxidation / Etching** | Background current $I_{\text{BG}}$ shrinks rapidly over minutes; peak shifts | Holding or sweeping `E_cell > +1.4 V` continuously or open-circuit `RE` | Firmware hard-clamps `E_cell ∈ [-0.6 V, +1.4 V]` in FSCV mode; `10 MΩ` bleed/fault resistor detects disconnected `RE` before `CE` rails |

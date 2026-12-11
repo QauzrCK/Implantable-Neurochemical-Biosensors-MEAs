@@ -336,19 +336,80 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   margin: 0.35rem 0;
 }
 
-/* Clean Print / PDF Export */
+/* Clean Print / Manuscript PDF Export */
 @media print {
-  header, #reading-progress, #back-to-top, #btn-copy-research, #btn-toggle-report, #btn-print-report, #btn-copy-bibtex {
+  header,
+  #reading-progress,
+  #back-to-top,
+  #glossary-modal,
+  #cite-hover-popover,
+  #btn-copy-research,
+  #btn-toggle-report,
+  #btn-print-report,
+  #btn-copy-bibtex,
+  #btn-copy-permalink,
+  #btn-export-cmos-csv,
+  #fscv-presets,
+  #dbs-presets,
+  #module-8 details,
+  #btn-ws-connect,
+  #btn-ws-loopback,
+  #btn-ws-capbg,
+  #btn-ws-csv,
+  .ws-bolus-btn,
+  #btn-ws-lpf,
+  #btn-ws-hum,
+  #btn-ws-drift,
+  input[type="range"],
+  button[data-export-png] {
     display: none !important;
   }
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  html,
+  html.dark,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .clinical-card {
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .module-divider {
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 1rem !important;
+    margin-top: 1rem !important;
+  }
+  .clinical-card,
+  .report-accordion,
+  .eq-card {
+    background: #ffffff !important;
     box-shadow: none !important;
     border-color: #cbd5e1 !important;
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .chart-box,
+  .chart-box-sm {
+    height: 210px !important;
+    break-inside: avoid;
+  }
+  canvas {
+    max-width: 100% !important;
+  }
+  table {
+    font-size: 10px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  a.cite-link {
+    color: #0f766e !important;
   }
 }

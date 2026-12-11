@@ -1,6 +1,8 @@
 * =========================================================================
 * Track 3 Digital Twin: Full Single-Supply (+5V / +4.096V VREF / +2.048V VGND)
-* 3-Electrode FSCV Potentiostat with LMP7721 17-MHz Macromodel & DAC-B ABS
+* 3-Electrode FSCV Potentiostat with LMP7721 17-MHz Macromodel, White+1/f
+* Noise Sources, TMUX1104 Switch Parasitics, Langmuir+Diffusion Kinetics,
+* Shaped DAC-B ABS, and AC Loop-Gain / Phase-Margin Testbench
 * Compatible with LTspice XVII/24 and Ngspice
 * =========================================================================
 
@@ -13,14 +15,23 @@
 .param da_nM=250           ; Dopamine concentration (nM)
 .param sht_nM=80           ; Serotonin (5-HT) concentration (nM)
 .param aa_uM=100           ; Ascorbic acid interferent concentration (uM)
+.param da_kads=0.25        ; DA Langmuir adsorption affinity (uM^-1)
+.param sht_kads=0.35       ; 5-HT Langmuir adsorption affinity (uM^-1)
 
-* Gain Selection:
-*   GAIN 2 (ABS=0): r_f=4.02Meg, c_f=3.9p, abs_en=0
-*   GAIN 3 (ABS=1): r_f=10.0Meg, c_f=1.5p, abs_en=1 (cancels 380 nA I_BG!)
+* Canonical NeuroStat-USB v1.0 Gain Table (reconciled with README & firmware_sim.js):
+*   GAIN 0 (Macro SPCE) : r_f=100k,    c_f=100p,  abs_en=0  (f3dB=15.92 kHz, PM=89.5 deg)
+*   GAIN 1 (High-Speed) : r_f=1.00Meg, c_f=10p,   abs_en=0  (f3dB=15.92 kHz, PM=84.6 deg)
+*   GAIN 2 (CFME Sweet) : r_f=4.02Meg, c_f=3.3p,  abs_en=0  (f3dB=12.00 kHz, PM=78.1 deg)
+*   GAIN 3 (Max Sens)   : r_f=10.0Meg, c_f=2.2p,  abs_en=1  (f3dB= 7.23 kHz, PM=79.2 deg)
 .param r_f=10.0Meg
-.param c_f=1.5p
+.param c_f=2.2p
 .param abs_en=1            ; 1 = Enable DAC-B Analog Background Subtraction, 0 = Off
 .param r_abs=2.00Meg       ; Precision 0.1% ABS injection resistor
+
+* TMUX1104 4:1 Low-Leakage Analog Switch Parasitics
+.param r_mux_on=2.0        ; Active gain-switch on-resistance (Ohm)
+.param c_mux_on=12p        ; Active channel drain capacitance (F)
+.param c_mux_off=16.5p     ; 3 unselected channels (3 x 5.5 pF) at WE summing node (F)
 
 * --- 1. Power & Ratiometric Reference Rails ---
 V_AVDD  avdd   0  DC 5.000
@@ -40,18 +51,20 @@ C_rec1 n_f1   vgnd 6.8n
 R_rec2 n_f1   n_cmd 1.0k
 C_rec2 n_cmd  vgnd 6.8n
 
-* --- 3. DAC8563 Ch-B: Analog Background Subtraction (ABS) ---
-* Injects I_ABS = (V_VGND - V_DACB) / R_ABS into WE summing node
-* Cancels +/- 380 nA rectangular C_dl*v charging current so 10 MOhm TIA stays in range
-B_dacb n_dacb 0 V = {
+* --- 3. DAC8563 Ch-B: RC-Shaped Analog Background Subtraction (ABS) ---
+* Injects I_ABS = (V_VGND - V_DACB_FILT) / R_ABS into WE summing node
+* RC pre-shaping (tau = 15 us = R_sol * C_dl) eliminates turnaround glitches
+B_dacb_raw n_dacb_raw 0 V = {
 +  2.048 - abs_en * (
-+    IF(TIME >= 1.00m & TIME < 5.25m,  0.760,
-+    IF(TIME >= 5.25m & TIME <= 9.50m, -0.760, 0.0))
++    IF(TIME >= 1.00m & TIME < 5.25m,  0.790,
++    IF(TIME >= 5.25m & TIME <= 9.50m, -0.790, 0.0))
 +  )
 + }
-R_abs_inj n_dacb n_we {r_abs}
+R_abs_rc  n_dacb_raw n_dacb 1.5k
+C_abs_rc  n_dacb     vgnd   10n
+R_abs_inj n_dacb     n_we   {r_abs}
 
-* --- 4. Control Amplifier (OPA2320, 20 MHz GBW) + 47 Ohm / 47 pF Lead Comp ---
+* --- 4. Control Amplifier (OPA2320, 20 MHz GBW, 7 nV/rtHz) + Lead Comp ---
 X_ctrl n_cmd n_re_fb avdd 0 n_ce_raw OPA_FAST
 R_ce_iso n_ce_raw n_ce 47
 C_ce_comp n_ce_raw n_re_fb 47p
@@ -64,44 +77,81 @@ R_leak  n_we n_re {r_shunt}
 C_cab   n_we vgnd {c_cable}
 
 * Multi-Analyte Behavioral Faradaic Current (E_cell = V(n_we) - V(n_re))
-*   - Dopamine (DA): Ox +0.60 V, Red -0.20 V (13.0 nA/uM @ 400 V/s)
-*   - Serotonin (5-HT): Ox +0.54 V, narrow peak, Red +0.05 V (18.0 nA/uM @ 400 V/s)
-*   - Ascorbate (AA): Broad irreversible anodic wave > +0.28 V
+*   - Dopamine (DA): Langmuir adsorption (v^1 scaling, saturation theta = C/(1+K*C)),
+*     Ox +0.60 V (13.0 nA/uM @ 400 V/s), Red -0.20 V (-8.06 nA/uM)
+*   - Serotonin (5-HT): Langmuir adsorption (v^1 scaling),
+*     Ox +0.54 V (18.0 nA/uM @ 400 V/s), Red +0.05 V (-7.20 nA/uM)
+*   - Ascorbate (AA): Randles-Sevcik diffusion (sqrt(v) scaling),
+*     Broad irreversible anodic wave > +0.28 V
 B_faradaic n_we n_re I = {
 +  IF(ddt(V(n_we, n_re)) > 0,
-+     (13.0n * (da_nM/1000)  * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.60)/0.15, 2))
-+   + (18.0n * (sht_nM/1000) * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.54)/0.10, 2))
-+   + (0.012n * aa_uM        * sqrt(v_scan/400)) / (1 + exp(-(V(n_we, n_re) - 0.35)/0.09)),
-+    -(8.06n * (da_nM/1000)  * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) + 0.20)/0.17, 2))
-+   - (7.20n * (sht_nM/1000) * sqrt(v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.05)/0.12, 2))
++     (13.0n * ((da_nM/1000)/(1 + da_kads*(da_nM/1000)))   * (v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.60)/0.15, 2))
++   + (18.0n * ((sht_nM/1000)/(1 + sht_kads*(sht_nM/1000))) * (v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.54)/0.10, 2))
++   + (0.014n * aa_uM                                       * sqrt(v_scan/400)) / (1 + exp(-(V(n_we, n_re) - 0.34)/0.09)),
++    -(8.06n * ((da_nM/1000)/(1 + da_kads*(da_nM/1000)))   * (v_scan/400)) * exp(-pow((V(n_we, n_re) + 0.20)/0.17, 2))
++   - (7.20n * ((sht_nM/1000)/(1 + sht_kads*(sht_nM/1000))) * (v_scan/400)) * exp(-pow((V(n_we, n_re) - 0.05)/0.12, 2))
 +  )
 + }
 
-* --- 6. LMP7721 Femtoampere TIA (17 MHz GBP, 3 fA I_B, 7 nV/rtHz) ---
+* --- 6. LMP7721 Femtoampere TIA + TMUX1104 Switch Parasitics + AC Loop Probe ---
 * V_TIA = V_VGND + (I_cell - I_ABS) * R_F
 X_tia vgnd n_we avdd 0 n_tia LMP7721_MODEL
-R_fb  n_we n_tia {r_f}
-C_fb  n_we n_tia {c_f}
+R_mux_on  n_tia    n_fb_sw   {r_mux_on}
+C_mux_on  n_fb_sw  vgnd      {c_mux_on}
+C_mux_off n_we     vgnd      {c_mux_off}
+
+* Middlebrook/Tian AC Loop-Gain Injection Source (AC 0 for .tran/.noise; set AC 1 for .ac PM test)
+V_loop_inj n_fb_sw n_fb_loop DC 0 AC 0
+R_fb  n_we n_fb_loop {r_f}
+C_fb  n_we n_fb_loop {c_f}
 
 * Anti-Aliasing RC Filter before ADS8860 16-bit SAR ADC (fc = 159 kHz)
 R_aaf n_tia n_adc 100
 C_aaf n_adc 0     10n
 
 * =========================================================================
-* Subcircuit Macromodels (Single-Pole GBP + Rail Clamping + Input Parasitics)
+* Subcircuit Macromodels (Single-Pole GBP + White & 1/f Voltage/Current Noise)
 * =========================================================================
+.model D_FLICKER_LMP D(IS=1e-14 N=1 KF=2.20e-15 AF=1)
+.model D_FLICKER_OPA D(IS=1e-14 N=1 KF=7.33e-15 AF=1)
+.model D_CLEAN       D(IS=1e-14 N=1 KF=0        AF=1)
+
 .subckt LMP7721_MODEL inp inn vdd vss out
+* Input common-mode capacitances & 3 fA femtoampere bias current
 C_in_cm1 inp vss 5.5p
 C_in_cm2 inn vss 5.5p
 I_bias1  inn vss 3f
-G_gm 0 n_int VALUE = { 1e-2 * (V(inp) - V(inn)) }
+* White voltage noise (e_n0 = 7.0 nV/rtHz via R_vn = 2943 Ohm at 300.15 K)
+R_vn     n_vn 0 2943
+* 1/f flicker voltage noise (f_c = 30 Hz via zero-DC-offset differential diode pair)
+I_fn1    0 n_fn1 DC 1m
+D_fn1    n_fn1 0 D_FLICKER_LMP
+I_fn2    0 n_fn2 DC 1m
+D_fn2    n_fn2 0 D_CLEAN
+E_vn_tot inp_n inp VALUE = { V(n_vn) + (V(n_fn1) - V(n_fn2)) }
+* White input current noise (i_n0 = 10 fA/rtHz via 1 kOhm thermal ref + VCCS)
+R_in_ref n_inref 0 1k
+G_in     inn 0 n_inref 0 2.456e-6
+* Single-pole 17.0 MHz GBP gain stage + rail clamping
+G_gm 0 n_int VALUE = { 1e-2 * (V(inp_n) - V(inn)) }
 R_p  n_int 0 10Meg               ; A_ol = 100 dB (1e5)
 C_p  n_int 0 93.6p               ; f_p = 170 Hz -> GBP = 17.0 MHz
 B_out out 0 V = { LIMIT(V(n_int), V(vss)+0.02, V(vdd)-0.02) }
 .ends LMP7721_MODEL
 
 .subckt OPA_FAST inp inn vdd vss out
-G_gm 0 n_int VALUE = { 1e-2 * (V(inp) - V(inn)) }
+* White voltage noise (e_n0 = 7.0 nV/rtHz) + 1/f flicker (f_c = 100 Hz)
+R_vn     n_vn 0 2943
+I_fn1    0 n_fn1 DC 1m
+D_fn1    n_fn1 0 D_FLICKER_OPA
+I_fn2    0 n_fn2 DC 1m
+D_fn2    n_fn2 0 D_CLEAN
+E_vn_tot inp_n inp VALUE = { V(n_vn) + (V(n_fn1) - V(n_fn2)) }
+* White input current noise (i_n0 = 10 fA/rtHz)
+R_in_ref n_inref 0 1k
+G_in     inn 0 n_inref 0 2.456e-6
+* Single-pole 20.0 MHz GBP gain stage + rail clamping
+G_gm 0 n_int VALUE = { 1e-2 * (V(inp_n) - V(inn)) }
 R_p  n_int 0 10Meg
 C_p  n_int 0 79.6p               ; GBP = 20.0 MHz
 B_out out 0 V = { LIMIT(V(n_int), V(vss)+0.02, V(vdd)-0.02) }
@@ -112,7 +162,14 @@ B_out out 0 V = { LIMIT(V(n_int), V(vss)+0.02, V(vdd)-0.02) }
 .tran 5u 11m 0 5u
 
 * 2) Input-Referred Noise Analysis (uncomment to run AC noise sweep 1 Hz - 100 kHz):
+*    Includes R_F, R_ABS, R_rec, LMP7721 + OPA2320 white + 1/f voltage & current noise
 * .noise V(n_adc) V_daca dec 50 1 100k
+
+* 3) TIA Loop-Gain & Phase-Margin Verification (set V_loop_inj AC 1 & uncomment):
+*    Plot -V(n_fb_loop)/V(n_fb_sw) to verify PM > 75 deg across all 4 GAIN settings
+* .ac dec 100 10 10Meg
+* .meas ac f_unity WHEN mag(V(n_fb_loop)/V(n_fb_sw))=1
+* .meas ac phase_margin_deg FIND 180+ph(V(n_fb_loop)/V(n_fb_sw)) WHEN mag(V(n_fb_loop)/V(n_fb_sw))=1
 
 .backanno
 .end

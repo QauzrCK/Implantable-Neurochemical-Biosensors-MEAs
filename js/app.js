@@ -178,7 +178,18 @@ function initFscvSimulatorModule() {
   const sliderCdl = document.getElementById('input-cdl');
   const sliderConc = document.getElementById('input-conc');
   const sliderK0 = document.getElementById('input-k0');
+  const selWaveform = document.getElementById('input-waveform');
+  const sliderRu = document.getElementById('input-ru');
+  const sliderEhold = document.getElementById('input-ehold');
+  const sliderFrep = document.getElementById('input-frep');
   const c = getChartThemeColors();
+
+  const WF_META = {
+    da_std:     { eHold: -0.40, excursionV: 3.40, xMin: -0.45, xMax: 1.35, label: '-0.4 V → +1.3 V → -0.4 V' },
+    da_ext:     { eHold: -0.40, excursionV: 3.70, xMin: -0.45, xMax: 1.50, label: '-0.4 V → +1.45 V → -0.4 V' },
+    ht_jackson: { eHold:  0.20, excursionV: 2.20, xMin: -0.15, xMax: 1.05, label: '+0.2 V → +1.0 V → -0.1 V → +0.2 V' },
+    steered:    { eHold: -0.60, excursionV: 3.80, xMin: -0.65, xMax: 1.35, label: '-0.6 V → +1.3 V → -0.6 V' }
+  };
 
   const ctxRaw = document.getElementById('fscvRawChart').getContext('2d');
   fscvRawChart = new Chart(ctxRaw, {
@@ -305,18 +316,28 @@ function initFscvSimulatorModule() {
     const cdl = Number(sliderCdl.value);
     const conc = Number(sliderConc.value);
     const k0 = sliderK0 ? Number(sliderK0.value) : 0.035;
+    const waveform = selWaveform ? selWaveform.value : 'da_std';
+    const ruKohm = sliderRu ? Number(sliderRu.value) : 50;
+    const eHold = sliderEhold ? Number(sliderEhold.value) : (WF_META[waveform]?.eHold ?? -0.40);
+    const fRep = sliderFrep ? Number(sliderFrep.value) : 10;
+    const wfInfo = WF_META[waveform] || WF_META.da_std;
 
     document.getElementById('label-scan-rate').textContent = `${rate} V/s`;
     document.getElementById('label-cdl').textContent = `${cdl.toFixed(1)} nF`;
     document.getElementById('label-conc').textContent = `${conc} nM`;
-    if (sliderK0) {
-      document.getElementById('label-k0').textContent = `${k0.toFixed(3)} cm/s`;
-    }
+    if (sliderK0) document.getElementById('label-k0').textContent = `${k0.toFixed(3)} cm/s`;
+    if (sliderRu) document.getElementById('label-ru').textContent = `${ruKohm} kΩ`;
+    if (sliderEhold) document.getElementById('label-ehold').textContent = `${eHold >= 0 ? '+' : ''}${eHold.toFixed(2)} V`;
+    if (sliderFrep) document.getElementById('label-frep').textContent = `${fRep} Hz`;
 
-    const res = computeFscvWaveforms(rate, cdl, conc, k0);
+    const res = typeof window.computeFscvWaveformsV2 === 'function'
+      ? window.computeFscvWaveformsV2({ scanRate: rate, cdl, conc, k0, ruKohm, eHold, fRep, waveform })
+      : computeFscvWaveforms(rate, cdl, conc, k0);
+
     const sbr = res.ibgNominal > 0 ? (res.peakOx / res.ibgNominal) * 100 : 0;
-    const activeSweepMs = (3.4 / rate) * 1000;
-    const dutyCyclePct = (activeSweepMs / 100.0) * 100;
+    const activeSweepMs = (wfInfo.excursionV / rate) * 1000;
+    const periodMs = 1000.0 / Math.max(1, fRep);
+    const dutyCyclePct = Math.min(100, (activeSweepMs / periodMs) * 100);
 
     document.getElementById('metric-sweep-time').textContent = `${activeSweepMs.toFixed(2)} ms`;
     document.getElementById('metric-duty-cycle').textContent = `${dutyCyclePct.toFixed(1)}%`;
@@ -324,9 +345,15 @@ function initFscvSimulatorModule() {
     document.getElementById('metric-ip').textContent = `${res.peakOx.toFixed(2)} nA`;
     document.getElementById('metric-sbr').textContent = `${sbr.toFixed(2)}%`;
 
+    const irDropEl = document.getElementById('metric-ir-drop');
+    if (irDropEl) {
+      const irMv = Number.isFinite(res.irDropMv) ? res.irDropMv : (res.ibgNominal * 1e-9 * ruKohm * 1e3 * 1e3);
+      irDropEl.textContent = `${irMv.toFixed(1)} mV`;
+    }
+
     const depEl = document.getElementById('metric-dep');
     if (depEl) {
-      depEl.textContent = `${Math.round(res.deltaEpMv)} mV (+${res.epa.toFixed(2)}/${res.epc.toFixed(2)}V)`;
+      depEl.textContent = `${Math.round(res.deltaEpMv)} mV (${res.epa >= 0 ? '+' : ''}${res.epa.toFixed(2)}/${res.epc >= 0 ? '+' : ''}${res.epc.toFixed(2)}V)`;
     }
     const alphaEl = document.getElementById('metric-alpha');
     if (alphaEl) {
@@ -338,12 +365,14 @@ function initFscvSimulatorModule() {
     fscvRawChart.data.datasets[0].label = t('กระแสรวม (I_total = I_BG + I_redox)', 'Total Current (I_total = I_BG + I_redox)');
     fscvRawChart.data.datasets[1].data = res.bgSeries;
     fscvRawChart.data.datasets[1].label = t('กระแสพื้นหลัง (I_BG = C_dl · v)', 'Background Current (I_BG = C_dl · v)');
-    fscvRawChart.options.scales.x.title.text = t('ศักย์ไฟฟ้าตลอดคาบการกวาด (-0.4 V → +1.3 V → -0.4 V)', 'Sweep Potential (-0.4 V → +1.3 V → -0.4 V)');
+    fscvRawChart.options.scales.x.title.text = t(`ศักย์ไฟฟ้าตลอดคาบการกวาด (${wfInfo.label})`, `Sweep Potential (${wfInfo.label})`);
     fscvRawChart.options.scales.y.title.text = t('กระแสไฟฟ้า (nA)', 'Current (nA)');
     fscvRawChart.update();
 
     fscvSubChart.data.datasets[0].data = res.cvLoopPoints;
-    fscvSubChart.data.datasets[0].label = t('CV หลังหักพื้นหลัง (Langmuir Ads + Diffusion + k⁰)', 'Background-Subtracted CV (Langmuir Ads + Diffusion + k⁰)');
+    fscvSubChart.data.datasets[0].label = t('CV หลังหักพื้นหลัง (Surface ODE + BV + iR_u)', 'Background-Subtracted CV (Surface ODE + BV + iR_u)');
+    fscvSubChart.options.scales.x.min = wfInfo.xMin;
+    fscvSubChart.options.scales.x.max = wfInfo.xMax;
     fscvSubChart.options.scales.x.title.text = t('ศักย์ไฟฟ้าเทียบกับ Ag/AgCl (V)', 'Potential vs. Ag/AgCl (V)');
     fscvSubChart.options.scales.y.title.text = t('กระแสฟาราเดอิกสุทธิ I_redox (nA)', 'Net Faradaic Current I_redox (nA)');
     fscvSubChart.update();
@@ -353,6 +382,16 @@ function initFscvSimulatorModule() {
   sliderCdl.addEventListener('input', updateSimulator);
   sliderConc.addEventListener('input', updateSimulator);
   if (sliderK0) sliderK0.addEventListener('input', updateSimulator);
+  if (sliderRu) sliderRu.addEventListener('input', updateSimulator);
+  if (sliderEhold) sliderEhold.addEventListener('input', updateSimulator);
+  if (sliderFrep) sliderFrep.addEventListener('input', updateSimulator);
+  if (selWaveform) {
+    selWaveform.addEventListener('change', () => {
+      const wf = WF_META[selWaveform.value];
+      if (wf && sliderEhold) sliderEhold.value = wf.eHold.toFixed(2);
+      updateSimulator();
+    });
+  }
 
   const fscvPresetBtns = document.querySelectorAll('.fscv-preset-btn');
   fscvPresetBtns.forEach(btn => {
@@ -362,6 +401,13 @@ function initFscvSimulatorModule() {
       sliderConc.value = btn.getAttribute('data-conc');
       if (sliderK0 && btn.hasAttribute('data-k0')) {
         sliderK0.value = btn.getAttribute('data-k0');
+      }
+      if (selWaveform && btn.hasAttribute('data-wf')) {
+        const wfKey = btn.getAttribute('data-wf');
+        selWaveform.value = wfKey;
+        if (sliderEhold && WF_META[wfKey]) {
+          sliderEhold.value = WF_META[wfKey].eHold.toFixed(2);
+        }
       }
       fscvPresetBtns.forEach(b => {
         b.className = b === btn
@@ -663,13 +709,13 @@ function initCmosModule() {
         {
           label: 'Shot Noise 2q(I_CMR + I_CC)',
           data: [26.5],
-          backgroundColor: '#0284c7',
+          backgroundColor: c.tealTrace,
           borderRadius: 4
         },
         {
           label: 'C_dl-Coupled Opamp Noise (v_n,op)',
           data: [28.9],
-          backgroundColor: '#d97706',
+          backgroundColor: c.inkTrace,
           borderRadius: 4
         }
       ]
@@ -816,6 +862,8 @@ function initCmosModule() {
     renderCmosTable();
   });
   themeRefreshHooks.push(tc => {
+    breakdownChart.data.datasets[0].backgroundColor = tc.tealTrace;
+    breakdownChart.data.datasets[1].backgroundColor = tc.inkTrace;
     applyChartTheme(cmosScatterChart, tc);
     applyChartTheme(breakdownChart, tc);
   });
@@ -1091,6 +1139,13 @@ function initSensingParadigmsModule() {
   const detailEl = document.getElementById('paradigm-detail-box');
   const tbodyEl = document.getElementById('paradigm-table-body');
   if (!gridEl || !detailEl || !tbodyEl) return;
+
+  if (window.EAB_PARADIGM_TH && !sensingParadigmsThai.some(p => p.id === window.EAB_PARADIGM_TH.id)) {
+    sensingParadigmsThai.push(window.EAB_PARADIGM_TH);
+  }
+  if (window.EAB_PARADIGM_EN && !sensingParadigmsEn.some(p => p.id === window.EAB_PARADIGM_EN.id)) {
+    sensingParadigmsEn.push(window.EAB_PARADIGM_EN);
+  }
 
   let activeId = sensingParadigmsThai[0].id;
 
@@ -1451,6 +1506,9 @@ function initWebSerialModule() {
   const selGain = document.getElementById('ws-select-gain');
   const selRate = document.getElementById('ws-select-rate');
   const btnAbs = document.getElementById('btn-ws-abs');
+  const btnLpf = document.getElementById('btn-ws-lpf');
+  const btnHum = document.getElementById('btn-ws-hum');
+  const btnDrift = document.getElementById('btn-ws-drift');
   const selCell = document.getElementById('ws-select-cell');
   const bolusReadout = document.getElementById('ws-bolus-readout');
   const kpiSeq = document.getElementById('ws-kpi-seq');
@@ -1460,7 +1518,9 @@ function initWebSerialModule() {
   const kpiFsSub = document.getElementById('ws-kpi-fs-sub');
   const kpiIox = document.getElementById('ws-kpi-iox');
   const kpiEstDa = document.getElementById('ws-kpi-est-da');
+  const cardQstat = document.getElementById('ws-card-qstat');
   const kpiNoise = document.getElementById('ws-kpi-noise');
+  const kpiQstat = document.getElementById('ws-kpi-qstat');
   const colorCanvas = document.getElementById('wsColorPlotCanvas');
   const cmdInput = document.getElementById('ws-cmd-input');
   const btnSend = document.getElementById('btn-ws-send');
@@ -1471,6 +1531,10 @@ function initWebSerialModule() {
   const N_PTS = 170;
   const HISTORY_COLS = 150; // 15 seconds @ 10 Hz
   const TIA_RF = [100e3, 1.00e6, 4.02e6, 10.0e6];
+  // Canonical NeuroStat-USB v1.0 TIA input-referred noise (pA_rms) @ 1 nF CFME
+  const TIA_NOISE_5KHZ_PA = [106.9, 47.6, 38.9, 28.7];
+  const TIA_NOISE_LPF_PA  = [93.6, 18.7, 13.7, 11.0];
+  const Q_ALPHA_95 = 0.8035; // nA^2 (Keithley 95% threshold, 850-pt equivalent)
 
   // Precompute sweep potential axis (-0.40V -> +1.30V -> -0.40V across 170 bins)
   const potAxis = [];
@@ -1484,6 +1548,63 @@ function initWebSerialModule() {
     potLabels.push(e.toFixed(2) + 'V');
   }
 
+  // 4-Analyte Basis Vectors (per unit: 1 uM DA, 1 uM 5-HT, 100 uM AA, 0.10 pH) at 400 V/s
+  function evalBasisAt(k, eEff, rateScale) {
+    const anodic = k <= N_PTS / 2;
+    const da = anodic
+      ? 13.0 * rateScale * Math.exp(-Math.pow((eEff - 0.60) / 0.155, 2))
+      : -0.62 * 13.0 * rateScale * Math.exp(-Math.pow((eEff - (-0.20)) / 0.175, 2));
+    const ht = anodic
+      ? 18.5 * rateScale * Math.exp(-Math.pow((eEff - 0.56) / 0.115, 2))
+      : -0.42 * 18.5 * rateScale * Math.exp(-Math.pow((eEff - 0.00) / 0.120, 2));
+    const aa = anodic
+      ? 4.5 * Math.sqrt(rateScale) * (1 / (1 + Math.exp(-(eEff - 0.34) / 0.09)))
+      : 0.0;
+    const ph = anodic
+      ? (-2.2 * Math.exp(-Math.pow((eEff - 0.15) / 0.18, 2)) + 1.8 * Math.exp(-Math.pow((eEff - 0.85) / 0.22, 2)))
+      : (1.9 * Math.exp(-Math.pow((eEff - (-0.10)) / 0.20, 2)));
+    return [da, ht, aa, ph];
+  }
+
+  function solve4x4(M, b) {
+    const A = M.map((row, i) => [...row, b[i]]);
+    for (let i = 0; i < 4; i++) {
+      let maxRow = i;
+      for (let r = i + 1; r < 4; r++) {
+        if (Math.abs(A[r][i]) > Math.abs(A[maxRow][i])) maxRow = r;
+      }
+      const tmp = A[i]; A[i] = A[maxRow]; A[maxRow] = tmp;
+      const piv = Math.abs(A[i][i]) < 1e-12 ? 1e-12 : A[i][i];
+      for (let c = i; c <= 4; c++) A[i][c] /= piv;
+      for (let r = 0; r < 4; r++) {
+        if (r === i) continue;
+        const f = A[r][i];
+        for (let c = i; c <= 4; c++) A[r][c] -= f * A[i][c];
+      }
+    }
+    return [A[0][4], A[1][4], A[2][4], A[3][4]];
+  }
+
+  function buildPcrModel(rate) {
+    const rateScale = Math.sqrt(rate / 400.0);
+    const cols = [[], [], [], []];
+    for (let k = 0; k < N_PTS; k++) {
+      const v = evalBasisAt(k, potAxis[k], rateScale);
+      for (let j = 0; j < 4; j++) cols[j].push(v[j]);
+    }
+    const AtA = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+    for (let i = 0; i < 4; i++) {
+      for (let j = 0; j < 4; j++) {
+        let s = 0;
+        for (let k = 0; k < N_PTS; k++) s += cols[i][k] * cols[j][k];
+        AtA[i][j] = s + (i === j ? 1e-6 : 0);
+      }
+    }
+    return { cols, AtA };
+  }
+
+  let pcrModel = buildPcrModel(400);
+
   // Runtime state
   let serialPort = null;
   let serialReader = null;
@@ -1495,10 +1616,15 @@ function initWebSerialModule() {
   let gainIdx = 2;
   let scanRate = 400;
   let absEnabled = false;
+  let lpfEnabled = true;
+  let humEnabled = false;
+  let driftEnabled = false;
   let cellPreset = 'cfme_pbs';
 
   let simDaBolusNm = 0;
+  let simHtBolusNm = 0;
   let simAaBolusUm = 0;
+  let simPhShift = 0;
   let simSeq = 0;
 
   let bgRef = new Float64Array(N_PTS);
@@ -1524,7 +1650,7 @@ function initWebSerialModule() {
     serialLog.scrollTop = serialLog.scrollHeight;
   }
 
-  // Initialize Chart.js Oscilloscope & Subtracted CV Loop
+  // Initialize Chart.js Oscilloscope & Subtracted CV Loop (Strict Monochrome + Deep Teal)
   const c = getChartThemeColors();
   wsRawChart = new Chart(document.getElementById('wsRawScopeChart').getContext('2d'), {
     type: 'line',
@@ -1534,8 +1660,8 @@ function initWebSerialModule() {
         {
           label: 'I_total (nA)',
           data: new Array(N_PTS).fill(0),
-          borderColor: '#0284c7',
-          backgroundColor: 'rgba(2, 132, 199, 0.10)',
+          borderColor: c.inkTrace,
+          backgroundColor: c.inkFill,
           borderWidth: 2,
           pointRadius: 0,
           fill: true,
@@ -1544,7 +1670,7 @@ function initWebSerialModule() {
         {
           label: 'Captured I_BG (nA)',
           data: new Array(N_PTS).fill(0),
-          borderColor: '#d97706',
+          borderColor: c.mutedTrace,
           borderDash: [4, 4],
           borderWidth: 1.6,
           pointRadius: 0,
@@ -1574,8 +1700,8 @@ function initWebSerialModule() {
       datasets: [{
         label: 'ΔI_sub (nA)',
         data: potAxis.map(x => ({ x, y: 0 })),
-        borderColor: '#0d9488',
-        backgroundColor: 'rgba(13, 148, 136, 0.14)',
+        borderColor: c.tealTrace,
+        backgroundColor: c.tealFill,
         borderWidth: 2.2,
         showLine: true,
         pointRadius: 0,
@@ -1740,27 +1866,63 @@ function initWebSerialModule() {
     }
 
     const sensNaPerUm = cellPreset === 'spce_fe' ? 1300.0 : (13.0 * Math.sqrt((frame.rate || scanRate) / 400.0));
-    const estConcNm = Math.max(0, (peakOxNa / sensNaPerUm) * 1000.0);
+    const naiveDaNm = Math.max(0, (peakOxNa / sensNaPerUm) * 1000.0);
+
+    // 4-Analyte OLS/PCR Deconvolution + Keithley Q-Statistic (850-pt equivalent)
+    const AtY = [0, 0, 0, 0];
+    for (let j = 0; j < 4; j++) {
+      let s = 0;
+      for (let k = 0; k < N_PTS; k++) s += pcrModel.cols[j][k] * lastSub[k];
+      AtY[j] = s;
+    }
+    const cHat = solve4x4(pcrModel.AtA, AtY);
+    const pcrDaNm = Math.max(0, cHat[0] * 1000.0);
+    let qSum = 0;
+    for (let k = 0; k < N_PTS; k++) {
+      const fit = cHat[0] * pcrModel.cols[0][k] + cHat[1] * pcrModel.cols[1][k] + cHat[2] * pcrModel.cols[2][k] + cHat[3] * pcrModel.cols[3][k];
+      const res = lastSub[k] - fit;
+      qSum += res * res;
+    }
+    const qStat = qSum * (850 / N_PTS);
+    const qInvalid = qStat > Q_ALPHA_95;
+
     kpiIox.textContent = `${peakOxNa >= 0 ? '+' : ''}${peakOxNa.toFixed(2)} nA`;
     kpiEstDa.textContent = cellPreset === 'spce_fe'
-      ? `Est. [Fe(CN)6] ≈ ${(estConcNm / 1000).toFixed(1)} µM`
-      : `Est. [DA] ≈ ${Math.round(estConcNm)} nM`;
+      ? `Est. [Fe(CN)6] ≈ ${(naiveDaNm / 1000).toFixed(1)} µM`
+      : `PCR: ${Math.round(pcrDaNm)} nM · Naive: ${Math.round(naiveDaNm)} nM`;
 
     const rmsPa = baselineCnt > 0 ? Math.sqrt(baselineSqSum / baselineCnt) * 1000.0 : 0;
     kpiNoise.textContent = `${rmsPa.toFixed(1)} pA_rms`;
+    if (kpiQstat) {
+      kpiQstat.textContent = qInvalid
+        ? `Q = ${qStat.toFixed(2)} (${t('เตือน: DRIFT / INVALID', 'ALARM: INVALID > 0.80')})`
+        : `Q = ${qStat.toFixed(2)} (${t('ปกติ VALID', 'VALID')} < 0.80)`;
+      kpiQstat.className = qInvalid
+        ? 'font-mono-tech text-[11px] font-semibold text-[#0f172a] mt-0.5'
+        : 'font-mono-tech text-[11px] text-[#0f766e] mt-0.5';
+    }
+    if (cardQstat) {
+      cardQstat.className = qInvalid
+        ? 'bg-[#f1f5f9] border border-slate-400 rounded-xl p-3.5 transition'
+        : 'bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 transition';
+    }
   }
 
-  // Browser-Native 10 Hz Physics Loopback Generator (mirrors ESP32-S3 firmware!)
+  // Browser-Native 10 Hz Physics Loopback Generator (mirrors ESP32-S3 firmware + #15 canonical specs!)
   function generateVirtualFrame() {
     simSeq++;
     // Decay transient boluses smoothly (~2.4 s time constant @ 10 Hz)
     if (simDaBolusNm > 0.2) simDaBolusNm *= 0.958; else simDaBolusNm = 0;
+    if (simHtBolusNm > 0.2) simHtBolusNm *= 0.962; else simHtBolusNm = 0;
     if (simAaBolusUm > 0.2) simAaBolusUm *= 0.972; else simAaBolusUm = 0;
+    if (Math.abs(simPhShift) > 0.002) simPhShift *= 0.970; else simPhShift = 0;
 
     if (bolusReadout) {
-      bolusReadout.textContent = simAaBolusUm > 1
-        ? `[DA]: ${Math.round(simDaBolusNm)} nM · [AA]: ${Math.round(simAaBolusUm)} µM`
-        : `[DA]: ${Math.round(simDaBolusNm)} nM`;
+      const parts = [`[DA]: ${Math.round(simDaBolusNm)} nM`];
+      if (simHtBolusNm > 1) parts.push(`[5-HT]: ${Math.round(simHtBolusNm)} nM`);
+      if (simAaBolusUm > 1) parts.push(`[AA]: ${Math.round(simAaBolusUm)} µM`);
+      if (Math.abs(simPhShift) > 0.005) parts.push(`ΔpH: ${simPhShift >= 0 ? '+' : ''}${simPhShift.toFixed(2)}`);
+      bolusReadout.textContent = parts.join(' · ');
     }
 
     const rf = TIA_RF[gainIdx];
@@ -1768,6 +1930,10 @@ function initWebSerialModule() {
     const cdlNf = cellPreset === 'spce_fe' ? 18.0 : 1.0;
     const rShuntMohm = cellPreset === 'rc_dummy' ? 10.0 : 120.0;
     const ibgNom = cdlNf * scanRate;
+    const rateScale = Math.sqrt(scanRate / 400.0);
+    const driftV = driftEnabled ? 0.040 : 0.0; // +40 mV Ag/AgCl drift stress test
+    const sigmaNa = (lpfEnabled ? TIA_NOISE_LPF_PA[gainIdx] : TIA_NOISE_5KHZ_PA[gainIdx]) * 1e-3;
+    const sweepDurSec = 3.4 / scanRate;
 
     const iArr = new Array(N_PTS);
     let maxAbsMeasNa = 0;
@@ -1775,39 +1941,44 @@ function initWebSerialModule() {
     for (let k = 0; k < N_PTS; k++) {
       const anodic = k <= N_PTS / 2;
       const e = potAxis[k];
+      const eEff = e + driftV;
       const rcTurn = anodic
         ? (1 - Math.exp(-(e + 0.40) / 0.065))
         : -(1 - Math.exp(-(1.30 - e) / 0.065));
       let iBg = ibgNom * rcTurn * (1 + 0.10 * (e + 0.40)) + (e / rShuntMohm) * 1000.0;
+      if (driftEnabled) {
+        // Subtle Ag/AgCl shift also tilts the surface oxide background slightly
+        iBg += (anodic ? 1 : -1) * 0.65 * Math.exp(-Math.pow((e - 0.35) / 0.30, 2));
+      }
 
       let iRedox = 0;
       if (cellPreset === 'cfme_pbs') {
-        const peakDa = 13.0 * (simDaBolusNm / 1000.0) * Math.sqrt(scanRate / 400.0);
-        if (anodic) {
-          iRedox += peakDa * Math.exp(-Math.pow((e - 0.60) / 0.155, 2));
-          // Irreversible broad Ascorbic Acid interferent wave (+0.35V..+0.80V)
-          if (simAaBolusUm > 0) {
-            iRedox += (0.045 * simAaBolusUm) * (1 / (1 + Math.exp(-(e - 0.34) / 0.09)));
-          }
-        } else {
-          iRedox += -0.62 * peakDa * Math.exp(-Math.pow((e - (-0.20)) / 0.175, 2));
-        }
+        const b = evalBasisAt(k, eEff, rateScale);
+        iRedox += (simDaBolusNm / 1000.0) * b[0]
+          + (simHtBolusNm / 1000.0) * b[1]
+          + (simAaBolusUm / 100.0) * b[2]
+          + (simPhShift / 0.10) * b[3];
       } else if (cellPreset === 'spce_fe') {
         // Reversible 50 uM Ferricyanide benchmark on SPCE (+0.24V ox / +0.14V red, microamp scale)
-        const fePeakNa = (6500.0 + simDaBolusNm * 4.0) * Math.sqrt(scanRate / 400.0);
+        const fePeakNa = (6500.0 + simDaBolusNm * 4.0) * rateScale;
         iRedox += anodic
-          ? fePeakNa * Math.exp(-Math.pow((e - 0.25) / 0.17, 2))
-          : -0.92 * fePeakNa * Math.exp(-Math.pow((e - 0.13) / 0.17, 2));
+          ? fePeakNa * Math.exp(-Math.pow((eEff - 0.25) / 0.17, 2))
+          : -0.92 * fePeakNa * Math.exp(-Math.pow((eEff - 0.13) / 0.17, 2));
       }
 
-      // Realistic ~12 pArms thermal + quantization noise
+      // Physics-coupled TIA thermal + op-amp + quantization noise (canonical 5 kHz vs 1.5 kHz LPF)
       const u1 = Math.max(1e-7, Math.random());
       const u2 = Math.random();
       const gauss = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-      const noiseNa = gauss * (gainIdx === 0 ? 0.25 : 0.012);
+      const noiseNa = gauss * sigmaNa;
+
+      // Optional 50/60 Hz mains hum pickup across the sweep window
+      const humNa = humEnabled
+        ? 0.90 * Math.sin(2 * Math.PI * 60.0 * (simSeq * 0.1 + (k / N_PTS) * sweepDurSec))
+        : 0;
 
       const iAbsCancel = absEnabled ? (anodic ? 0.94 * ibgNom : -0.94 * ibgNom) : 0;
-      let iNet = iBg + iRedox - iAbsCancel + noiseNa;
+      let iNet = iBg + iRedox - iAbsCancel + noiseNa + humNa;
 
       // Realistic ADS8860 rail clamping if TIA saturates!
       if (iNet > maxLinearNa) iNet = maxLinearNa;
@@ -1842,6 +2013,25 @@ function initWebSerialModule() {
     btnAbs.className = absEnabled
       ? 'w-full px-3 py-2 rounded-xl bg-[#f1f5f9] border border-slate-400 text-xs font-mono-tech font-semibold text-[#0f766e] transition'
       : 'w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono-tech text-[#334155] hover:border-slate-400 transition';
+
+    if (btnLpf) {
+      btnLpf.textContent = lpfEnabled ? '1.5 kHz LPF: ON' : '1.5 kHz LPF: OFF (5 kHz)';
+      btnLpf.className = lpfEnabled
+        ? 'px-2.5 py-1 rounded-lg bg-[#f1f5f9] border border-slate-400 text-[11px] font-mono-tech font-medium text-[#0f766e] transition'
+        : 'px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono-tech text-[#334155] hover:border-slate-400 transition';
+    }
+    if (btnHum) {
+      btnHum.textContent = humEnabled ? '50/60 Hz Hum: ON' : '50/60 Hz Hum: OFF';
+      btnHum.className = humEnabled
+        ? 'px-2.5 py-1 rounded-lg bg-[#f1f5f9] border border-slate-400 text-[11px] font-mono-tech font-semibold text-[#0f172a] transition'
+        : 'px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono-tech text-[#334155] hover:border-slate-400 transition';
+    }
+    if (btnDrift) {
+      btnDrift.textContent = driftEnabled ? '+40 mV Ag/AgCl Drift: ON' : '+40 mV Ag/AgCl Drift: OFF';
+      btnDrift.className = driftEnabled
+        ? 'px-2.5 py-1 rounded-lg bg-[#f1f5f9] border border-slate-400 text-[11px] font-mono-tech font-semibold text-[#0f172a] transition'
+        : 'px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono-tech text-[#334155] hover:border-slate-400 transition';
+    }
   }
 
   async function sendUsbCommand(cmd) {
@@ -1968,6 +2158,7 @@ function initWebSerialModule() {
 
   selRate.addEventListener('change', () => {
     scanRate = Number(selRate.value);
+    pcrModel = buildPcrModel(scanRate);
     hasBgRef = false;
     sendUsbCommand(`RATE ${scanRate}`);
     appendLog(`Set exact ratiometric scan rate to ${scanRate} V/s.`);
@@ -1981,10 +2172,34 @@ function initWebSerialModule() {
     appendLog(`DAC8563 Ch-B Analog Background Subtraction: ${absEnabled ? 'ENABLED' : 'DISABLED'}.`);
   });
 
+  if (btnLpf) {
+    btnLpf.addEventListener('click', () => {
+      lpfEnabled = !lpfEnabled;
+      updateStatusUI();
+      appendLog(`1.5 kHz Digital LPF: ${lpfEnabled ? 'ENABLED (13.7/11.0 pA_rms)' : 'BYPASSED (5 kHz analog BW)'}.`);
+    });
+  }
+  if (btnHum) {
+    btnHum.addEventListener('click', () => {
+      humEnabled = !humEnabled;
+      updateStatusUI();
+      appendLog(`50/60 Hz Mains Hum Injector: ${humEnabled ? 'ON (0.9 nA sine)' : 'OFF'}.`);
+    });
+  }
+  if (btnDrift) {
+    btnDrift.addEventListener('click', () => {
+      driftEnabled = !driftEnabled;
+      updateStatusUI();
+      appendLog(`Ag/AgCl +40 mV Drift Stress Test: ${driftEnabled ? 'ACTIVE (check Keithley Q-stat)' : 'OFF'}.`);
+    });
+  }
+
   selCell.addEventListener('change', () => {
     cellPreset = selCell.value;
     simDaBolusNm = 0;
+    simHtBolusNm = 0;
     simAaBolusUm = 0;
+    simPhShift = 0;
     if (cellPreset === 'spce_fe' && gainIdx !== 0) {
       gainIdx = 0;
       selGain.value = '0';
@@ -2004,10 +2219,23 @@ function initWebSerialModule() {
       if (!isUsbConnected && !isLoopback) startLoopback();
       const daAdd = Number(btn.getAttribute('data-bolus-da') || 0);
       const aaAdd = Number(btn.getAttribute('data-bolus-aa') || 0);
+      const htAdd = Number(btn.getAttribute('data-bolus-ht') || 0);
+      const isMix = btn.getAttribute('data-bolus-mix') === '1';
+      if (isMix) {
+        simDaBolusNm = 250;
+        simHtBolusNm = 120;
+        simAaBolusUm = 200;
+        simPhShift = 0.08;
+        appendLog('Injected 4-Analyte Canonical Mix: 250 nM DA + 120 nM 5-HT + 200 µM AA + 0.08 ΔpH.');
+      }
       if (daAdd > 0) {
         simDaBolusNm += daAdd;
         sendUsbCommand(`BOLUS ${daAdd}`);
         appendLog(`Injected +${daAdd} nM Dopamine bolus.`);
+      }
+      if (htAdd > 0) {
+        simHtBolusNm += htAdd;
+        appendLog(`Injected +${htAdd} nM Serotonin (5-HT) bolus.`);
       }
       if (aaAdd > 0) {
         simAaBolusUm += aaAdd;
@@ -2052,6 +2280,11 @@ function initWebSerialModule() {
 
   i18nRefreshHooks.push(updateStatusUI);
   themeRefreshHooks.push((themeCols) => {
+    wsRawChart.data.datasets[0].borderColor = themeCols.inkTrace;
+    wsRawChart.data.datasets[0].backgroundColor = themeCols.inkFill;
+    wsRawChart.data.datasets[1].borderColor = themeCols.mutedTrace;
+    wsSubChart.data.datasets[0].borderColor = themeCols.tealTrace;
+    wsSubChart.data.datasets[0].backgroundColor = themeCols.tealFill;
     applyChartTheme(wsRawChart, themeCols);
     applyChartTheme(wsSubChart, themeCols);
   });
@@ -2065,15 +2298,33 @@ window.addEventListener('DOMContentLoaded', () => {
   renderAllKatex();
   initBottlenecksModule();
   initFscvSimulatorModule();
+  if (typeof window.initPcrDeconvLab === 'function') {
+    window.initPcrDeconvLab('pcr-deconv-lab');
+  }
   initModalitiesTable();
   initMaterialsModule();
   initSensingParadigmsModule();
+  if (typeof window.initMod3PhysicsUpgrades === 'function') {
+    window.initMod3PhysicsUpgrades('mod3-pareto-lab', 'mod3-degradation-lab', 'mod3-transduction-sandbox');
+  }
   initCmosModule();
+  if (typeof window.initCmosPsdLab === 'function') {
+    window.initCmosPsdLab('cmos-psd-lab-container');
+  }
   initImplantSystemsModule();
   initClinicalAndDbsModule();
+  if (typeof window.initClosedLoopDbsLab === 'function') {
+    window.initClosedLoopDbsLab('dbs-ode-race-container', 'dbs-safety-envelope-container');
+  }
   initIrlApplicationsModule();
+  if (typeof window.initEvidenceMatrix === 'function') {
+    window.initEvidenceMatrix('evidence-matrix-root');
+  }
   initWebSerialModule();
   initNavigationAndScrollUX();
   initExtrasUX();
+  if (typeof window.initPublicationTools === 'function') {
+    window.initPublicationTools();
+  }
   setLanguage(currentLang);
 });
