@@ -1,0 +1,304 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\hyphenation{op-tical net-works semi-conduc-tor po-ten-tio-stat vol-tam-me-try neu-ro-trans-mit-ter bio-fouling}
+
+\begin{document}
+
+\title{Implantable Neurochemical Biosensors and Low-Noise CMOS Potentiostats: From Mixed-Kinetic FSCV Electrochemistry to Closed-Loop DBS and the NeuroStat-USB v1.0 Digital Twin}
+
+\author{Chanawit~Krobbang%
+\thanks{C.~Krobbang is with the Neurotransmitter Research and Biomedical Circuits Synthesis Project, Bangkok, Thailand. This manuscript synthesizes 35 peer-reviewed primary studies (1992--2026) and accompanies the open-source NeuroStat-USB v1.0 benchtop potentiostat digital twin.}}
+
+\markboth{IEEE Transactions on Biomedical Circuits and Systems,~Vol.~XX, No.~X, 2026}%
+{Krobbang: Implantable Neurochemical Biosensors, Low-Noise CMOS Potentiostats, and NeuroStat-USB v1.0}
+
+\maketitle
+
+\begin{abstract}
+Real-time, subsecond quantification of brain neurochemistry in vivo requires tight system co-design across micro/nanoscale electrode materials, picoampere-noise complementary metal-oxide-semiconductor (CMOS) potentiostat analog front-ends (AFEs), multivariate chemometrics, and closed-loop neuromodulation safety boundaries. This paper presents a unified engineering synthesis of implantable neurochemical sensing platforms, spanning: (1)~coupled Langmuir pre-adsorption, Butler--Volmer interfacial kinetics, and uncompensated tissue ohmic drop ($iR_u$) modeling for fast-scan cyclic voltammetry (FSCV) and tonic-resolving waveforms (M-CSWV, Steered FSCV, RPV-PLSR); (2)~nanomaterial electrode coatings (PEDOT-CNT, PEDOT:Nafion, B-NCD, ND-COOH, zwitterionic PSB, and tissue-like SEBS/graphene) benchmarked against cross-paradigm optical (GRAB\textsubscript{DA}, dLight1), Debye-free stem-loop aptamer-FET, electrochemical aptamer-based (E-AB) square-wave voltammetry (SWV), and self-referencing enzymatic glutamate sensors; (3)~ultra-low-noise CMOS potentiostat architectures achieving $26.5\text{--}39.2\text{ pA}_{\text{rms}}$ noise at $3.74\text{ }\mu\text{W}$ alongside ISO~14708-3 thermal ($\Delta T < 1.0\,^\circ\text{C}$), wireless power, stimulation blanking, and ALD/Parylene-C hermetic packaging budgets; (4)~principal component regression (PCR) with Malinowski's $F$-test and Keithley $Q$-residual gating coupled to closed-loop deep brain stimulation (DBS) controllers constrained by dual Shannon ($k < 1.85$) and Cogan charge-injection limits; and (5)~the complete hardware architecture, noise budget, and reconciled four-range transimpedance amplifier (TIA) validation of NeuroStat-USB~v1.0, an open-source $\sim\$68$ benchtop USB FSCV potentiostat achieving $38.6\text{ pA}_{\text{rms}}$ ($5\text{ kHz}$ analog) and $11.2\text{ pA}_{\text{rms}}$ ($1.5\text{ kHz}$ digital LPF) with bit-exact $400.000\text{ V/s}$ ratiometric stepping.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fast-scan cyclic voltammetry (FSCV), CMOS potentiostat, transimpedance amplifier (TIA), Langmuir adsorption, carbon-fiber microelectrode (CFME), chemometrics, closed-loop deep brain stimulation (DBS), Shannon safety limit, NeuroStat-USB.
+\end{IEEEkeywords}
+
+% =============================================================================
+\section{Introduction and System Co-Design}
+\label{sec:intro}
+% =============================================================================
+
+\IEEEPARstart{D}{irect}, subsecond monitoring of extracellular neurotransmitter dynamics in the living brain is foundational to understanding dopaminergic reward prediction error~\cite{kishida2016pnas}, optimizing adaptive deep brain stimulation (DBS) for Parkinson's disease and neuropsychiatric disorders~\cite{lee2017wincsharmoni,adaptivedbs2019pmc6710388}, and accelerating central nervous system (CNS) pharmacodynamics~\cite{maven2025pmc13110376}. Unlike action-potential electrophysiology, which captures membrane voltage transients on millisecond timescales, neurochemical transduction must resolve nanomolar-to-micromolar molecular fluctuations---often producing Faradaic currents below $10\text{ nA}$---superimposed upon capacitive double-layer charging backgrounds of $300\text{--}400\text{ nA}$~\cite{hall2022tbiocas,bath2000adsorption}.
+
+Achieving chronic, quantitative neurochemical sensing therefore cannot be solved by any single discipline in isolation; it demands simultaneous system co-design across three tightly coupled domains:
+\begin{enumerate}
+  \item \emph{Micro/Nanoscale Electrode Engineering:} Implantable probes such as T-650 carbon-fiber microelectrodes (CFMEs, $7\text{ }\mu\text{m}$ diameter, $\sim 100\text{ }\mu\text{m}$ exposed tip), conductive polymer nanocomposites, boron-doped diamond, and tissue-like elastomers ($<30\text{ kPa}$ Young's modulus) must maximize catecholamine adsorption affinity and antifouling longevity while minimizing gliosis~\cite{li2022neurostring,vreeland2015pedotnafion,psb2026pmc12918813}.
+  \item \emph{Picoampere-Noise CMOS Potentiostat AFEs:} Mixed-signal integrated circuits must synthesize high-slew-rate voltammetric ramps ($100\text{--}400\text{ V/s}$) while suppressing large non-Faradaic background currents via analog background subtraction (ABS) or class-AB current-mode rejection, maintaining input-referred current noise in the tens of $\text{pA}_{\text{rms}}$ under microwatt power and strict ISO~14708-3 thermal budgets~\cite{hall2022tbiocas,bozorgzadeh2016neurochemostat,alkhalifa2026cmosreview}.
+  \item \emph{Chemometric Deconvolution and Safe Closed-Loop Control:} Real-time multivariate models must separate overlapping redox signatures (dopamine, serotonin, ascorbic acid, and local $\Delta\text{pH}$) with statistical outlier rejection~\cite{keithley2009pcr}, driving feedback neuromodulation strictly inside tissue-damage and electrochemical water-window bounds~\cite{shannon1992safety,cogan2008neural}.
+\end{enumerate}
+
+To bridge the gap between custom silicon ASICs and accessible wet-lab validation, this work also details the complete circuit mathematics, reconciled four-range gain table, and staged dummy-cell-to-beaker verification methodology of \emph{NeuroStat-USB v1.0}, a low-cost ($\sim\$68$) open-source benchtop USB FSCV potentiostat and browser-native WebSerial digital twin.
+
+% =============================================================================
+\section{Mixed Langmuir Adsorption, Butler--Volmer, and $iR_u$ FSCV Electrochemistry}
+\label{sec:electrochem}
+% =============================================================================
+
+\subsection{FSCV Waveform Engineering and the Phasic--Tonic Challenge}
+Standard dopamine (DA) fast-scan cyclic voltammetry sweeps a triangular potential waveform from a negative holding potential $E_{\text{hold}} = -0.40\text{ V}$ to a switching potential $E_{\text{sw}} = +1.30\text{ V}$ vs.~Ag/AgCl and back at a scan rate $v = 400\text{ V/s}$ ($8.5\text{ ms}$ active sweep duration), repeated at $f_{\text{rep}} = 10\text{ Hz}$ ($8.5\%$ duty cycle)~\cite{bath2000adsorption,pmc7922317cfme}. Extending $E_{\text{sw}}$ to $+1.3\text{--}+1.4\text{ V}$ electrochemically regenerates oxygen-containing carbonyl and hydroxyl groups on the carbon surface, sustaining sensitivity and mitigating biofouling~\cite{cnf2025chemrxiv}. For serotonin (5-HT), the N-shaped Jackson waveform ($+0.2\text{ V} \to +1.0\text{ V} \to -0.1\text{ V} \to +0.2\text{ V}$) minimizes 5-hydroxyindoleacetic acid (5-HIAA) electropolymerization fouling.
+
+Because the electrical double-layer capacitance of a $7\text{ }\mu\text{m}$ CFME is $C_{\text{dl}} \approx 1.0\text{ nF}$, high-speed scanning induces a massive non-Faradaic background charging current:
+\begin{equation}
+  i_{\text{BG}}(t) = C_{\text{dl}}\big(E_{\text{app}}(t)\big)\,\frac{dE_{\text{app}}}{dt},
+  \label{eq:ibg}
+\end{equation}
+reaching $\pm 400\text{ nA}$ at $400\text{ V/s}$ with an exponential RC relaxation time constant $\tau_{\text{RC}} = R_u C_{\text{dl}}$ governed by the uncompensated tissue and lead resistance $R_u$. Subtracting a pre-event background voltammogram isolates subsecond \emph{phasic} transients ($\Delta\text{[DA]}$) but inherently removes steady-state \emph{tonic} baseline concentrations and is vulnerable to slow surface drift.
+
+To overcome the phasic--tonic trade-off and suppress $i_{\text{BG}}$, five complementary voltammetric methodologies have been established:
+\begin{itemize}
+  \item \emph{Analog Background Subtraction (ABS) and SDBR:} Hardware subtraction of a stored template current prior to high-gain amplification prevents TIA saturation and removes slow drift~\cite{hermans2008abs}.
+  \item \emph{Steered FSCV:} Dynamically decelerating $dE/dt$ across the dopamine oxidation window ($+0.45\text{ to }+0.78\text{ V}$) selectively attenuates $i_{\text{BG}}$, achieving a $0.17\text{ nM}$ DA limit of detection (LoD) and a $39\times$ LoD reduction for 5-HT~\cite{steeredfscv2021acsomega}.
+  \item \emph{Multiple-Cyclic Square Wave Voltammetry (M-CSWV) and N-MCSWV:} Combining cyclic square-wave pulses with controlled holding intervals resolves resting tonic DA at $10\text{ s}$ temporal resolution, quantifying $134 \pm 32\text{ nM}$ tonic DA in rat nucleus accumbens (NAcc)~\cite{yuen2021mcswv,yuen2023dbsmcswv}, and extending to simultaneous tonic/phasic 5-HT tracking via N-MCSWV, ESW 5-HT, and the MAVEN platform~\cite{maven2025pmc13110376}.
+  \item \emph{Rapid-Pulse Voltammetry with PLSR (RPV-PLSR):} Interrogating multi-potential pulse trains with partial least squares regression enables concurrent tonic and phasic decoding~\cite{rpvplsr2020escholarship}.
+  \item \emph{DPV and SWV on Modified CFMEs:} Differential pulse and square-wave voltammetry reject capacitive charging via differential current sampling at the end of each pulse, trading subsecond speed for direct resting-concentration sensitivity~\cite{pmc7922317cfme,taylor2019pedotcnt}.
+\end{itemize}
+
+\subsection{Coupled Mixed Langmuir Pre-Adsorption and Diffusion Scaling}
+At physiological pH ($7.4$), protonated dopamine cations ($\text{DA}^+$) electrostatically pre-adsorb onto negatively charged surface oxide sites on the CFME during the $91.5\text{ ms}$ holding interval $t_{\text{hold}} = f_{\text{rep}}^{-1} - t_{\text{sweep}}$~\cite{bath2000adsorption}. The equilibrium fractional surface coverage follows a potential-modulated Langmuir isotherm:
+\begin{equation}
+  \theta_{\text{eq}} = \frac{K_{\text{Lang}}(E_{\text{hold}})\, C_{\text{DA}}}{1 + K_{\text{Lang}}(E_{\text{hold}})\, C_{\text{DA}}},
+  \label{eq:langmuir}
+\end{equation}
+with finite holding-time accumulation kinetics:
+\begin{equation}
+  \theta_{\text{DA}}(0) = \theta_{\text{eq}}\!\left(1 - \exp\!\left(-\frac{t_{\text{hold}}}{\tau_{\text{ads}}}\right)\right),
+  \label{eq:thold}
+\end{equation}
+where $\tau_{\text{ads}} \approx 32\text{ ms}$ for DA at bare CFMEs explains sensitivity roll-off at repetition rates above $60\text{ Hz}$. During the anodic sweep, the peak oxidation current combines a surface-confined adsorbed component ($i_{\text{ads}} \propto v^{1}$) and a semi-infinite Randles--\v{S}ev\v{c}\'{i}k diffusion component ($i_{\text{diff}} \propto v^{1/2}$):
+\begin{equation}
+  i_{\text{peak}}(v) = \underbrace{\frac{n^2 F^2 A \Gamma_{\text{DA}}}{4RT}\, v}_{i_{\text{ads}} \propto v^{1}} + \underbrace{0.4463\, n F A C_{\text{DA}}\!\left(\frac{n F D_{\text{DA}}}{RT}\right)^{1/2} v^{1/2}}_{i_{\text{diff}} \propto v^{1/2}} \approx k_{\text{eff}}\, v^{\alpha},
+  \label{eq:mixed_scaling}
+\end{equation}
+yielding an effective scan-rate scaling exponent $\alpha \approx 0.80\text{--}0.90$ on clean T-650 CFMEs~\cite{bath2000adsorption}. Because the oxidized product dopamine-\emph{o}-quinone (DOQ) exhibits roughly an order-of-magnitude weaker adsorption affinity ($K_{\text{DOQ}} \ll K_{\text{DA}}$), rapid DOQ desorption mid-sweep reduces the cathodic reduction peak relative to the anodic peak.
+
+\subsection{Butler--Volmer Kinetics and Uncompensated $iR_u$ Ohmic Drop}
+At $400\text{ V/s}$, electron transfer is quasi-reversible and distorted by ohmic potential loss across uncompensated tissue impedance $R_u$ ($20\text{--}100\text{ k}\Omega$ in vivo). The effective interfacial potential $E_{\text{eff}}(t)$ and overpotential $\eta(t)$ are coupled implicitly to the total cell current:
+\begin{equation}
+  E_{\text{eff}}(t) = E_{\text{app}}(t) - \big(i_{\text{cap}}(t) + i_{\text{far}}(t)\big)\,R_u, \quad \eta(t) = E_{\text{eff}}(t) - E^{0\prime}.
+  \label{eq:iru}
+\end{equation}
+The Faradaic current follows Butler--Volmer interfacial kinetics:
+\begin{equation}
+  i_{\text{far}}(t) = n F A k^0 \!\left[ C_{\text{red}}(0,t)\, e^{\alpha_{\text{ox}} f \eta(t)} - C_{\text{ox}}(0,t)\, e^{-\alpha_{\text{red}} f \eta(t)} \right],
+  \label{eq:bv}
+\end{equation}
+where $f = F/(RT) \approx 37.45\text{ V}^{-1}$ at $310\text{ K}$ ($37\,^\circ\text{C}$), $E^{0\prime} \approx +0.21\text{ V}$ vs.~Ag/AgCl for DA, and $k^0$ is the standard heterogeneous electron-transfer rate constant ($\sim 0.035\text{ cm/s}$ for clean CFMEs). Protein biofouling simultaneously depresses $k^0$ and blocks oxide adsorption sites, widening the anodic-to-cathodic peak separation $\Delta E_p = E_{p,a} - E_{p,c}$ (typically $\sim 0.80\text{ V}$ at $400\text{ V/s}$, with $E_{p,a} \approx +0.60\text{ V}$ and $E_{p,c} \approx -0.20\text{ V}$) and degrading signal-to-noise ratio (SNR).
+
+% =============================================================================
+\section{Nanomaterial Electrodes and Cross-Paradigm Sensing}
+\label{sec:materials}
+% =============================================================================
+
+\subsection{Nanomaterial Coatings and Tissue-Compliant Probes}
+Surface functionalization of CFMEs and microelectrode arrays (MEAs) directly addresses sensitivity, interferent selectivity, and chronic biofouling:
+\begin{itemize}
+  \item \emph{PEDOT-CNT Composites:} Electropolymerized poly(3,4-ethylenedioxythiophene)/carbon nanotube coatings paired with SWV achieve direct in vivo resting DA detection with a $2.03 \pm 0.09\text{ nM}$ LoD~\cite{taylor2019pedotcnt}.
+  \item \emph{PEDOT:Nafion Coatings:} Incorporating anionic Nafion into a biocompatible PEDOT matrix yields $46 \pm 13\text{ nA}/\mu\text{M}$ DA sensitivity and a $1540\times$ selectivity ratio against negatively charged ascorbic acid (AA)~\cite{vreeland2015pedotnafion}.
+  \item \emph{Diamond and Nanodiamond Interfaces:} Boron-doped nanocrystalline diamond (B-NCD) on CFMEs~\cite{bncd2025pubmed}, chemically inert boron-doped diamond (BDD) biointerfaces~\cite{bdd2023pmc9855027}, and carboxylated nanodiamond (ND-COOH) coatings~\cite{puthongkham2019ndcooh} widen the aqueous potential window while resisting protein adsorption.
+  \item \emph{Antifouling Reference and Carbon Nanofibers:} Zwitterionic poly(sulfobetaine) (PSB) antifouling layers protecting Ag/AgCl references alongside PEDOT/CNT flexible MEAs demonstrate $>1\text{ yr}$ chronic stability~\cite{psb2026pmc12918813}, complemented by antifouling carbon-nanofiber (CNF) protocols~\cite{cnf2025chemrxiv}.
+  \item \emph{Tissue-Like Elastomeric Probes (NeuroString):} Embedding laser-patterned graphene/nanoparticle networks within styrene-ethylene-butylene-styrene (SEBS) achieves a tissue-like modulus ($<30\text{ kPa}$, matching brain parenchyma and far softer than rigid silicon or carbon fibers), enabling seamless chronic DA and 5-HT sensing in both the brain and peristaltic gastrointestinal tract~\cite{li2022neurostring}.
+\end{itemize}
+
+\subsection{Cross-Paradigm Neurochemical Sensing Benchmark}
+While direct voltammetry excels for electroactive monoamines (DA, 5-HT, norepinephrine), comprehensive neurochemical mapping requires comparing five sensing paradigms summarized in Table~\ref{tab:paradigms}:
+\begin{enumerate}
+  \item \emph{Genetically Encoded Fluorescent Indicators (GEFIs):} Engineered GPCR sensors such as $\text{GRAB}_{\text{DA}}$~\cite{sun2018grabda} and dLight1 ($\sim 10\text{ ms}$ rise time~\cite{patriarchi2018dlight1}) provide cell-type specificity and immunity to electrical stimulation artifacts, but rely on adeno-associated virus (AAV) gene delivery that currently precludes routine human clinical translation.
+  \item \emph{Debye-Free Stem-Loop Aptamer-FETs:} In physiological $1\times\text{ PBS}$ ($I \approx 150\text{ mM}$), electrostatic screening collapses the Debye length to
+  \begin{equation}
+    \lambda_D = \sqrt{\frac{\varepsilon_0 \varepsilon_r k_B T}{2 N_A e^2 I}} \approx 0.7\text{ nm}.
+    \label{eq:debye}
+  \end{equation}
+  Stem-loop DNA aptamers functionalized on $\text{In}_2\text{O}_3$ field-effect transistors undergo target-induced conformational rearrangement of their negatively charged phosphate backbone directly within $\lambda_D$, overcoming Debye screening to reach $\text{fM--pM}$ LoDs for neutral and charged small molecules~\cite{nakatsuka2018aptamerfet}.
+  \item \emph{Electrochemical Aptamer-Based (E-AB) SWV:} Immobilizing methylene-blue (MB) redox-tagged aptamers on gold/carbon microelectrodes and interrogating target-modulated electron-transfer kinetics ($k_{\text{ET}}$) via dual-frequency kinetic differential measurement (KDM) SWV bypasses Debye screening entirely, enabling continuous reagent-free molecular tracking in awake, ambulatory animals~\cite{arroyocurras2017eab}.
+  \item \emph{Self-Referencing Enzymatic MEAs:} Non-electroactive amino acid neurotransmitters such as L-glutamate require immobilized glutamate oxidase (GluOx) paired with sentinel (enzyme-free) sites and mPD/Nafion exclusion layers on ceramic Pt-MEAs to amperometrically oxidize enzymatically generated $\text{H}_2\text{O}_2$ at $+0.7\text{ V}$ while rejecting interferents~\cite{burmeister2001glutamate}.
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-Paradigm Comparison of Implantable Neurochemical Sensing Modalities}
+\label{tab:paradigms}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.7cm}p{2.4cm}p{2.3cm}p{2.2cm}p{3.4cm}p{3.1cm}@{}}
+\toprule
+\textbf{Paradigm} & \textbf{Target Analytes} & \textbf{Temporal / Spatial} & \textbf{Typical LoD} & \textbf{Primary Mechanism} & \textbf{Clinical / Chronic Bottleneck} \\
+\midrule
+FSCV / M-CSWV on CFME~\cite{bath2000adsorption,yuen2021mcswv,steeredfscv2021acsomega} & DA, 5-HT, NE, $\Delta\text{pH}$ & $0.1\text{ s}$ (phasic) / $10\text{ s}$ (tonic); $\varnothing\,7\text{ }\mu\text{m}$ & $0.17\text{--}15\text{ nM}$ & Direct redox + Langmuir pre-adsorption & Biofouling, $400\text{ nA}$ $i_{\text{BG}}$, Ag/AgCl drift \\
+Optical GEFI ($\text{GRAB}_{\text{DA}}$, dLight1)~\cite{sun2018grabda,patriarchi2018dlight1} & DA, 5-HT, ACh, Glu, GABA & $10\text{--}50\text{ ms}$; synaptic / fiber photometry & $10\text{--}100\text{ nM}$ & GPCR conformational cpGFP fluorescence & Viral AAV gene delivery; photobleaching \\
+Stem-Loop Aptamer-FET~\cite{nakatsuka2018aptamerfet} & DA, 5-HT, glucose, small molecules & $1\text{--}10\text{ s}$; nanoscale FET channel & $\text{fM--pM}$ & Backbone folding inside $\lambda_D \approx 0.7\text{ nm}$ & Chronic SAM stability and nuclease cleavage \\
+E-AB Dual-Freq SWV~\cite{arroyocurras2017eab} & Small molecules, drugs, monoamines & $1\text{--}5\text{ s}$ (KDM); $\varnothing\,25\text{--}75\text{ }\mu\text{m}$ & $0.1\text{--}10\text{ nM}$ & MB-tagged aptamer $k_{\text{ET}}$ modulation & Multi-week SAM desorption without L-DNA \\
+Self-Referencing GluOx MEA~\cite{burmeister2001glutamate} & L-Glutamate, GABA, ACh (non-redox) & $0.5\text{--}2\text{ s}$; $15\times 333\text{ }\mu\text{m}$ Pt sites & $0.2\text{--}1.0\text{ }\mu\text{M}$ & GluOx $\to \text{H}_2\text{O}_2$ at $+0.7\text{ V}$ + mPD/Nafion & Enzyme activity decay over weeks in vivo \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =============================================================================
+\section{Low-Noise CMOS Potentiostat AFE and Wireless/ISO 14708-3 Implant Budgets}
+\label{sec:cmos}
+% =============================================================================
+
+\subsection{CMOS Potentiostat Topologies and Input-Referred Noise Physics}
+Implantable CMOS potentiostats face a severe dynamic-range conflict: the front-end must accommodate $\pm 400\text{ nA}$ of capacitive charging current without saturating while resolving sub-nanoampere Faradaic signals~\cite{alkhalifa2026cmosreview}. Across resistive-feedback TIAs (R-TIA), switched-capacitor/integrating TIAs (SC-TIA/C-TIA), and current-mode incremental $\Delta\Sigma$ (I-$\Delta\Sigma$) converters, the total input-referred current noise power spectral density (PSD) is governed by:
+\begin{equation}
+  S_{i,\text{in}}(f) = S_{i,\text{white}} + S_{i,1/f}(f) + S_{v,\text{op}}(f)\!\left[\frac{1}{R_F^2} + (2\pi f C_{\text{tot}})^2\right],
+  \label{eq:cmos_psd}
+\end{equation}
+where $S_{i,\text{white}}$ captures feedback-resistor thermal noise ($4k_B T/R_F$), folded $k_B T/C$ reset noise (in C-TIAs), or current-mirror shot noise ($2 q I_{\text{bias}} \gamma_{\text{CMR}}$); $S_{i,1/f}(f)$ is flicker noise mitigated by chopping or correlated double sampling (CDS); and the final term represents amplifier input-referred voltage noise $S_{v,\text{op}}(f)$ amplified across the total electrode-plus-parasitic capacitance $C_{\text{tot}} = C_{\text{dl}} + C_{\text{cable}} + C_{\text{in}}$. Because the $C_{\text{tot}}$ term rises quadratically with frequency ($f^2$), its integrated RMS contribution scales with bandwidth as $B^{3/2}$, making high-frequency noise filtering and low-$e_n$ front-end transistors essential for $1\text{ nF}$ CFME loads.
+
+Table~\ref{tab:cmos} benchmarks landmark implantable CMOS potentiostat architectures. Notably, Hall \emph{et al.}~\cite{hall2022tbiocas} implemented a $0.18\text{ }\mu\text{m}$ CMOS two-electrode pseudo-differential class-AB current-mode background-rejection (CMR) front-end with a regulated current conveyor and 1st-order I-$\Delta\Sigma$ ADC, rejecting $290\text{ nA}_{\text{pp}}$ of background current while achieving $26.5\text{ pA}_{\text{rms}}$ open-input ($39.2\text{ pA}_{\text{rms}}$ with $1\text{ nF}$ load at $5\text{ kHz}$ BW) and $83\text{ dB}$ dynamic range at only $3.74\text{ }\mu\text{W}$. For high-density mapping, White \emph{et al.}~\cite{white2024rtia128} integrated a 128-channel R-TIA array in $2.25\text{ mm}^2$ ($0.0176\text{ mm}^2/\text{ch}$, $220\text{ pA}_{\text{rms}}$), while hybrid CMOS--graphene arrays with dual-slope region-of-interest (ROI) ADCs achieve $70.7\text{ dB}$ SNR~\cite{nasri2018cmosgraphene}. Complementary 180~nm SC-TIA + 3-bit PGA + SAR ADC front-ends operate at $0.21\text{ mW}$~\cite{fnano2026sctia}, and Bozorgzadeh \emph{et al.} demonstrated monolithic stimulation-plus-FSCV SoCs ($9.3\text{ }\mu\text{W}$, $78\text{ pA}_{\text{rms}}$~\cite{bozorgzadeh2014jssc}) and wireless closed-loop dopamine regulation in the $0.35\text{ }\mu\text{m}$ CMOS Neurochemostat~\cite{bozorgzadeh2016neurochemostat}.
+
+\begin{table*}[t]
+\centering
+\caption{Benchmark of State-of-the-Art Implantable CMOS Potentiostat AFEs and Neurochemical SoCs}
+\label{tab:cmos}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.9cm}p{1.6cm}p{3.1cm}p{2.2cm}p{1.6cm}p{2.0cm}p{2.5cm}@{}}
+\toprule
+\textbf{Reference} & \textbf{Process} & \textbf{AFE / ADC Architecture} & \textbf{Input Noise} & \textbf{Power/Ch} & \textbf{DR / SNR / CMR} & \textbf{Key System Feature} \\
+\midrule
+Hall \emph{et al.} (2022)~\cite{hall2022tbiocas} & $0.18\text{ }\mu\text{m}$ & Class-AB CMR + Reg. CC + 1st-ord I-$\Delta\Sigma$ & $26.5\text{ pA}_{\text{rms}}$ (open) / $39.2\text{ pA}_{\text{rms}}$ ($1\text{ nF}$) & $3.74\text{ }\mu\text{W}$ & $83\text{ dB}$ DR, $290\text{ nA}_{\text{pp}}$ CMR & Sub-4 $\mu$W background-subtracting FSCV \\
+White \emph{et al.} (2024)~\cite{white2024rtia128} & CMOS & 128-Ch Resistive-Feedback TIA Array & $220\text{ pA}_{\text{rms}}$ & Compact array & High-density MEA & $2.25\text{ mm}^2$ total ($0.0176\text{ mm}^2/\text{ch}$) \\
+Nasri \emph{et al.} (2018)~\cite{nasri2018cmosgraphene} & CMOS & Hybrid CMOS--Graphene + Dual-Slope ROI ADC & Sub-nA & Low-power & $70.7\text{ dB}$ SNR & Region-of-interest DA digitization \\
+Frontiers Nano (2026)~\cite{fnano2026sctia} & $0.18\text{ }\mu\text{m}$ & Switched-Cap TIA + 3-Bit PGA + SAR ADC & Low-pA & $210\text{ }\mu\text{W}$ & Programmable gain & Multi-range implantable neurosensing \\
+Bozorgzadeh \emph{et al.} (2014)~\cite{bozorgzadeh2014jssc} & $0.35\text{ }\mu\text{m}$ & Switched-Electrode Stim + FSCV SoC & $78\text{ pA}_{\text{rms}}$ & $9.3\text{ }\mu\text{W}$ (FSCV) & Integrated stim/sense & Single-chip neurochemical pattern gen. \\
+Bozorgzadeh \emph{et al.} (2016)~\cite{bozorgzadeh2016neurochemostat} & $0.35\text{ }\mu\text{m}$ & Neurochemostat SoC + On-Chip Chemometrics & Low-pA & Wireless SoC & Closed-loop DA & Real-time wireless DA regulation \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Wireless Power, Thermal Ceiling, Blanking, and Packaging}
+Transitioning a CMOS AFE into a chronic cortical or subcortical implant imposes four strict system-level budgets:
+\begin{itemize}
+  \item \emph{ISO 14708-3 Thermal Ceiling:} Active implantable medical devices must restrict chronic tissue temperature rise to $\Delta T < 1.0\,^\circ\text{C}$ (corresponding to surface heat flux $< 40\text{ mW/cm}^2$), motivating microwatt-per-channel AFEs and duty-cycled telemetry.
+  \item \emph{Wireless Power Transfer (WPT):} Near-field inductive links at $13.56\text{ MHz}$ suit superficial cortical implants ($<10\text{ mm}$ depth), whereas $1.8\text{ MHz}$ ultrasonic WPT achieves superior link efficiency for millimeter-scale deep-brain targets ($>30\text{ mm}$ depth) without violating SAR limits.
+  \item \emph{Stimulation Artifact Blanking:} Co-located DBS pulses inject milliampere-scale currents that would saturate picoampere TIAs for tens of milliseconds. Time-division multiplexing with fast input blanking switches ($2\text{--}5\text{ ms}$ blanking window) isolates the TIA during biphasic stimulation pulses~\cite{bozorgzadeh2014jssc,lee2017wincsharmoni}.
+  \item \emph{Hermetic Bio-Encapsulation:} Atomic-layer-deposited (ALD) $\text{Al}_2\text{O}_3/\text{HfO}_2$ moisture barriers overcoated with biocompatible Parylene-C protect CMOS die passivation against saline ion ingress over multi-year implantations.
+\end{itemize}
+
+% =============================================================================
+\section{Chemometrics, Closed-Loop MPC DBS, and Dual Shannon/Cogan Safety}
+\label{sec:chemometrics}
+% =============================================================================
+
+\subsection{Principal Component Regression and Keithley $Q$-Residual Gating}
+In vivo FSCV voltammograms are linear superpositions of overlapping Faradaic responses (DA, 5-HT, AA) and capacitive baseline shifts driven by local $\Delta\text{pH}$ and reference-electrode potential drift. Univariate peak-current tracking suffers severe cross-talk errors under interferent surges. Principal component regression (PCR) projects each background-subtracted voltammogram $\mathbf{x} \in \mathbb{R}^{M}$ onto the top $K$ principal components $\mathbf{U}_K$ selected via Malinowski's $F$-test~\cite{keithley2009pcr}:
+\begin{equation}
+  \hat{\mathbf{c}} = \mathbf{F}\,\mathbf{U}_K^{\top}\mathbf{x}, \qquad \hat{\mathbf{x}} = \mathbf{U}_K \mathbf{U}_K^{\top}\mathbf{x},
+  \label{eq:pcr}
+\end{equation}
+where $\mathbf{F}$ is the calibration regression matrix. Crucially, to guard against unmodeled interferents, electrode fouling, or movement artifacts, Keithley \emph{et al.}~\cite{keithley2009pcr} enforce a residual sum-of-squares ($Q$-statistic) gate against a $95\%$ confidence threshold $Q_\alpha$:
+\begin{equation}
+  Q = \|\mathbf{x} - \hat{\mathbf{x}}\|_2^2 \le Q_\alpha.
+  \label{eq:qstat}
+\end{equation}
+Sweeps violating $Q > Q_\alpha$ are automatically flagged and excluded from closed-loop control updates. Beyond linear PCR and RPV-PLSR~\cite{rpvplsr2020escholarship}, elastic-net regression, 1D convolutional neural networks (1D-CNNs), LSTM recurrent networks, and physics-informed neural networks (PINNs) further improve non-linear drift resilience.
+
+\subsection{Translational Clinical Neuroscience and Closed-Loop DBS}
+Awake human intraoperative FSCV studies within $15\text{--}60\text{ min}$ institutional review board (IRB) windows have confirmed that subsecond striatal dopamine fluctuations encode superposed actual and counterfactual reward prediction errors~\cite{kishida2016pnas}. Preclinical closed-loop platforms including WINCS Harmoni~\cite{lee2017wincsharmoni} and MAVEN~\cite{maven2025pmc13110376} have mapped drug-specific neurochemical signatures---such as cocaine elevating both phasic ($2.4\times$) and tonic ($1.9\times$) DA, escitalopram raising tonic 5-HT by $+42\%$~\cite{maven2025pmc13110376}, and high-frequency subthalamic nucleus (STN) DBS modulating tonic NAcc DA~\cite{yuen2023dbsmcswv}.
+
+In closed-loop adaptive DBS~\cite{grahn2014closedloop,adaptivedbs2019pmc6710388}, $10\text{ Hz}$ FSCV estimates are conditioned through a $100\text{ Hz}$ Butterworth low-pass filter and fed into a 150-hidden-neuron Levenberg--Marquardt artificial neural network (LM-ANN) or receding-horizon model predictive controller (MPC) that dynamically adjusts stimulation frequency ($\sim 100\text{ Hz}$), pulse width ($t_{\text{pw}}$), and current amplitude ($I_{\text{stim}}$) to hold extracellular DA at a therapeutic setpoint while minimizing dyskinesia and battery drain.
+
+\subsection{Dual Shannon and Cogan Stimulation Safety Constraints}
+Every closed-loop stimulation update must simultaneously satisfy two orthogonal safety envelopes:
+\begin{enumerate}
+  \item \emph{Shannon Tissue-Damage Boundary:} Relating charge per phase $Q = I_{\text{stim}} t_{\text{pw}}$ ($\mu\text{C}/\text{phase}$) and geometric charge density $D = Q / A_{\text{elec}}$ ($\mu\text{C}/\text{cm}^2/\text{phase}$)~\cite{shannon1992safety}:
+  \begin{equation}
+    k = \log_{10}(D) + \log_{10}(Q) < 1.85 \quad (\text{clinical margin: } k \le 1.50).
+    \label{eq:shannon}
+  \end{equation}
+  \item \emph{Cogan Electrochemical Charge-Injection Limit:} Preventing irreversible water electrolysis and metal dissolution requires $D$ to remain below the material-specific reversible charge-injection capacity $Q_{\text{inj}}$~\cite{cogan2008neural}:
+  \begin{equation}
+    D \le Q_{\text{inj}} =
+    \begin{cases}
+      0.05\text{--}0.15\text{ mC/cm}^2, & \text{Pt / PtIr} \\
+      1.0\text{--}5.0\text{ mC/cm}^2, & \text{Activated IrOx} \\
+      1.0\text{--}15.0\text{ mC/cm}^2, & \text{PEDOT:PSS}.
+    \end{cases}
+    \label{eq:cogan}
+  \end{equation}
+\end{enumerate}
+
+% =============================================================================
+\section{NeuroStat-USB v1.0 Benchtop Hardware Digital Twin and Validation}
+\label{sec:neurostat}
+% =============================================================================
+
+\subsection{System Architecture and Bit-Exact Ratiometric Ramp Arithmetic}
+To provide an accessible, reproducible benchtop validation platform for wet-lab CFME and screen-printed carbon electrode (SPCE) experiments (strictly non-clinical, in vitro/beaker use), we designed \emph{NeuroStat-USB v1.0} ($\sim\$68$--$\$115$ assembled via 4-layer SMT). A single ultra-precision $4.096\text{ V}$ reference (`REF5040AIDR`, $0.05\%$, $3\text{ ppm}/^\circ\text{C}$) drives both a dual 16-bit SPI DAC (`DAC8563`, $\text{Gain}=1$) and a 16-bit $1\text{ MSPS}$ true SAR ADC (`ADS8860`, operated at $400\text{ kSPS}$ with $4\times$ oversampling to $100\text{ kSPS}$), while a matched $0.05\%$ divider (`LT5400-1`) buffered by `OPA2320` establishes the working-electrode virtual ground:
+\begin{equation}
+  V_{\text{REF}} = 4.096000\text{ V}, \quad V_{\text{VGND}} = \frac{V_{\text{REF}}}{2} = 2.048000\text{ V}, \quad 1\text{ LSB} = 62.500\text{ }\mu\text{V}.
+  \label{eq:vref}
+\end{equation}
+Because $E_{\text{cell}} = V_{\text{WE}} - V_{\text{RE}}$ and the TIA clamps $V_{\text{WE}} = V_{\text{VGND}}$, the control amplifier drives the reference electrode to $V_{\text{RE}}(t) = V_{\text{VGND}} - E_{\text{cell}}(t)$. Consequently, the standard DA sweep ($-0.400\text{ V} \to +1.300\text{ V}$) maps to exact integer DAC codes $39168 \to 11968$ ($\Delta\text{Code} = 27200$). Under a deterministic $100\text{ kHz}$ ($\Delta t = 10.0\text{ }\mu\text{s}$) hardware timer ISR on the `ESP32-S3` (with Wi-Fi/BLE disabled at boot to prevent $350\text{ mA}$ RF PA glitches), the $8.50\text{ ms}$ sweep ($425$ anodic + $425$ cathodic steps = $850$ samples) advances by exactly:
+\begin{equation}
+  \Delta\text{Code}_{400} = \frac{27200}{425} = 64\text{ LSB/tick} \implies \frac{64 \times 62.5\text{ }\mu\text{V}}{10.0\text{ }\mu\text{s}} = 400.000\text{ V/s},
+  \label{eq:ramp}
+\end{equation}
+with $32$ and $16\text{ LSB/tick}$ yielding bit-exact $200.000$ and $100.000\text{ V/s}$ ramps. Eliminating fractional code-dither completely suppresses unequal-step $C_{\text{dl}}\,dV/dt$ glitch spikes.
+
+\subsection{Four-Range Electrometer TIA, ABS, and Noise Budget}
+The working-electrode current is sensed by an `LMP7721` electrometer op-amp ($I_B = 3\text{ fA}$ typ, $e_n = 7\text{ nV}/\sqrt{\text{Hz}}$, $\text{GBP} = 17\text{ MHz}$) protected by a driven $V_{\text{VGND}}$ copper guard ring with exposed solder-mask keepout to eliminate surface leakage across $10\text{ M}\Omega$. Inspired by~\cite{hall2022tbiocas,hermans2008abs}, `DAC8563` Channel~B injects an optional hardware analog background subtraction current $I_{\text{ABS}}$ ($\pm 1024\text{ nA}$, $31.25\text{ pA/LSB}$) through a $2.00\text{ M}\Omega$ resistor into the summing node:
+\begin{equation}
+  V_{\text{TIA}} = V_{\text{VGND}} + \big(I_{\text{cell}} - I_{\text{ABS}}\big) R_F.
+  \label{eq:vtia}
+\end{equation}
+Four precision $0.1\%$ feedback resistors $R_F$ paired with `C0G/NP0` compensation capacitors $C_F$ are selected via a low-capacitance `TMUX1104` analog switch ($R_{\text{on}} = 2.0\text{ }\Omega$) to ensure $>75^\circ$ phase margin across a $C_{\text{dl}} = 1.0\text{ nF}$ CFME plus $29\text{ pF}$ parasitic load:
+\begin{equation}
+  C_{F,\text{crit}} = \sqrt{\frac{C_{\text{in}} + C_{\text{cable}} + C_{\text{sw}} + C_{\text{dl}}}{2\pi\, R_F\, f_{\text{GBP}}}}.
+  \label{eq:cfcrit}
+\end{equation}
+Integrating the full physical noise PSD---comprising $R_F$ (and $R_{\text{ABS}}$ when active) thermal noise, `LMP7721` current noise ($10\text{ fA}/\sqrt{\text{Hz}}$), combined `LMP7721` + `OPA2320` + $2\text{ k}\Omega$ reconstruction-filter voltage noise ($e_{n,\text{eff}} \approx 11.4\text{ nV}/\sqrt{\text{Hz}}$) coupled across $C_{\text{tot}}$, and $4\times$-oversampled 16-bit quantization noise $\sigma_{q,\text{OSR4}}$---gives:
+\begin{equation}
+  i_{n,\text{tot}} = \sqrt{\int_{1\text{ Hz}}^{500\text{ kHz}} \!\left[\frac{4k_B T}{R_{F,\text{eq}}} + i_n^2 + S_{v,\text{eff}}(f)\!\left(\frac{1}{R_F^2} + (2\pi f C_{\text{tot}})^2\right)\right]\! |H_{\text{tot}}(f)|^2 df + \sigma_{q,\text{OSR4}}^2},
+  \label{eq:ns_noise}
+\end{equation}
+where $|H_{\text{tot}}(f)|^2 = |H_{\text{TIA}}(f)|^2 |H_{\text{LPF}}(f)|^2$. Table~\ref{tab:gain} presents the reconciled four-range gain, phase-margin, and noise specifications. On the sweet-spot `GAIN 2` ($4.02\text{ M}\Omega \parallel 3.3\text{ pF}$), a $400\text{ nA}$ background utilizes $78.5\%$ of ADC full scale with $38.6\text{ pA}_{\text{rms}}$ analog noise ($5\text{ kHz}$ BW, $3\sigma\text{ LoD} \approx 116\text{ pA}$ or $\sim 8.9\text{ nM}$ bare CFME / $\sim 2.5\text{ nM}$ PEDOT:Nafion). Applying a $1.5\text{ kHz}$ post-ADC digital LPF exploits the $B^{3/2}$ roll-off of $e_n\cdot 2\pi f C_{\text{dl}}$, reducing noise to $11.2\text{ pA}_{\text{rms}}$ on `GAIN 3 + ABS` ($5.4\text{--}5.7\text{ pA}_{\text{rms}}$ with 2nd-order zero-phase Butterworth) while preserving $>99\%$ of the $8.5\text{ ms}$ DA peak shape. Clean analog power ($<6\text{ }\mu\text{V}_{\text{rms}}$) is derived from noisy USB-C `VBUS` via a `TLV61220` $+5.5\text{ V}$ boost stage, $\pi$-filter, and ultra-low-noise `LP5907MFX-5.0` LDO.
+
+\begin{table*}[t]
+\centering
+\caption{Reconciled NeuroStat-USB v1.0 Four-Range TIA Gain, Stability, and Input-Referred Noise Budget ($C_{\text{dl}} = 1.0\text{ nF} + 29\text{ pF}$ Parasitics)}
+\label{tab:gain}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccccl@{}}
+\toprule
+\textbf{Gain Index} & \textbf{$R_F$ ($0.1\%$)} & \textbf{$C_F$ (C0G)} & \textbf{$f_{-3\text{dB}}$} & \textbf{PM ($1\text{ nF}$)} & \textbf{Linear Span} & \textbf{16-b LSB} & \textbf{Noise ($5\text{ kHz}$ / $1.5\text{ kHz}$)} & \textbf{Target Electrode / Mode} \\
+\midrule
+\texttt{GAIN 0} & $100\text{ k}\Omega$ & $100\text{ pF}$ & $15.92\text{ kHz}$ & $89.5^\circ$ & $\pm 20.48\text{ }\mu\text{A}$ & $625.0\text{ pA}$ & $106.9$ / $93.6\text{ pA}_{\text{rms}}$ & Macro SPCE ($2\text{--}4\text{ mm}$) in PBS \\
+\texttt{GAIN 1} & $1.00\text{ M}\Omega$ & $10\text{ pF}$ & $15.92\text{ kHz}$ & $84.6^\circ$ & $\pm 2048\text{ nA}$ & $62.5\text{ pA}$ & $47.6$ / $18.7\text{ pA}_{\text{rms}}$ & $7\text{ }\mu\text{m}$ CFME ($400\text{--}1000\text{ V/s}$) \\
+\texttt{GAIN 2} & $4.02\text{ M}\Omega$ & $3.3\text{ pF}$ & $12.00\text{ kHz}$ & $78.1^\circ$ & $\pm 509.5\text{ nA}$ & $15.5\text{ pA}$ & $38.6$ / $13.7\text{ pA}_{\text{rms}}$ & Sweet-spot CFME @ $400\text{ V/s}$ \\
+\texttt{GAIN 3 + ABS} & $10.0\text{ M}\Omega$ & $2.2\text{ pF}$ & $7.23\text{ kHz}$ & $79.2^\circ$ & $\pm 204.8\text{ nA}$ & $6.25\text{ pA}$ & $28.7$ / $11.2\text{ pA}_{\text{rms}}$ & $100\text{--}200\text{ V/s}$ / $400\text{ V/s}$ + ABS \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Staged Verification Protocol and FMEA}
+Hardware bring-up follows four gated milestones: (0)~\emph{MCU Virtual Loopback} confirming $10.0\text{ Hz}$ $850$-point WebSerial streaming with zero soldering; (1)~\emph{On-Board RC Dummy Cell} ($R_u = 200\text{ }\Omega$ in series with $C_{\text{dl}} = 1.0\text{ nF} \parallel R_{\text{ct}} = 10\text{ M}\Omega$) verifying quiescent draw ($48\text{--}65\text{ mA}$), test rails (`AVDD` $= 5.000\text{ V}$, `VREF` $= 4.096\text{ V}$, `VGND` $= 2.048\text{ V}$), exact $\pm 400\text{ nA}$ capacitive charging square wave at $400\text{ V/s}$, $<50\text{ pA}_{\text{rms}}$ subtracted baseline inside a grounded Faraday box, and `GAIN 3 + ABS` $380\text{ nA}$ cancellation; (2)~\emph{Safe Wet-Lab PBS Benchmark} using L-ascorbic acid ($100\text{ }\mu\text{M--}1\text{ mM}$), $\text{K}_3[\text{Fe(CN)}_6]$ ($E_{1/2} \approx +0.22\text{ V}$), and freshly prepared dopamine HCl ($100\text{ nM--}2\text{ }\mu\text{M}$); and (3)~\emph{Shielded Packaging} in an anodized aluminum enclosure with $<15\text{ cm}$ low-noise PTFE coax and optional `ADuM3160` USB isolation to eliminate $50/60\text{ Hz}$ mains hum and triboelectric microphonics.
+
+% =============================================================================
+\section{Conclusion and Translational Roadmap}
+\label{sec:conclusion}
+% =============================================================================
+
+Synthesizing 35 primary studies alongside the NeuroStat-USB~v1.0 hardware digital twin demonstrates that sub-nanomolar, subsecond neurochemical sensing is now technically mature across electrodes, CMOS AFEs, and chemometrics, with six active clinical and industrial translation tracks: (1)~intraoperative awake human DBS target mapping~\cite{kishida2016pnas}; (2)~adaptive closed-loop neurochemical DBS thermostats~\cite{bozorgzadeh2016neurochemostat,lee2017wincsharmoni,grahn2014closedloop}; (3)~high-throughput CNS drug and addiction screening~\cite{white2024rtia128,maven2025pmc13110376}; (4)~tissue-like brain--gut serotonin bioelectronics~\cite{li2022neurostring}; (5)~multimodal neurochemical-plus-fMRI network imaging; and (6)~dual-mode electrophysiological/neurochemical brain--computer interfaces~\cite{psb2026pmc12918813}. Bridging the remaining gap to $>5\text{ yr}$ autonomous human implants will hinge on chronic antifouling reference stability, reagent-free Debye-independent non-electroactive transduction, and ultra-low-power on-chip $Q$-gated chemometrics operating strictly within ISO~14708-3 thermal and dual Shannon/Cogan safety envelopes.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

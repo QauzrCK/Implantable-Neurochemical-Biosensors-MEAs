@@ -182,6 +182,9 @@ function initFscvSimulatorModule() {
   const sliderRu = document.getElementById('input-ru');
   const sliderEhold = document.getElementById('input-ehold');
   const sliderFrep = document.getElementById('input-frep');
+  const solverBadge = document.getElementById('fscv-solver-badge');
+  const solverBtns = document.querySelectorAll('#fscv-solver-mode .fscv-solver-btn');
+  let solverMode = 'v2';
   const c = getChartThemeColors();
 
   const WF_META = {
@@ -330,9 +333,22 @@ function initFscvSimulatorModule() {
     if (sliderEhold) document.getElementById('label-ehold').textContent = `${eHold >= 0 ? '+' : ''}${eHold.toFixed(2)} V`;
     if (sliderFrep) document.getElementById('label-frep').textContent = `${fRep} Hz`;
 
-    const res = typeof window.computeFscvWaveformsV2 === 'function'
-      ? window.computeFscvWaveformsV2({ scanRate: rate, cdl, conc, k0, ruKohm, eHold, fRep, waveform })
-      : computeFscvWaveforms(rate, cdl, conc, k0);
+    const simParams = { scanRate: rate, cdl, conc, k0, ruKohm, eHold, fRep, waveform };
+    const usePde = solverMode === 'pde' && typeof window.solveRadialFscvPde === 'function';
+    const res = usePde
+      ? window.solveRadialFscvPde(simParams)
+      : (typeof window.computeFscvWaveformsV2 === 'function'
+        ? window.computeFscvWaveformsV2(simParams)
+        : computeFscvWaveforms(rate, cdl, conc, k0));
+
+    if (usePde && typeof window.updatePdeProfileWidget === 'function') {
+      window.updatePdeProfileWidget(res);
+    }
+    if (solverBadge) {
+      solverBadge.textContent = usePde
+        ? `1D Radial PDE (${Number(res.solverMs || 0).toFixed(1)} ms)`
+        : 'Surface ODE (V2)';
+    }
 
     const sbr = res.ibgNominal > 0 ? (res.peakOx / res.ibgNominal) * 100 : 0;
     const activeSweepMs = (wfInfo.excursionV / rate) * 1000;
@@ -370,7 +386,9 @@ function initFscvSimulatorModule() {
     fscvRawChart.update();
 
     fscvSubChart.data.datasets[0].data = res.cvLoopPoints;
-    fscvSubChart.data.datasets[0].label = t('CV หลังหักพื้นหลัง (Surface ODE + BV + iR_u)', 'Background-Subtracted CV (Surface ODE + BV + iR_u)');
+    fscvSubChart.data.datasets[0].label = usePde
+      ? t('CV หลังหักพื้นหลัง (1D Radial PDE + Langmuir + iR_u)', 'Background-Subtracted CV (1D Radial PDE + Langmuir + iR_u)')
+      : t('CV หลังหักพื้นหลัง (Surface ODE + BV + iR_u)', 'Background-Subtracted CV (Surface ODE + BV + iR_u)');
     fscvSubChart.options.scales.x.min = wfInfo.xMin;
     fscvSubChart.options.scales.x.max = wfInfo.xMax;
     fscvSubChart.options.scales.x.title.text = t('ศักย์ไฟฟ้าเทียบกับ Ag/AgCl (V)', 'Potential vs. Ag/AgCl (V)');
@@ -392,6 +410,18 @@ function initFscvSimulatorModule() {
       updateSimulator();
     });
   }
+
+  solverBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      solverMode = btn.getAttribute('data-solver') === 'pde' ? 'pde' : 'v2';
+      solverBtns.forEach(b => {
+        b.className = b === btn
+          ? 'fscv-solver-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium pill-active transition'
+          : 'fscv-solver-btn px-2.5 py-1.5 rounded-lg text-[11px] pill-inactive transition';
+      });
+      updateSimulator();
+    });
+  });
 
   const fscvPresetBtns = document.querySelectorAll('.fscv-preset-btn');
   fscvPresetBtns.forEach(btn => {
@@ -1056,6 +1086,72 @@ function initClinicalAndDbsModule() {
   if (printReportBtn) {
     printReportBtn.addEventListener('click', () => {
       document.querySelectorAll('#thai-research-text details.report-accordion').forEach(d => { d.open = true; });
+      window.print();
+    });
+  }
+
+  const printLabNotebookBtn = document.getElementById('btn-print-lab-notebook');
+  if (printLabNotebookBtn) {
+    printLabNotebookBtn.addEventListener('click', () => {
+      document.querySelectorAll('#thai-research-text details.report-accordion').forEach(d => { d.open = true; });
+
+      const existing = document.getElementById('lab-notebook-snapshots');
+      if (existing) existing.remove();
+
+      const reportArticle = document.getElementById('thai-research-text');
+      if (!reportArticle || !reportArticle.parentElement) {
+        window.print();
+        return;
+      }
+
+      const snapshotTargets = [
+        { id: 'fscvRawChart', labelTh: 'โมดูล 2 · กระแสรวม I_total เทียบกระแสพื้นหลัง I_BG', labelEn: 'Module 2 · Total Current I_total vs. Background I_BG' },
+        { id: 'fscvSubChart', labelTh: 'โมดูล 2 · Cyclic Voltammogram หลังหักพื้นหลัง', labelEn: 'Module 2 · Background-Subtracted Cyclic Voltammogram' },
+        { id: 'pde-radial-profile-widget-canvas', labelTh: 'โมดูล 2 · โปรไฟล์การแพร่ทรงกระบอก 1D Radial PDE', labelEn: 'Module 2 · 1D Cylindrical Radial PDE Depletion Profile' },
+        { id: 'materialsChart', labelTh: 'โมดูล 3 · เปรียบเทียบสมรรถนะวัสดุขั้วไฟฟ้า', labelEn: 'Module 3 · Electrode Material Performance Benchmark' },
+        { id: 'cmosNoiseChart', labelTh: 'โมดูล 4 · สัญญาณรบกวนวงจร CMOS AFE เทียบพื้นที่ชิป', labelEn: 'Module 4 · CMOS AFE Input-Referred Noise vs. Silicon Area' },
+        { id: 'wsSubCvChart', labelTh: 'โมดูล 8 · โวลแทมโมแกรมสดจาก NeuroStat-USB WebSerial', labelEn: 'Module 8 · Live NeuroStat-USB WebSerial Subtracted CV' }
+      ];
+
+      const figuresHtml = [];
+      snapshotTargets.forEach(item => {
+        const canvas = document.getElementById(item.id);
+        if (!canvas || typeof canvas.toDataURL !== 'function' || canvas.width === 0 || canvas.height === 0) return;
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
+          if (!dataUrl || dataUrl.length < 64) return;
+          figuresHtml.push(`
+            <figure class="lab-snapshot-fig bg-white border border-slate-200 rounded-xl p-3 space-y-1.5">
+              <figcaption class="font-mono-tech text-[10px] font-medium text-[#0f172a]">${t(item.labelTh, item.labelEn)}</figcaption>
+              <img src="${dataUrl}" alt="${t(item.labelTh, item.labelEn)}" class="w-full h-auto rounded-lg border border-slate-100" />
+            </figure>
+          `);
+        } catch (_) {}
+      });
+
+      const snapBlock = document.createElement('div');
+      snapBlock.id = 'lab-notebook-snapshots';
+      snapBlock.className = 'lab-notebook-snapshots space-y-3 mt-6 pt-4 border-t border-slate-200';
+      const nowStamp = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+      snapBlock.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold text-[#0f172a]">${t('ภาคผนวกภาพกราฟจากเครื่องจำลองสด (Lab-Notebook Snapshots)', 'Appendix: Live Simulator Figures (Lab-Notebook Snapshots)')}</h3>
+          <span class="font-mono-tech text-[10px] text-[#64748b]">${nowStamp}</span>
+        </div>
+        <div class="lab-snapshots-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${figuresHtml.join('')}
+        </div>
+      `;
+
+      reportArticle.insertAdjacentElement('afterend', snapBlock);
+      document.body.classList.add('print-lab-notebook');
+
+      const cleanup = () => {
+        document.body.classList.remove('print-lab-notebook');
+        const el = document.getElementById('lab-notebook-snapshots');
+        if (el) el.remove();
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
       window.print();
     });
   }
@@ -2298,6 +2394,14 @@ window.addEventListener('DOMContentLoaded', () => {
   renderAllKatex();
   initBottlenecksModule();
   initFscvSimulatorModule();
+  if (typeof window.initPdeProfileWidget === 'function') {
+    window.initPdeProfileWidget('pde-radial-profile-widget');
+    if (typeof window.solveRadialFscvPde === 'function' && typeof window.updatePdeProfileWidget === 'function') {
+      window.updatePdeProfileWidget(window.solveRadialFscvPde({
+        scanRate: 400, cdl: 1.0, conc: 250, k0: 0.035, ruKohm: 50, eHold: -0.40, fRep: 10, waveform: 'da_std'
+      }));
+    }
+  }
   if (typeof window.initPcrDeconvLab === 'function') {
     window.initPcrDeconvLab('pcr-deconv-lab');
   }
@@ -2321,6 +2425,9 @@ window.addEventListener('DOMContentLoaded', () => {
     window.initEvidenceMatrix('evidence-matrix-root');
   }
   initWebSerialModule();
+  if (typeof window.initRealDataUploader === 'function') {
+    window.initRealDataUploader('real-data-uploader-lab');
+  }
   initNavigationAndScrollUX();
   initExtrasUX();
   if (typeof window.initPublicationTools === 'function') {

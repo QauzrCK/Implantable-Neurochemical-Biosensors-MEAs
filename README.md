@@ -31,13 +31,13 @@ An interactive, bilingual (**Thai / English**) biomedical & electrical engineeri
 | :--- | :--- | :--- |
 | **0. Start Here (Intro)** | Plain-language guide with visual analogies | 4-question beginner overview & 4-step visual story (`assets/how-it-works-steps.jpg`) |
 | **1. Overview & Bottlenecks** | System co-design & translational barriers | Interactive SVG signal-chain diagram & 4-pillar bottleneck explorer |
-| **2. FSCV Physics** | Mixed adsorption/diffusion & Phasic–Tonic | **V2 Surface-ODE + Butler–Volmer + `iR_u` Simulator (4 Waveforms)**, **PCR Deconvolution & Keithley `Q`-Stat Lab**, KaTeX equations, & 7-modality table |
+| **2. FSCV Physics** | Mixed adsorption/diffusion & Phasic–Tonic | **Analytical V2 / 1D Cylindrical Radial PDE Toggle (`r ∈ [3.5, 80] µm` Thomas Solver + Depletion Profile Widget)**, **PCR Deconvolution & Keithley `Q`-Stat Lab**, KaTeX equations, & 7-modality table |
 | **3. Electrode Materials** | Nanomaterials & cross-paradigm sensing | `LoD`/`Sensitivity` chart, **LoD vs. Temporal Pareto**, **Chronic Degradation Sim**, **Transduction Physics Sandbox**, & **5-Paradigm Matrix (incl. E-AB SWV)** |
 | **4. CMOS AFE** | Low-noise potentiostats & implant budgets | Noise vs. Area plot, **Hall et al. Noise Calculator**, **Log-Log Input-Referred PSD & ENOB/FoM Lab**, 6-chip table, & **ISO 14708-3 Implant Budgets** |
 | **5. Clinical & DBS** | Chemometrics, disease models & safe DBS | 4 clinical domain tabs, 5-stage DBS pipeline, **30 s 2-State ODE Race (Open-Loop vs. PI vs. MPC)**, & **Log-Log Shannon (`k<1.85`) + Cogan `Q_inj` + `V_comp` Safety Map** |
 | **6. Real-World (IRL)** | Clinical & industrial translation | 6-scenario IRL deployment explorer & legacy vs. modern readiness table |
-| **7. Research Report** | Complete technical synthesis (**35 Citations**) | Collapsible report, **Searchable 35-Ref Evidence Matrix & `.bib` Exporter**, inline hover popovers, **300-DPI PNG Export**, **Permalink**, & **Print / PDF** |
-| **8. USB FSCV Hardware** | **NeuroStat-USB v1.0** (`~$77` 4-layer PCB) | **Live Chrome/Edge WebSerial Studio**, `10 Hz` Loopback with **1.5 kHz LPF / 60 Hz Hum / +40 mV Drift**, **4-Analyte PCR + Keithley `Q`-Alarm**, & **False-Color Plot** |
+| **7. Research Report** | Complete technical synthesis (**35 Citations**) | Collapsible report, **Lab-Notebook PDF (Prose + Live Chart Snapshots)**, **IEEE TBioCAS LaTeX/BibTeX & Wet-Lab Kit Strip**, **Searchable 35-Ref Evidence Matrix & `.bib` Exporter**, inline hover popovers, **300-DPI PNG Export**, & **Permalink** |
+| **8. USB FSCV Hardware** | **NeuroStat-USB v1.0** (`~$77` 4-layer PCB) | **Live Chrome/Edge WebSerial Studio**, `10 Hz` Loopback with **1.5 kHz LPF / 60 Hz Hum / +40 mV Drift**, **Real-Data CSV/JSON FSCV Uploader & PCR Lab**, **4-Analyte PCR + Keithley `Q`-Alarm**, & **KiCad 8 / CPL / 90-Day SOP Package** |
 
 ---
 
@@ -62,20 +62,30 @@ Implantable-Neurochemical-Biosensors-MEAs/
 │   ├── electrochem_lab.js      # V2 FSCV Surface-ODE + iR_u, PCR/Q-Stat Lab, Mod 3 Pareto/Deg/Sandbox & E-AB
 │   ├── cmos_dbs_lab.js         # Log-Log CMOS PSD/ENOB/FoM Lab, 30 s DBS ODE Race & Shannon/Cogan Safety Map
 │   ├── refs_export.js          # 35-Ref Evidence Matrix, .bib Exporter, Citation Popovers, 300-DPI PNG & Permalink
-│   └── app.js                  # Interactive simulators, Chart.js charts, WebSerial Studio, Scroll-Spy & UX controls
+│   ├── pde_upload_lab.js       # 1D Cylindrical Radial FSCV PDE Solver, Depletion Profile Widget & Real-Data CSV/JSON Uploader
+│   └── app.js                  # Interactive simulators, Chart.js charts, WebSerial Studio, Lab-Notebook PDF & UX controls
 ├── assets/
 │   ├── biochip-overview.jpg    # Hair-scale biochip & microelectrode illustration
 │   └── how-it-works-steps.jpg  # 4-step closed-loop neurochemical workflow illustration
 ├── hardware/                   # NeuroStat-USB v1.0 Open-Source Benchtop FSCV Potentiostat (~$77)
 │   ├── README_HARDWARE.md      # Signal-chain math, staged RC Dummy → PBS Beaker test plan & FMEA
+│   ├── WETLAB_90DAY_SOP.md     # 90-day university wet-lab execution SOP (4 quantitative pass/fail gates)
 │   ├── BOM_JLCPCB_LCSC.csv     # Ready-to-order JLCPCB / LCSC SMT Bill of Materials with C-numbers
+│   ├── CPL_JLCPCB.csv          # JLCPCB SMT Pick-and-Place centroid file (29/29 designators)
 │   ├── kicad_netlist_pinout.md # Pin-by-pin IC netlist, 4-layer ENIG stackup & 2.048V guard-ring rules
+│   ├── kicad/                  # KiCad 8 schematic starter (NeuroStat_USB_v1.kicad_sch)
+│   ├── validate_bom_cpl.js     # Automated BOM, CPL, canonical gain & KiCad S-expression validator
 │   ├── spice/                  # Ngspice/LTspice netlist (fscv_afe_tia.cir) & numerical ODE/noise verifier
 │   └── firmware/               # Deterministic 100 kHz ESP32-S3 PlatformIO C++ firmware + virtual loopback
+├── paper/                      # Publication-Ready IEEE TBioCAS Two-Column Manuscript & BibTeX Kit
+│   ├── main.tex                # IEEEtran two-column LaTeX manuscript (Sections I–VII, Eqs. 1–16, 3 tables)
+│   ├── references.bib          # Auto-generated 35-entry BibTeX database (35/35 valid)
+│   └── build_bib.js            # BibTeX generator & \cite{} audit validator
 ├── prototype/                  # Track 3 Full-System SPICE + Firmware + False-Color HIL Digital Twin
 │   ├── bench.html              # Live 10 Hz 2D False-Color FSCV Waterfall, TIA Scope & Closed-Loop DBS
 │   ├── fscv_potentiostat.cir   # LTspice/Ngspice netlist (+5V/4.096V/2.048V, LMP7721, DAC-B ABS)
 │   ├── firmware_sim.js         # Node.js 16-bit ADC, 4-analyte OLS/PCR & 30-s Closed-Loop DBS verifier
+│   ├── run_regression.js       # End-to-end automated hardware + firmware + SPICE regression suite
 │   └── README.md               # Digital Twin verification benchmarks & run instructions
 ├── .gitignore
 ├── LICENSE

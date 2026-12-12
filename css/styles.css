@@ -346,9 +346,11 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   #btn-copy-research,
   #btn-toggle-report,
   #btn-print-report,
+  #btn-print-lab-notebook,
   #btn-copy-bibtex,
   #btn-copy-permalink,
   #btn-export-cmos-csv,
+  #fscv-solver-mode,
   #fscv-presets,
   #dbs-presets,
   #module-8 details,
@@ -411,5 +413,33 @@ html.dark footer { background-color: #111827 !important; border-color: #1e293b !
   }
   a.cite-link {
     color: #0f766e !important;
+  }
+
+  /* Lab-Notebook PDF mode: print only Module 7 prose + live simulator snapshots */
+  body.print-lab-notebook main > section:not(#module-7),
+  body.print-lab-notebook #evidence-matrix-root,
+  body.print-lab-notebook .pub-resources-strip,
+  body.print-lab-notebook footer {
+    display: none !important;
+  }
+  body.print-lab-notebook #module-7 {
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  body.print-lab-notebook .lab-snapshots-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  body.print-lab-notebook .lab-snapshot-fig {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  body.print-lab-notebook .lab-snapshot-fig img {
+    max-width: 100% !important;
+    height: auto !important;
   }
 }

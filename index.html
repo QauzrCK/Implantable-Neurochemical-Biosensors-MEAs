@@ -408,6 +408,18 @@
               <span class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full bg-[#f8fafc] text-[#0f766e] border border-slate-200 font-semibold">Interactive</span>
             </div>
 
+            <!-- Solver Mode Toggle: Analytical V2 vs. 1D Radial PDE -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span data-i18n="m2.sim.solver" class="text-xs font-medium text-[#334155]">โหมดตัวแก้สมการฟิสิกส์ (Physics Solver)</span>
+                <span id="fscv-solver-badge" class="font-mono-tech text-[10px] text-[#0f766e]">Surface ODE (V2)</span>
+              </div>
+              <div id="fscv-solver-mode" class="grid grid-cols-2 gap-1.5" role="group" aria-label="FSCV Physics Solver Mode">
+                <button type="button" data-solver="v2" data-i18n="m2.solver.v2" class="fscv-solver-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium pill-active transition">Analytical V2</button>
+                <button type="button" data-solver="pde" data-i18n="m2.solver.pde" class="fscv-solver-btn px-2.5 py-1.5 rounded-lg text-[11px] pill-inactive transition">1D Radial PDE</button>
+              </div>
+            </div>
+
             <!-- Waveform Selector -->
             <div>
               <label for="input-waveform" data-i18n="m2.sim.wf" class="block text-xs font-medium text-[#334155] mb-1">รูปคลื่นกวาดศักย์ไฟฟ้า (Waveform Protocol)</label>
@@ -580,6 +592,9 @@
           </div>
         </div>
       </div>
+
+      <!-- 1D Cylindrical Radial PDE Depletion Profile Widget -->
+      <div id="pde-radial-profile-widget"></div>
 
       <!-- PCR Multi-Analyte Deconvolution & Keithley Q-Statistic Lab -->
       <div id="pcr-deconv-lab"></div>
@@ -1197,6 +1212,9 @@
             <button id="btn-print-report" type="button" data-i18n="m7.printBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#334155] border border-slate-200 font-medium text-xs transition">
               พิมพ์ / PDF
             </button>
+            <button id="btn-print-lab-notebook" type="button" data-i18n="m7.labPdfBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#0f766e] border border-slate-300 font-medium text-xs transition">
+              Lab-Notebook PDF
+            </button>
             <button id="btn-copy-bibtex" type="button" data-i18n="m7.bibBtn" class="px-3.5 py-2 rounded-xl bg-[#f1f5f9] hover:bg-[#f8fafc] text-[#0f172a] border border-slate-200 font-medium text-xs transition">
               ❞ BibTeX
             </button>
@@ -1208,6 +1226,25 @@
 
         <div id="copy-toast" data-i18n="m7.copyToast" class="hidden text-xs font-semibold text-[#0f766e] bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-3">
           คัดลอกบทความวิจัยภาษาไทยทั้งหมดไปยังคลิปบอร์ดเรียบร้อยแล้ว
+        </div>
+
+        <!-- Compact Publication & Wet-Lab Resources Strip -->
+        <div class="pub-resources-strip flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-3">
+          <div class="space-y-0.5">
+            <div data-i18n="m7.pub.title" class="text-xs font-semibold text-[#0f172a]">ชุดเอกสารตีพิมพ์ IEEE TBioCAS และคู่มือปฏิบัติการห้องแล็บ (Publication &amp; Wet-Lab Kit)</div>
+            <div data-i18n="m7.pub.sub" class="text-[11px] text-[#64748b]">ต้นฉบับ LaTeX สองคอลัมน์ ฐานข้อมูลอ้างอิง 35 รายการ และแผนปฏิบัติการ 90 วัน</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="paper/main.tex" target="_blank" rel="noopener noreferrer" data-i18n="m7.pub.tex" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f1f5f9] border border-slate-200 hover:border-slate-400 font-mono-tech text-[11px] text-[#0f766e] font-medium transition">
+              paper/main.tex
+            </a>
+            <a href="paper/references.bib" download data-i18n="m7.pub.bib" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f1f5f9] border border-slate-200 hover:border-slate-400 font-mono-tech text-[11px] text-[#0f172a] font-medium transition">
+              paper/references.bib
+            </a>
+            <a href="hardware/WETLAB_90DAY_SOP.md" target="_blank" rel="noopener noreferrer" data-i18n="m7.pub.sop" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f1f5f9] border border-slate-200 hover:border-slate-400 font-mono-tech text-[11px] text-[#0f172a] font-medium transition">
+              WETLAB_90DAY_SOP.md
+            </a>
+          </div>
         </div>
 
         <article id="thai-research-text" class="bg-[#f8fafc] border border-slate-200 rounded-2xl p-6 sm:p-8 text-sm sm:text-[15px] text-[#334155] space-y-4 leading-relaxed prose-comfort mx-auto">
@@ -1542,6 +1579,9 @@
           </div>
         </div>
 
+        <!-- Real-Data CSV/JSON FSCV Uploader & 4-Analyte PCR Deconvolution Lab -->
+        <div id="real-data-uploader-lab"></div>
+
         <!-- Serial Console Log Drawer -->
         <details class="report-accordion">
           <summary>
@@ -1643,6 +1683,25 @@
             <p data-i18n="m8.f4" class="text-xs text-[#64748b]">เฟิร์มแวร์ C++ อินเทอร์รัปต์ฮาร์ดแวร์ 10 µs แม่นยำสูง พร้อมโหมดจำลองในตัวสำหรับทดสอบทันที</p>
           </a>
         </div>
+
+        <!-- 3 Wet-Lab & Manufacturing Package File Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <a href="hardware/WETLAB_90DAY_SOP.md" target="_blank" rel="noopener noreferrer" class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f766e]">5. 90-DAY WET-LAB SOP</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/WETLAB_90DAY_SOP.md</div>
+            <p data-i18n="m8.f5" class="text-xs text-[#64748b]">คู่มือปฏิบัติการห้องแล็บ 90 วัน: RC Dummy → FIA PBS/DA → CFME 7 µm → เกณฑ์ผ่าน 4 ด่าน</p>
+          </a>
+          <a href="hardware/kicad/NeuroStat_USB_v1.kicad_sch" download class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f172a]">6. KICAD 8 SCHEMATIC</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/kicad/NeuroStat_USB_v1.kicad_sch</div>
+            <p data-i18n="m8.f6" class="text-xs text-[#64748b]">ไฟล์ผังวงจร KiCad 8 ครบวงจร LMP7721 + TMUX1104 + DAC8563 + ADS8860 + Guard Ring</p>
+          </a>
+          <a href="hardware/CPL_JLCPCB.csv" download class="bg-[#f8fafc] hover:bg-[#f8fafc] border border-slate-200 hover:border-slate-400 rounded-xl p-4 space-y-1 transition block">
+            <div class="font-mono-tech text-xs font-semibold text-[#0f172a]">7. JLCPCB PICK &amp; PLACE (CPL)</div>
+            <div class="text-sm font-medium text-[#0f172a]">hardware/CPL_JLCPCB.csv</div>
+            <p data-i18n="m8.f7" class="text-xs text-[#64748b]">ไฟล์พิกัดวางอุปกรณ์ SMT ครบ 29/29 ชิ้นสำหรับสั่งประกอบบอร์ด 4 ชั้นที่โรงงาน JLCPCB</p>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1679,6 +1738,7 @@
   <script src="js/electrochem_lab.js"></script>
   <script src="js/cmos_dbs_lab.js"></script>
   <script src="js/refs_export.js"></script>
+  <script src="js/pde_upload_lab.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

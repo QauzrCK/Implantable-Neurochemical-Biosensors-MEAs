@@ -79,10 +79,10 @@ This engineering specification gives every net name, IC pin assignment, passive 
 #### Zero-Leakage Output-Switched TIA Topology (Why `U7` Sits on the Low-Impedance Side!)
 Never place an analog multiplexer directly in series with `WE_SUM_NODE` (`Pin 8`), where its `12 pF` parasitic capacitance degrades noise gain! Instead:
 - Tie one side of all four `R_Fk || C_Fk` networks together at `WE_SUM_NODE` (`LMP7721 Pin 8`)—or, to avoid idle networks loading `IN-`, connect `S1..S4` of `TMUX1104` (`U7`) between each `R_Fk || C_Fk` right-hand terminal and **`LMP7721 Pin 4` (`TIA_AMP_OUT` = `U7 Pin 8 Drain`)**:
-  - `WE_SUM_NODE` ──► `R_F0 (100k) || C_F0 (150pF)` ──► `U7 Pin 1 (S1)`
-  - `WE_SUM_NODE` ──► `R_F1 (1.0M) || C_F1 (15pF)`  ──► `U7 Pin 2 (S2)`
-  - `WE_SUM_NODE` ──► `R_F2 (4.02M)|| C_F2 (3.9pF)` ──► `U7 Pin 10 (S3)`
-  - `WE_SUM_NODE` ──► `R_F3 (10.0M)|| C_F3 (2.2pF)` ──► `U7 Pin 9 (S4)`
+  - `WE_SUM_NODE` ──► `R_F0 (100k) || C_F0 (100pF)` ──► `U7 Pin 1 (S1)`
+  - `WE_SUM_NODE` ──► `R_F1 (1.00M) || C_F1 (10pF)` ──► `U7 Pin 2 (S2)`
+  - `WE_SUM_NODE` ──► `R_F2 (4.02M) || C_F2 (3.3pF)` ──► `U7 Pin 10 (S3)`
+  - `WE_SUM_NODE` ──► `R_F3 (10.0M) || C_F3 (2.2pF)` ──► `U7 Pin 9 (S4)`
   - `U7 Pin 8 (D)` ──► **`TIA_AMP_OUT` (`LMP7721 Pin 4`)** AND **`U4B Pin 5` (ADC Anti-Alias Buffer)**!
 - **Why this works cleanly:** `TMUX1104` on-resistance is only `4 Ω` (`0.004%` of `100 kΩ`, `0.00004%` of `10 MΩ`), off-leakage is `< 3 pA`, and `LMP7721` closes its feedback loop directly around `TMUX1104` when driving `TIA_AMP_OUT` (`V_ADC_IN` senses the selected `S_k` or `D` node with `< 0.004%` gain error)! For strict zero-`R_ON` error even below `10 kΩ`, swap `TMUX1104` (`1× 4:1`) for `TMUX1109` (`Dual 4:1` in the same `VSSOP-12` family: Channel A switches `LMP7721` drive, Channel B Kelvin-senses the resistor terminal to `U4B`).
 
